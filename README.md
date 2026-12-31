@@ -28,6 +28,12 @@ These are simulated, standing transfers using wrist feedback. The earlier Astra 
 
 [**Watch the 30-second film**](gallery/worldbench-flagship.mp4) · [Run it yourself](REPRODUCE.md) · [All scores](results/worldbench_leaderboard.csv) · [Five downloadable recordings](showcase) · [Original café study](V1.md)
 
+**Original café replays · 1080p at 30 fps**
+
+Cup [multi-camera](gallery/cup2-1080p.mp4) · [external](gallery/cup2-external-1080p.mp4)
+
+Bottle [multi-camera](gallery/bottle2-1080p.mp4) · [external](gallery/bottle2-external-1080p.mp4)
+
 [![Two Dex3 fingers pressing a power connector into a simulated rack. Open the 30-second film.](gallery/server-rack.png)](gallery/worldbench-flagship.mp4)
 
 We built three simulated tasks for the Unitree G1 and Dex3 hands. Each asks a question a final image can't answer. Did the fingers keep supporting the glass? Did the latch hold after the hand withdrew? Did the robot keep both feet planted while lifting a heavy carton?
