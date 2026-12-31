@@ -29,6 +29,8 @@ The CPU-only v2 patch passed **24/80**, up from 19/80 for v1. Adding a small net
 
 [**Fine-tuning log**](results/refinement) · Better early warnings did not improve the carry. On all 100 paired café starts, the fitted movement map scored **75 clean landings and 75 strict passes**. Adding ACT scored **74 on both measures**. Both lifted and settled all 100 cups. Every failure involved clutter contact. The one extra miss with ACT came on start 128, where the audit recorded seven ticks of contact.
 
+**Overhead approach, first 40 pairs.** On the same 40 starts, approaching from above reduced the number of runs with clutter contact from seven to two for the map alone. Clean landings rose from 33 to 38 and strict passes from 33 to 36. With ACT corrections the overhead approach scored 38 clean and 35 strict. The two approaches used different demonstration sets. [View the paired results](results/refinement#matched-café-results).
+
 ## Three photoreal Cycles worlds
 
 **The box landed on the shelf in all ten supervised trials. Only three passed.** In the other seven, the robot briefly lost the required two-sided grip. The shortest gap lasted one physics step, about 1.7 milliseconds. You can miss it even in slow motion.

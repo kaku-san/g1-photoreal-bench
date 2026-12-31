@@ -78,7 +78,7 @@ Each row uses the same starts within its panel. A clean landing requires a stabl
 | Fitted map | 100 | 75 | 75 |
 | Fitted map **+ ACT** | 100 | 74 | 74 |
 
-Relative to the map alone, ACT gained 0 strict passes and lost 1 on these same starts.
+Relative to the map alone, the ACT results included 0 additional wins and 1 additional losses under the strict rule.
 
 | Controller · 30 starts | Opposing lift | Clean | Strict |
 |---|---:|---:|---:|
@@ -89,6 +89,34 @@ Relative to the map alone, ACT gained 0 strict passes and lost 1 on these same s
 | Fitted map | 30 | 25 | 25 |
 | Fitted map **+ ACT** | 30 | 24 | 24 |
 
-Relative to the map alone, ACT gained 0 strict passes and lost 1 on these same starts.
+Relative to the map alone, the ACT results included 0 additional wins and 1 additional losses under the strict rule.
+
+### cafe-r3 · Overhead approach
+
+**40 matched starts**, seeds 100–139. The target is 100 pairs. 10 additional unmatched attempts are excluded. The first 30, when available, are a subset. Validation used seeds 80–89 and selected a correction multiplier of 1.0.
+
+[Rows](cafe-r3.csv) · [Training metadata, validation and counts](cafe-r3-summary.json)
+
+| Controller · 40 starts | Opposing lift | Clean | Strict |
+|---|---:|---:|---:|
+| Original ACT | 3 | 0 | 0 |
+| Vision heuristic | 40 | 33 | 33 |
+| Reactive with exact rim | 40 | 38 | 37 |
+| Plain oracle | 40 | 31 | 31 |
+| Fitted map | 40 | 38 | 36 |
+| Fitted map **+ ACT** | 40 | 38 | 35 |
+
+Relative to the map alone, the ACT results included 1 additional wins and 2 additional losses under the strict rule.
+
+| Controller · 30 starts | Opposing lift | Clean | Strict |
+|---|---:|---:|---:|
+| Original ACT | 2 | 0 | 0 |
+| Vision heuristic | 30 | 25 | 25 |
+| Reactive with exact rim | 30 | 28 | 27 |
+| Plain oracle | 30 | 23 | 23 |
+| Fitted map | 30 | 28 | 27 |
+| Fitted map **+ ACT** | 30 | 28 | 26 |
+
+Relative to the map alone, the ACT results included 1 additional wins and 2 additional losses under the strict rule.
 
 The new systems use depth, calibration, a colored rim and a time-indexed movement fit. Comparing them with the original RGB policy measures all these changes together. The comparison with the map alone isolates the contribution of the ACT correction. The original baselines are archived. These results do not establish performance on hardware or on cups without a marked rim.

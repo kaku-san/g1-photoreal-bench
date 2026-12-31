@@ -82,7 +82,7 @@ def update():
             text.extend(
                 [
                     "",
-                    f"Relative to the map alone, ACT gained {len(combined[a] - combined['map'])} strict passes and lost {len(combined['map'] - combined[a])} on these same starts.",
+                    f"Relative to the map alone, the ACT results included {len(combined[a] - combined['map'])} additional wins and {len(combined['map'] - combined[a])} additional losses under the strict rule.",
                     "",
                 ]
             )
