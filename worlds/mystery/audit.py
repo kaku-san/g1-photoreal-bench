@@ -11,7 +11,17 @@ from .scene import sample
 
 def audit_trial(a, meta):
     spec = meta["spec"]
-    assert spec == sample(meta["seed"])
+    # Seed regeneration can differ by a few final bits between x86 and ARM.
+    # Compare input metadata only. All scoring thresholds and recorded signals
+    # retain full precision, and core.audit checks the original file digests.
+    reference = sample(meta["seed"])
+    assert spec.keys() == reference.keys()
+    for key, val in reference.items():
+        if isinstance(val, (float, list)):
+            assert np.shape(spec[key]) == np.shape(val)
+            assert np.allclose(spec[key], val, rtol=0, atol=1e-14), key
+        else:
+            assert spec[key] == val, key
     assert len(a["watch_xpos"]) == 5022
     names = meta["body_names"]
     ids = meta["watch"]
