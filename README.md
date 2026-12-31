@@ -27,7 +27,7 @@ The CPU-only v2 patch passed **24/80**, up from 19/80 for v1. Adding a small net
 
 [Methods and limitations](results/cross_load/v2) · [Original starts](results/cross_load/neural_paired.csv) · [Fresh starts](results/cross_load/v2/fresh.csv) · [Frozen network hashes](results/cross_load/net/freeze.json)
 
-[**Fine-tuning log**](results/refinement) · Better early warnings did not improve the carry. In the first 50 paired café starts, the fitted movement map scored **39/50** clean and strict passes. Adding ACT scored **38/50** on both measures. Both lifted and settled all 50 cups. Clutter contact cost every missed pass, including seven additional contact ticks on start 128 with ACT.
+[**Fine-tuning log**](results/refinement) · Better early warnings did not improve the carry. In the first 80 paired café starts, the fitted movement map scored **61/80** clean and strict passes. Adding ACT scored **60/80** on both measures. Both lifted and settled all 80 cups. Clutter contact cost every missed pass, including seven additional contact ticks on start 128 with ACT.
 
 ## Three photoreal Cycles worlds
 

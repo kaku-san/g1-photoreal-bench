@@ -144,31 +144,31 @@
         "median_peak_lift_mm": 95.39
       }
     },
-    "50": {
+    "80": {
       "map": {
-        "n": 50,
-        "opposing_lift": 50,
-        "tray_placed": 50,
-        "final_stable": 50,
-        "clean_landing": 39,
-        "strict": 39,
+        "n": 80,
+        "opposing_lift": 80,
+        "tray_placed": 80,
+        "final_stable": 80,
+        "clean_landing": 61,
+        "strict": 61,
         "any_spill": 0,
         "any_unsupported": 0,
-        "median_peak_lift_mm": 95.3
+        "median_peak_lift_mm": 95.21
       },
       "half": {
-        "n": 50,
-        "opposing_lift": 50,
-        "tray_placed": 50,
-        "final_stable": 50,
-        "clean_landing": 38,
-        "strict": 38,
+        "n": 80,
+        "opposing_lift": 80,
+        "tray_placed": 80,
+        "final_stable": 80,
+        "clean_landing": 60,
+        "strict": 60,
         "any_spill": 0,
         "any_unsupported": 0,
-        "median_peak_lift_mm": 95.39
+        "median_peak_lift_mm": 95.32
       }
     }
   },
   "unpaired": 0,
-  "csv_sha256": "3a62d1806b438948dff456550d76975235d8812d22962b715f2af4435f182984"
+  "csv_sha256": "ca6375cab81d563a71c0787725d789b9740f52f47acc64f50f83582a64c40f66"
 }
