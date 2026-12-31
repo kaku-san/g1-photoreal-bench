@@ -23,3 +23,18 @@ class Dispatch extends ShopEngine.Store {
   }
 }
 if(typeof module!=='undefined')module.exports=Dispatch;
+
+// Follow-up after observing very long waits. Once a basket has waited three
+// minutes it takes priority over nearby, newer baskets. Keep stock handling.
+class Guarded extends Dispatch {
+  constructor(seed,rush,weight){
+    super(seed,rush,weight);
+    this.policy='guarded';
+  }
+  serve(bot){
+    const score=o=>this.time-o.t>=180?o.t-this.time:priority(o,ShopEngine.X(bot.home),this.bin,this.time,this.weight);
+    this.pending.sort((a,b)=>score(a)-score(b)||a.t-b.t||a.id-b.id);
+    ShopEngine.Store.prototype.serve.call(this,bot);
+  }
+}
+if(typeof module!=='undefined')module.exports.Guarded=Guarded;

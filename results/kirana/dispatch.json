@@ -1,0 +1,106 @@
+{
+  "false": {
+    "pairs": {
+      "orders": 320.0,
+      "byClose": 316.43,
+      "onTime": 147.04,
+      "median": 132.32,
+      "p90": 276.36,
+      "walk": 11190.96,
+      "swapWalk": 694.7,
+      "setup": 239.58,
+      "refills": 47.55,
+      "wait": 94.49,
+      "elapsed": 3655.61,
+      "deferred": 0.0,
+      "maxDelay": 382.51,
+      "over5min": 20.73,
+      "pct": 45.95,
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 100,
+      "losses": 0
+    },
+    "dispatch": {
+      "orders": 320.0,
+      "byClose": 316.48,
+      "onTime": 227.99,
+      "median": 66.82,
+      "p90": 254.59,
+      "walk": 10418.1,
+      "swapWalk": 694.7,
+      "setup": 239.58,
+      "refills": 47.55,
+      "wait": 79.27,
+      "elapsed": 3655.7,
+      "deferred": 0.0,
+      "maxDelay": 515.2,
+      "over5min": 20.81,
+      "pct": 71.247,
+      "gain": 25.297,
+      "ci": [
+        24.588,
+        25.997
+      ],
+      "wins": 100,
+      "ties": 0,
+      "losses": 0
+    }
+  },
+  "true": {
+    "pairs": {
+      "orders": 320.0,
+      "byClose": 316.32,
+      "onTime": 144.42,
+      "median": 135.75,
+      "p90": 258.73,
+      "walk": 11254.0,
+      "swapWalk": 694.7,
+      "setup": 239.58,
+      "refills": 43.54,
+      "wait": 95.25,
+      "elapsed": 3653.22,
+      "deferred": 0.01,
+      "maxDelay": 349.32,
+      "over5min": 10.78,
+      "pct": 45.131,
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 100,
+      "losses": 0
+    },
+    "dispatch": {
+      "orders": 320.0,
+      "byClose": 316.31,
+      "onTime": 221.3,
+      "median": 71.81,
+      "p90": 259.43,
+      "walk": 10597.52,
+      "swapWalk": 694.7,
+      "setup": 239.58,
+      "refills": 43.54,
+      "wait": 84.39,
+      "elapsed": 3652.77,
+      "deferred": 0.02,
+      "maxDelay": 481.88,
+      "over5min": 21.57,
+      "pct": 69.156,
+      "gain": 24.025,
+      "ci": [
+        23.394,
+        24.644
+      ],
+      "wins": 100,
+      "ties": 0,
+      "losses": 0
+    }
+  }
+}

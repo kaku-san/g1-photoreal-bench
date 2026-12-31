@@ -33,3 +33,5 @@ def report(filename, policies, seeds, baseline):
 if __name__ == '__main__':
     stats = report('shifts.csv',['fixed','frequency','pairs','light'],range(1100,1200),'fixed')
     (out/'summary.json').write_text(json.dumps(stats,indent=2)+'\n')
+    dispatch = report('dispatch.csv',['pairs','dispatch'],range(2100,2200),'pairs')
+    (out/'dispatch.json').write_text(json.dumps(dispatch,indent=2)+'\n')
