@@ -12,7 +12,7 @@ def score(folder,write=False):
     result=folder/'results.json'
     if result.exists() and json.loads(result.read_text())['hashes']!=hashes: raise ValueError(f'evidence changed in {folder}')
     meta=json.loads((folder/'meta.json').read_text())
-    assert meta['world'] in ('cafe','warehouse','server_rack')
+    assert meta['world'] in ('cafe','warehouse','server_rack','mystery')
     assert meta['equality_count']==0 and meta['hz']==600
     with np.load(folder/'trajectories.npz',allow_pickle=False) as a:
         n=len(a['watch_xpos'])
