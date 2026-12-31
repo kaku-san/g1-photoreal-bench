@@ -1,0 +1,225 @@
+{
+  "matched": {
+    "30": {
+      "ACT": {
+        "n": 30,
+        "opposing_lift": 2,
+        "tray_placed": 6,
+        "final_stable": 1,
+        "clean_landing": 0,
+        "strict": 0,
+        "any_spill": 1,
+        "any_unsupported": 2,
+        "median_peak_lift_mm": 1.59
+      },
+      "vision": {
+        "n": 30,
+        "opposing_lift": 30,
+        "tray_placed": 30,
+        "final_stable": 30,
+        "clean_landing": 25,
+        "strict": 25,
+        "any_spill": 0,
+        "any_unsupported": 0,
+        "median_peak_lift_mm": 95.24
+      },
+      "heuristic": {
+        "n": 30,
+        "opposing_lift": 30,
+        "tray_placed": 30,
+        "final_stable": 30,
+        "clean_landing": 28,
+        "strict": 27,
+        "any_spill": 0,
+        "any_unsupported": 1,
+        "median_peak_lift_mm": 93.67
+      },
+      "oracle": {
+        "n": 30,
+        "opposing_lift": 30,
+        "tray_placed": 30,
+        "final_stable": 30,
+        "clean_landing": 23,
+        "strict": 23,
+        "any_spill": 0,
+        "any_unsupported": 0,
+        "median_peak_lift_mm": 95.3
+      }
+    }
+  },
+  "training": {
+    "sha256": "99b470dc74ddf6e1fa69ba10dc7422a329ba72032aa6f72378f8fdbedf203954",
+    "normalization": "34cae3cf4ec99216548b11c1bd07014b4d2be8c069b9106cf5452b5858523ef7",
+    "source": "lerobot/act_aloha_sim_transfer_cube_human",
+    "revision": "27aff44aa5fdde6442ecfbb38cfa41d6a8edbd4f",
+    "pretrained_sha": "6fe4fbeb8d5f9c5bf4a865c2d2385f67364816b197683757e580bc66a52aa7a2",
+    "archive_sha256": "d44e55ce7df1367c5ac6afe76530d3a7eeb1b4e82be0befb0cb1d9b52e78a41b",
+    "transferred": 34185792,
+    "steps": 8000,
+    "loss": [
+      [
+        0,
+        1.1740028858184814
+      ],
+      [
+        250,
+        0.14515811204910278
+      ],
+      [
+        500,
+        0.11122466623783112
+      ],
+      [
+        750,
+        0.09285609424114227
+      ],
+      [
+        1000,
+        0.07518962770700455
+      ],
+      [
+        1250,
+        0.08515524864196777
+      ],
+      [
+        1500,
+        0.07647339999675751
+      ],
+      [
+        1750,
+        0.06999988108873367
+      ],
+      [
+        2000,
+        0.06614246964454651
+      ],
+      [
+        2250,
+        0.05190509185194969
+      ],
+      [
+        2500,
+        0.05190163105726242
+      ],
+      [
+        2750,
+        0.048118095844984055
+      ],
+      [
+        3000,
+        0.05826057866215706
+      ],
+      [
+        3250,
+        0.048280537128448486
+      ],
+      [
+        3500,
+        0.03674612194299698
+      ],
+      [
+        3750,
+        0.0377102866768837
+      ],
+      [
+        4000,
+        0.03757655993103981
+      ],
+      [
+        4250,
+        0.038569964468479156
+      ],
+      [
+        4500,
+        0.04384300485253334
+      ],
+      [
+        4750,
+        0.03828894719481468
+      ],
+      [
+        5000,
+        0.03453803062438965
+      ],
+      [
+        5250,
+        0.03343135863542557
+      ],
+      [
+        5500,
+        0.033903416246175766
+      ],
+      [
+        5750,
+        0.03200133517384529
+      ],
+      [
+        6000,
+        0.029272669926285744
+      ],
+      [
+        6250,
+        0.027411755174398422
+      ],
+      [
+        6500,
+        0.034420255571603775
+      ],
+      [
+        6750,
+        0.030527791008353233
+      ],
+      [
+        7000,
+        0.03140980005264282
+      ],
+      [
+        7250,
+        0.02600514143705368
+      ],
+      [
+        7500,
+        0.028305746614933014
+      ],
+      [
+        7750,
+        0.02884032018482685
+      ]
+    ],
+    "gpu": "NVIDIA A10G",
+    "episodes": 80,
+    "train": [
+      0,
+      79
+    ],
+    "eval": [
+      100,
+      199
+    ],
+    "policy_hz": 20,
+    "action_hz": 60,
+    "physics_hz": 600
+  },
+  "attempts": 216,
+  "clean_rule": "final_stable and tray_placed and spills == collision_steps == 0",
+  "strict_rule": "original worlds.cafe.audit.audit_trial verified flag with zero unsupported ticks",
+  "scores_sha256": "5382b187977c3e98829273cfb97e32aaeeac4c94e3a929a857af4ed4860b09be",
+  "baseline_sha256": "8ae3ae4eca93755532fb02553c823c47c26315bb30f911d34458f9af75ab265b",
+  "data_files": {
+    "meta/info.json": "19ce927be4f67a724de5cf1b77bc7f66598501eb7fc9afec66e82bf493df38e3",
+    "meta/tasks.parquet": "772d216090fbc16f3b4c2ce91a8bd2830e3faa692c723db3a6d8c1de500ac228",
+    "meta/stats.json": "a75e32f2436cdb51255af183a0e7c6006719b0614e7765c538dfeb9ea253b584",
+    "meta/episodes/chunk-000/file-000.parquet": "ff0e2effd9cfbcf0585a0ff094de222e211f9abf9f53e683806401344b755dee",
+    "data/chunk-000/file-000.parquet": "200ece5e807010e2173adb4fb66c859fceb34f468ebb0ee27ace96fc40d465c1",
+    "data/chunk-000/file-001.parquet": "3ca190202b9d51bcef4e72adb6abc43ee9282236237318c61a46dc0e56ba1664",
+    "data/chunk-000/file-002.parquet": "7afa8776a701ca368ffe7bbe0f5807d24a0ed93cb28728d7893b3dc3d75365fc"
+  },
+  "training_index_sha256": "22461b7b75af40ca6c1042ce6a0434d1bf8aabd0d98807197af4b1f1c750bcac",
+  "archives": {
+    "eval-100-100.zip": "3c6de87ccccd62ab16233001a3838d822c8e88d55d817370f7e9022db2ee6840",
+    "eval-101-104.zip": "3d7db5d3a1ec940c3f95db3df8ea0f6b0b5d40b74cc4971600066acce7fde402",
+    "eval-105-109.zip": "73e91ac8916a841b22c26d0a943d35a767a806a56cf709bef7569dfd32274eb2",
+    "eval-110-119.zip": "88260ead3fdd4f9ca95e3e9344349557647aac6b281c87ee948f845dd5674fbf",
+    "eval-120-129.zip": "9976dd1668538ee9255e4218d45abb552931cf800156053d0cac993ef32760f9"
+  }
+}

@@ -71,6 +71,8 @@ These are simulated, standing transfers using wrist feedback. The earlier Astra 
 
 On 100 identical café starts, giving the controller the true position of the rim produced **73 passes**. Tracking the marked rim in camera images produced **75**. The largest improvement came from changing the movement. The hand approached from above the clutter, tightened in response to load and slip, and withdrew vertically. That version passed **84** times. It still received the true rim position. The test measures the combined changes and cannot tell us how much each one helped.
 
+[**Can ACT learn this from 80 passing demonstrations?**](results/CAFE_ACT.md) · [Matched café rows](results/cafe_neural_eval.csv) · [Counts and hashes](results/cafe_neural_summary.json)
+
 ![One square per seed for the three café controllers](gallery/cafe-stress.svg)
 
 In the [ten development starts](results/worldbench_development.csv), tracking passed 9, known position passed 8 and the high approach passed 7. Their ranking changed on the larger test.

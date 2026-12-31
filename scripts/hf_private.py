@@ -26,12 +26,12 @@ if [ "$TASK" = cafe ]; then
  pip install -q --no-deps lerobot==0.4.4
  export __EGL_VENDOR_LIBRARY_FILENAMES=/tmp/10_nvidia.json
  echo '{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}' >/tmp/10_nvidia.json
-else
- pip install -q --disable-pip-version-check 'huggingface_hub==2.9.0'
  if ! python -c 'import mujoco as mj; gl=mj.GLContext(128,128); gl.make_current(); gl.free()'; then
   unset __EGL_VENDOR_LIBRARY_FILENAMES
  fi
  python -c 'import mujoco as mj;gl=mj.GLContext(128,128); gl.make_current();from OpenGL import GL;print("EGL renderer",GL.glGetString(GL.GL_RENDERER)); gl.free()'
+else
+ pip install -q --disable-pip-version-check 'huggingface_hub==2.9.0'
 fi
 mkdir -p /tmp/arena
 cd /tmp/arena
