@@ -1,0 +1,35 @@
+{
+  "development": {
+    "original": {
+      "n": 8,
+      "clean": 8,
+      "verified": 0,
+      "early_loss": 8,
+      "fingers_at_landing": 0,
+      "spills": 0,
+      "median_peak_N": 7.684,
+      "max_peak_N": 12.91
+    },
+    "seated": {
+      "n": 8,
+      "clean": 8,
+      "verified": 8,
+      "early_loss": 0,
+      "fingers_at_landing": 8,
+      "spills": 0,
+      "median_peak_N": 14.796,
+      "max_peak_N": 18.813
+    },
+    "gentle": {
+      "n": 8,
+      "clean": 8,
+      "verified": 8,
+      "early_loss": 0,
+      "fingers_at_landing": 8,
+      "spills": 0,
+      "median_peak_N": 8.259,
+      "max_peak_N": 12.523
+    }
+  },
+  "winner": "gentle"
+}

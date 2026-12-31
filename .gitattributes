@@ -1,0 +1,4 @@
+*.csv text eol=lf
+*.npz binary
+*.png binary
+*.mp4 binary

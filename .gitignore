@@ -1,0 +1,13 @@
+upstream/
+.venv/
+__pycache__/
+runs/
+assets/
+*.blend*
+.cache/
+frames/
+*.log
+*.mp4
+!gallery/*.mp4
+gallery/*1080*.mp4
+.DS_Store
