@@ -2,6 +2,22 @@
 
 The original releases remain available in the [carton](../cross_load/v2) and [café](../CAFE_ACT.md) reports. This log separates development checks from simulation outcomes. All scores come from MuJoCo.
 
+## What changed on the last 100 starts?
+
+**Keep the overhead map alone for strict transfers.** It passed 87 of 100, compared with 86 with the original overhead ACT correction and 85 with the averaged correction. Both ACT versions landed 93 cups cleanly, one more than the map alone. Every version placed all 100 cups without losing any of the 28 simulated beads. A clean landing can still fail if the cup briefly has no support during the carry.
+
+Rounds 3 and 4 used the same 63 demonstrations, the same fitted map hash and the same validation-selected gain. The map-only scores matched on every start. Of the 100 ACT comparisons, only three strict verdicts changed. All three cups landed cleanly in both rounds. The numbers below count total unsupported simulation ticks at 600 Hz, so one tick lasts about 1.67 ms.
+
+| Start | Round 3 ACT | Round 4 ACT | Strict outcome |
+|---|---:|---:|---|
+| 135 | 1 tick | 0 ticks | Recovered |
+| 163 | 0 ticks | 5 ticks | Lost |
+| 169 | 0 ticks | 2 ticks | Lost |
+
+Against its own map-only control, Round 4 ACT gained three strict passes and lost five. On start 149 it avoided clutter. On start 163 it lost support for about 8.3 ms in total. The next engineering question is how to keep contact through handoff. These small differences on reused simulator starts do not establish a general advantage for any controller.
+
+[Round 3 rows](cafe-r3.csv) · [Round 4 rows](cafe-r4.csv) · [Final counts and model hashes](cafe-r4-summary.json) · [All comparisons](#where-did-the-failures-move)
+
 ## Round 2 · Earlier grip warnings
 
 **Better prediction did not improve strict carrying.** On 80 new loaded starts the fine-tuned controller passed 16. The first network passed 17 and the non-neural controller passed 16. No controller kept uninterrupted opposing palm contact through a successful sliding-load trial in either panel.
@@ -61,7 +77,7 @@ For a private checkout with access to the original runs, these commands regenera
 
 ## Round 4 protocol · Agree on the next movement
 
-ACT predicts 16 steps at once. Previously the controller kept just the first step and discarded the rest. Here we average up to four predictions **for the same instant**. For example, the command at tick 3 combines the first prediction made at tick 3 with the predictions for tick 3 made at ticks 2, 1 and 0. The history resets at each new start. No future image enters the decision.
+ACT predicts 16 steps at once. Previously the controller kept just the first step and discarded the rest. Here we average up to four predictions **for the same instant**. For example, at tick 3 the controller averages its current prediction with forecasts for this instant made at ticks 2, 1 and 0. The history resets at each new start. No future image enters the decision.
 
 We start again from the original ACT checkpoint and the same 63 overhead demonstrations. The training loss now also rewards matching the change in the teacher's correction from one tick to the next, with weight 0.5 and no padding. This tests both changes together. It cannot tell us which change mattered individually. The map-only control stays unchanged. The selection rule and validation starts stay fixed. Evaluation runs in paired batches of ten starts within the prepaid time limit. Compare rounds only on their shared starts.
 
@@ -79,6 +95,8 @@ These counts use the same 100 starts in every round, seeds 100–199. Contact an
 | cafe-r2 | Map + ACT | 26 | 0 | 74 | 74 | — |
 | cafe-r3 | Map | 8 | 7 | 92 | 87 | 17 / 5 |
 | cafe-r3 | Map + ACT | 7 | 9 | 93 | 86 | 16 / 4 |
+| cafe-r4 | Map | 8 | 7 | 92 | 87 | 0 / 0 |
+| cafe-r4 | Map + ACT | 7 | 10 | 93 | 85 | 1 / 2 |
 
 ### cafe-r2 · Lower approach
 
@@ -124,6 +142,34 @@ Under the strict rule, ACT rescued 0 starts that the map failed and lost 1 that 
 | Fitted map **+ ACT** | 100 | 93 | 86 |
 
 Under the strict rule, ACT rescued 3 starts that the map failed and lost 4 that the map passed.
+
+| Controller · 30 starts | Opposing lift | Clean | Strict |
+|---|---:|---:|---:|
+| Original ACT | 2 | 0 | 0 |
+| Vision heuristic | 30 | 25 | 25 |
+| Reactive with exact rim | 30 | 28 | 27 |
+| Plain oracle | 30 | 23 | 23 |
+| Fitted map | 30 | 28 | 27 |
+| Fitted map **+ ACT** | 30 | 28 | 26 |
+
+Under the strict rule, ACT rescued 1 starts that the map failed and lost 2 that the map passed.
+
+### cafe-r4 · Overhead with temporal averaging
+
+**100 matched starts**, seeds 100–199. The target is 100 pairs. 0 additional unmatched attempts are excluded. The first 30, when available, are a subset. Validation used seeds 80–89 and selected a correction multiplier of 1.0.
+
+[Rows](cafe-r4.csv) · [Training metadata, validation and counts](cafe-r4-summary.json)
+
+| Controller · 100 starts | Opposing lift | Clean | Strict |
+|---|---:|---:|---:|
+| Original ACT | 7 | 0 | 0 |
+| Vision heuristic | 100 | 75 | 75 |
+| Reactive with exact rim | 100 | 91 | 84 |
+| Plain oracle | 100 | 73 | 73 |
+| Fitted map | 100 | 92 | 87 |
+| Fitted map **+ ACT** | 100 | 93 | 85 |
+
+Under the strict rule, ACT rescued 3 starts that the map failed and lost 5 that the map passed.
 
 | Controller · 30 starts | Opposing lift | Clean | Strict |
 |---|---:|---:|---:|

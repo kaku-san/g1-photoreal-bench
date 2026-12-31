@@ -1,0 +1,182 @@
+{
+  "fit": {
+    "seeds": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31,
+      32,
+      34,
+      36,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      45,
+      46,
+      47,
+      48,
+      49,
+      51,
+      52,
+      53,
+      54,
+      56,
+      57,
+      58,
+      60,
+      61,
+      64,
+      65,
+      66,
+      67,
+      68,
+      70,
+      71,
+      72,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79
+    ],
+    "parent": "99b470dc74ddf6e1fa69ba10dc7422a329ba72032aa6f72378f8fdbedf203954",
+    "weights": "bc58ac6ea924885222aa8b7e7d0c147efa05c4432365ac20f06d407ce9de8518",
+    "geometry": "1b271afc16999e3d097da3648be3cf7400c46f63dc66277a5400c58678981c10",
+    "steps": 4000,
+    "loss": [
+      [
+        500,
+        0.5187618136405945
+      ],
+      [
+        1000,
+        0.4293164014816284
+      ],
+      [
+        1500,
+        0.348140150308609
+      ],
+      [
+        2000,
+        0.3614763021469116
+      ],
+      [
+        2500,
+        0.27074065804481506
+      ],
+      [
+        3000,
+        0.27100419998168945
+      ],
+      [
+        3500,
+        0.26023411750793457
+      ],
+      [
+        4000,
+        0.22218966484069824
+      ]
+    ],
+    "archive": "42942b606cfc82df4672430f8b2c62c78a49af819961d629b79af4e795c9173b",
+    "variant": "smooth"
+  },
+  "selection": {
+    "validation": {
+      "map": [
+        9,
+        10,
+        10
+      ],
+      "full": [
+        9,
+        10,
+        10
+      ],
+      "half": [
+        9,
+        10,
+        10
+      ]
+    },
+    "arm": "full",
+    "gain": 1.0
+  },
+  "matched": {
+    "30": {
+      "map": {
+        "n": 30,
+        "opposing_lift": 30,
+        "tray_placed": 30,
+        "final_stable": 30,
+        "clean_landing": 28,
+        "strict": 27,
+        "any_spill": 0,
+        "any_unsupported": 1,
+        "median_peak_lift_mm": 94.38
+      },
+      "full": {
+        "n": 30,
+        "opposing_lift": 30,
+        "tray_placed": 30,
+        "final_stable": 30,
+        "clean_landing": 28,
+        "strict": 26,
+        "any_spill": 0,
+        "any_unsupported": 2,
+        "median_peak_lift_mm": 94.22
+      }
+    },
+    "100": {
+      "map": {
+        "n": 100,
+        "opposing_lift": 100,
+        "tray_placed": 100,
+        "final_stable": 100,
+        "clean_landing": 92,
+        "strict": 87,
+        "any_spill": 0,
+        "any_unsupported": 7,
+        "median_peak_lift_mm": 94.26
+      },
+      "full": {
+        "n": 100,
+        "opposing_lift": 100,
+        "tray_placed": 100,
+        "final_stable": 100,
+        "clean_landing": 93,
+        "strict": 85,
+        "any_spill": 0,
+        "any_unsupported": 10,
+        "median_peak_lift_mm": 94.22
+      }
+    }
+  },
+  "unpaired": 0,
+  "csv_sha256": "ced8eaf59dbed5c05993cc0e8cdd2e46385a8302f172559ab6bd363a977f1358"
+}

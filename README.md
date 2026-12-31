@@ -31,6 +31,8 @@ The CPU-only v2 patch passed **24/80**, up from 19/80 for v1. Adding a small net
 
 **Overhead approach, all 100 pairs.** After refitting on demonstrations that approach the cup from above, the map alone reached **92 clean landings and 87 strict passes**. Clutter contact fell from 25 trials to 8, but 7 trials had a gap in support. Adding ACT gave **93 clean and 86 strict**. It rescued three strict failures and introduced four. Neither version spilled. The two approaches used different demonstration sets, so the gain cannot be attributed to height alone. [Compare the same starts across rounds](results/refinement#where-did-the-failures-move).
 
+**Final café comparison.** Averaging ACT predictions kept clean landings at **93/100**, but strict passes fell from **86 to 85**. The overhead map alone still led on continuous support and strict success with **87/100**. All three overhead policies placed every cup without a simulated spill. Brief losses of contact explain why clean landings can fail the stricter test. [See the three starts that changed](results/refinement#what-changed-on-the-last-100-starts).
+
 ## Three photoreal Cycles worlds
 
 **The box landed on the shelf in all ten supervised trials. Only three passed.** In the other seven, the robot briefly lost the required two-sided grip. The shortest gap lasted one physics step, about 1.7 milliseconds. You can miss it even in slow motion.
