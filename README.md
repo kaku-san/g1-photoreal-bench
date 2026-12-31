@@ -1,67 +1,107 @@
-# G1 café transfers
+# G1-WorldBench
 
-Can a standing Unitree G1 pick up an open cup from a moving counter, carry it and set it down without letting go too early?
+**The box landed on the shelf in all ten supervised trials. Only three passed.** In the other seven, the robot briefly lost the required two-sided grip. The shortest gap lasted one physics step, about 1.7 milliseconds. You can miss it even in slow motion.
 
-[Watch the three-camera replay](gallery/cafe.mp4) · [External view](gallery/external.mp4) · [Contact overlay](gallery/contact.png) · [Results for each start](results/timed.csv)
+[**Watch the 30-second film**](gallery/worldbench-flagship.mp4) · [Run it yourself](REPRODUCE.md) · [All scores](results/worldbench_leaderboard.csv) · [Five downloadable recordings](showcase) · [Original café study](V1.md)
 
-![One instant during the cup transfer, from an external camera, the head and the right wrist](gallery/cameras.png)
+[![Two Dex3 fingers pressing a power connector into a simulated rack. Open the 30-second film.](gallery/server-rack.png)](gallery/worldbench-flagship.mp4)
 
-**The first version dropped the cup the last few millimeters.** It landed upright and kept all 28 beads. Watching the score alone would have missed the problem. The contact records showed a gap between the fingers letting go and the counter taking the weight. Lowering the wrist target another centimeter gave the counter time to support the cup.
+We built three simulated tasks for the Unitree G1 and Dex3 hands. Each asks a question a final image can't answer. Did the fingers keep supporting the glass? Did the latch hold after the hand withdrew? Did the robot keep both feet planted while lifting a heavy carton?
 
-## What changed
+| Replay | What the hands did | What the audit found in this example |
+|---|---|---|
+| [Server rack](gallery/server-rack.mp4) | Push a loose connector along a shelf. Guide slack in an 18-link cable with the other hand. | [15.55 mm minimum engagement](showcase/server_rack/results.json) under a 2 N pull for half a second. Peak contact force was 10.85 N. |
+| [Café](gallery/cafe-v2.mp4) | Track a moving glass, slide the tray into place with the other hand and release. | [94 mm lift](showcase/cafe/results.json) with all 28 beans retained and no unsupported interval. |
+| [Warehouse](gallery/warehouse.mp4) | Squeeze a carton between palms, pivot and unload a wheeled trolley without stepping. | [3.89 kg lifted 170 mm](showcase/warehouse/results.json). The smallest center-of-mass margin was 22 mm. |
 
-The right hand uses a thumb and two fingers. MuJoCo computes their contact with a free cup or capped bottle. The pelvis and legs stay fixed. The source counter moves on a prescribed track. The robot has access to the simulated object position, known object type and wrist position. An inverse kinematics solver turns wrist targets into joint targets. Limited actuators drive the joints. The object has no hidden attachment to the hand.
+These are selected replays of local controllers. The film identifies each one and ends with two failed development trials. The 12 fps preview uses short extracts, retimed in the film. The robot sees simpler MuJoCo camera images during simulation. Cycles draws the replays afterward.
 
-The [previous tabletop benchmark](https://github.com/kaku-san/robot-manipulation-bench/tree/df18da60c8bb45929b3d31cca029cd93f0068dd5/cafe) supplied the objects, movement pattern and [Public Skills](skills.json). These are 24 numbers derived from 301 demonstrations, 167 bottle and 134 mug. For each object there are ten speed samples and two thresholds controlling closure and release. The approach path, finger posture, tracking logic and scoring were programmed. No new VLA or reinforcement learning model was trained.
+| [Café](worlds/cafe) | [Warehouse](worlds/warehouse) |
+|---|---|
+| [![Glass and tray](gallery/cafe-v2.png)](gallery/cafe-v2.mp4) | [![G1 standing on both feet beside a trolley](gallery/warehouse.png)](gallery/warehouse.mp4) |
 
-The primary grip target follows the archived Phase 10 geometry, 23 mm below the lip. The proposed 15 mm setting was also tried once. The cup stayed upright but the hand touched it again. That single test cannot establish an optimal grip depth. The extra 10–11 mm in the experiments below applies only during **placement**.
+## What made the biggest difference?
 
-## Two ways of using Astra
+On 100 identical café starts, giving the controller the true position of the rim produced **73 passes**. Tracking the marked rim in camera images produced **75**. The largest improvement came from changing the movement. The hand approached from above the clutter, tightened in response to load and slip, and withdrew vertically. That version passed **84** times. It still received the true rim position. The test measures the combined changes and cannot tell us how much each one helped.
 
-**1. Improve the code before the trial.** GPT-6.3 Astra examined the logs and tested three settings on eight positions each. Lowering the target 12 mm secured all placements but increased the peak force. Lowering it 10 mm worked just as often with less force. After freezing that choice, the original verified 0/4 and the revision verified 4/4 on new cup starts, two stationary and two moving. [Read the experiment](heuristic-results/README.md) and [inspect the 32 trials](heuristic-results/trials.csv).
+![One square per seed for the three café controllers](gallery/cafe-stress.svg)
 
-![A gap in support in the original trial and overlapping contact after the change](heuristic-results/contact-timeline.png)
+In the [ten development starts](results/worldbench_development.csv), tracking passed 9, known position passed 8 and the high approach passed 7. Their ranking changed on the larger test.
 
-**2. Give one instruction while the clock runs.** All four conditions used the same three moving development starts. The simulator ran at 300 physics steps per simulated second. The first 660 recorded joint-position frames match exactly across conditions for each seed. These replayed starts are separate from the held-out test.
+The new route reduced collisions from 27 to 9. Nine runs had support gaps, and two failed both checks. No method spilled a bean in these 300 trials. The test was more sensitive to contact and clearance than to spills. The glass holds rigid particles, so this result says little about carrying liquid coffee.
 
-| Controller | Extra descent | Carry duration | Upright, no loss | Verified |
-|---|---:|---:|---:|---:|
-| Original G1 port | 0 mm | 1.00 s | 3/3 | 0/3 |
-| Revised offline | 10 mm | 1.00 s | 3/3 | 3/3 |
-| Fixed comparison | 11 mm | 1.00 s | 3/3 | 3/3 |
-| Live Astra + controller | 11 mm | 1.05–1.11 s | 3/3 | 3/3 |
+## Did GPT-6.3 Astra help?
 
-Astra read numerical cup position, velocity and wrist telemetry during a nine-second moving observation period. Each [decision](results/clock-choices.json) arrived 3.35–3.44 seconds after launch, before the 5.6-second manipulation sequence. Astra retained the default 11 mm descent and adjusted carry duration. The local controller handled every joint command. No images went to Astra. This test does not establish an advantage from live supervision or measure in-flight reactions to slips.
+**The total stayed at 30 of 40 with or without supervision.** Each pair started from the same recorded robot and world configuration. The local controller continued moving while Astra reviewed one synchronized set of head and wrist images plus sensor readings at startup. It could change carry timing and seating depth, grip pressure or the rack push limit. Only the local controller generated joint commands. This experiment used no VLA weights.
 
-The selected runs finished in about 14.60 seconds each. The clock never waited for a decision. Individual frames ran up to 126 ms late. Earlier overloaded runs fell behind by seconds and one missed its decision. Their [logs](results/rt-choices.json) and [all recording hashes](results/archive.csv) remain available. **61 recordings include diagnostics and repeats.** The table covers 12 trials.
+![Paired results showing passes, on-time replies and individual gains and losses](gallery/supervision.svg)
 
-## How to check a transfer
+| Task | Local | Local + Astra | What actually happened |
+|---|---:|---:|---|
+| Café | 17/20 | 17/20 | 18 replies changed commands. Both controllers failed starts 114–116. |
+| Rack | 10/10 | 10/10 | All 10 replies missed the 2.63 s deadline. Every command stayed identical to local control. |
+| Warehouse | 3/10 | 3/10 | Nine replies changed commands. Start 100 improved and 106 regressed. |
 
-* **Clean** requires a lift with opposing finger contact, no counted spill, no drop below the height limit, peak tilt at most 45°, and ten consecutive 20 Hz checks with stable, upright placement in the destination and the hand off.
-* **Verified** adds release, withdrawal, no unsupported interval detected during transfer and no subsequent touch. The [independent audit](audit.py) checks opposing loaded contacts during lift, destination support at the end and bead positions. Contact samples can miss events between frames.
-* **Coffee** consists of 28 independent spheres. This tests retention of loose contents. It cannot predict real fluid sloshing. The bottle is capped. There is no hardware or walking test.
+[Paired commands, response times and hashes](results/worldbench_paired.csv) · [Control records](results/worldbench_controls.csv) · [58 review logs](results/worldbench_reviews.jsonl) · [Every row of the main study](results/worldbench_trials.csv)
 
-The [preview cup](examples/cup/results.json) rose 91.39 mm, tilted at most 1.77° and retained all beads. The [bottle](examples/bottle/results.json) rose 85.27 mm. Both passed verification. Compare the [early release](examples/early-release/results.json). These illustrative runs use 600 Hz physics and no live supervisor. All three include 60 Hz trajectory files with poses, commands, phases, spill counts and contacts. Contact rows store frame, two geometry IDs, position, normal and force components from the last physics substep.
+The warehouse controller that **knew the carton dimensions** passed 9/10 with a fixed grip and 10/10 with feedback. The supervision study withheld those dimensions from both controllers. Both had to estimate the grasp from contact. All variants had a fixed workcell layout and hidden payload mass and center of mass. Comparing 10/10 with 3/10 would mix up the effects of geometry and supervision.
 
-## Reproduce on Apple Silicon
+For the café pairs we reran the local controller at the supervisor’s 1.00 s fallback carry duration. The wider stress test used 1.04 s. For the rack, each pair reuses the local tactile trial. The main table therefore has **390 trials**, plus **30 additional matched controls**. The 40 pairs overlap that table.
 
-Use Git, uv, Python 3.12, Blender 5.2 with Metal and FFmpeg. Run from the repository root. Setup downloads the pinned G1 assets separately. The clip and example data can be viewed without setup.
+### What happened after contact?
 
-```sh
-./setup.sh
-.venv/bin/python record.py runs/new-cup --cfg '{"seat":0.010}'
-.venv/bin/python record.py runs/new-bottle --kind bottle
-.venv/bin/python audit.py
-./stills.sh
-./batch.sh
+The first review happens before pickup. [Median reply times](results/worldbench_stats.json) were 2.40 s for café, 3.06 s for warehouse and 3.29 s for rack. The rack gives a reply only 2.63 s to arrive. In a [second pilot](results/worldbench_contact.csv), Astra saw a new image and sensor readings near contact on three starts per world. **All nine second replies missed their deadlines.** The startup adjustment still applied to three warehouse runs. A stronger computer or faster model could change the timing. A 5.6-second café trial took 12.45 seconds of wall time at the median. Both clocks constrained the first reply. These measurements describe this particular agent bridge on a busy Mac. They do not establish a hard real-time control rate.
+
+**What Astra actually saw on warehouse start 100** · Each image stacks the head camera over the two wrists. These are the original inputs from the two-review pilot.
+
+| Before moving | 2.35 seconds into the lift sequence |
+|---|---|
+| ![Initial head and wrist images](gallery/warehouse-review.png) | ![In-contact head and wrist images](gallery/warehouse-contact.png) |
+
+Astra first asked for 3.5 N more grip. The controller applied it. After seeing the lift it requested 3.8 N, but the reply took 3.67 seconds against a 3.25-second budget. The local controller kept the initial adjustment and completed the transfer.
+
+### What the offline experiments taught us
+
+* [Café release](results/discovery) · Astra inspected force traces and proposed reducing pressure as the glass landed. The rule went from 3/6 to 5/6 on selected development cases. On ten fresh starts the original and revised controllers each passed 8/10, with identical verdicts.
+* [Warehouse grip](results/warehouse_discovery) · Losses often began on lift-off. A separate controller tightened its grip as the wrists took the load. It improved from 4/6 to 5/6 on fresh pilot starts. On [20 more starts](results/warehouse_discovery/repeat.csv), the same frozen rule improved **11/20 to 16/20** and reduced the number of physics steps with missing support from **33 to 5**. This was a local control change, independent of online supervision.
+* [Rack retention](worlds/server_rack) · Removing the latch springs let the connector pull free. The audit rejected it. All three local variants passed the ten normal starts, so this range of offsets leaves little room to distinguish controllers.
+
+## How the simulation works
+
+```mermaid
+flowchart LR
+    O[Camera pixels and joint and wrist sensors] --> C[Local controller]
+    O --> S[Optional Astra review]
+    S -->|Bounded settings before deadline| C
+    C -->|Actuator targets| M[MuJoCo at 600 Hz]
+    M --> O
+    M --> E[Recorded poses and contact loads]
+    E --> A[Independent audit]
+    E --> B[Blender replay]
+    A --> R[Results and failure examples]
+    B --> R
 ```
 
-The scripts render the saved examples. Blender replays the MuJoCo poses offline using Cycles, AgX and denoising. The café and lighting are visual scenery. The wire overlay approximates the mesh outlines and draws recorded contact points. The preview uses 12 fps. The batch renders both objects at 30 fps, with 1920×1080 external views, 960×540 head and wrist views and 1080p composites in `gallery/`. Existing frame files are reused. Set `BLENDER` to override the executable.
+* **What we specified** — the workcell, approach paths, grip phases, inverse kinematics, force adjustments, camera calibration and scoring thresholds. These are specialized controllers. There was no neural training or hardware deployment.
+* **What the camera supplied** — the café tracker fits a circle to a colored rim using head RGB and depth. It updates the approach until 1.49 s. The wrists provide extra views for the supervisor. [Replay the pixels](scripts/replay_pixels.py) to regenerate all 336 commands for both a pass and a collision without reading the object state.
+* **What physics supplied** — the effects of friction, gravity, cable bending, wheel motion and changing support. No payload is attached to a hand by a weld or equality constraint. The café and rack have a fixed lower body. The warehouse has a free pelvis, 12 actuated leg joints and added rubber palm pads. G1 maintains a stance without walking.
+* **What we measured** — the [offline audit](core/audit.py) checks watched contact loads at 600 Hz. The archive stores full poses and controls at 60 Hz and camera frames at 20 Hz when enabled. [Joint speed checks](core/limits.py) compare recorded speeds with the [Unitree URDF](https://github.com/unitreerobotics/unitree_ros/blob/master/robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf) at 60 Hz. They cannot exclude shorter peaks.
 
-The [heuristic study](heuristic-results/README.md#reproduce) has its own commands. To audit the original full experiment, unpack the companion `g1-recordings.zip` at the project root in a fresh copy. Run `.venv/bin/python audit.py` and compare `runs/audit.csv` with `results/archive.csv`. Run `.venv/bin/python benchmark.py` to check matched starts and rebuild the timing table. The three packaged examples alone cannot rebuild that table.
+## Start here
 
-For a new live test, launch `.venv/bin/python record.py runs/new-live --live --wait 9 --hz 300 --seed 2`. An external agent must read `obs.json` and atomically rename its JSON reply to `action.json` in the run folder. The recorder accepts one reply and logs when it applied. Without an agent it continues on defaults. Check the decisions list before counting a supervised trial. No API credentials or model client are bundled.
+```sh
+git clone https://github.com/kaku-san/g1-photoreal-bench.git
+cd g1-photoreal-bench
+./setup.sh
+.venv/bin/python -m scripts.verify_release
+.venv/bin/python -m scripts.replay_pixels
+.venv/bin/python -m worlds.base server_rack bimanual --first 100
+```
 
-## Credits
+See [the reproduction guide](REPRODUCE.md) for the full sweep, controls, hardware, credit use, missing API telemetry, source assets and render settings. The raw archive is local with private Hugging Face storage for the cloud runs. The public repo includes five full recordings, all main trial scorecards and separate pilot results. The original study remains available at [feabc22](https://github.com/kaku-san/g1-photoreal-bench/tree/feabc22). See the [v1 glass replay](gallery/legacy-glass.mp4) and [external](gallery/glass-main.png), [head](gallery/glass-head.png) and [wrist](gallery/glass-wrist.png) stills with the new studio.
 
-[Unitree G1 and Dex3 model via Lucky Robots](https://github.com/luckyrobots/g1-manipulation-challenge/tree/0e9d1f9b61772905c9f7997b527f221dc7800fc9) · [Tabletop sources and demonstration credits](https://github.com/kaku-san/robot-manipulation-bench/blob/df18da60c8bb45929b3d31cca029cd93f0068dd5/cafe/ten/CREDITS.md) · [MuJoCo](https://github.com/google-deepmind/mujoco) · [Blender](https://www.blender.org/) with bundled interior HDRI · [FFmpeg](https://ffmpeg.org/). The [heuristic search](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) and [offline replay](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/PlayGround_Reconstruction) projects inspired the approach. Dream-1 was skipped because access and credits could not be verified.
+## Credits and scope
+
+The model comes from [Lucky Robots](https://github.com/luckyrobots/g1-manipulation-challenge) and [Unitree](https://www.unitree.com/opensource). Setup fetches those files separately under their upstream terms. We used [MuJoCo](https://github.com/google-deepmind/mujoco), NumPy, SciPy, OpenCV, Pillow, [Blender](https://www.blender.org/), [Poly Haven CC0 materials](https://polyhaven.com/license), [FFmpeg](https://ffmpeg.org/) and [Hugging Face Jobs](https://huggingface.co/docs/hub/jobs). The release builds on [our earlier manipulation benchmark](https://github.com/kaku-san/robot-manipulation-bench) and [learning guide](https://github.com/kaku-san/robot-manipulation-bench-guide).
+
+[Argon Robotics](https://argonrobotics.ai/simreal) inspired the rack presentation. [Kratik Lodha](https://x.com/kratikl_/status/2132503533442482439) and the [EgoViz-120 box task](https://data.humaid.co/open-source/egoviz-120/clips/unloading-and-placing-box-on-shelf-7115c084e3af17ba6cef28ed54e2f564) inspired the warehouse design. [Frank Dou](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/PlayGround_Reconstruction) and [Jiayi Weng](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) inspired the replay and controller experiments. These are independent simulations, with no head-to-head results against those projects, π0.5 or GR00T. Dream-1 was skipped because we could not verify access. Dishwashing, Dex5-S, scanned rooms, walking and hardware validation remain future work.

@@ -1,0 +1,110 @@
+{
+  "cafe": {
+    "n": 20,
+    "solo": 17,
+    "supervised": 17,
+    "accepted": 18,
+    "changed": 18,
+    "gains": [],
+    "losses": [],
+    "median_response_s": 2.399,
+    "median_wall_s": 12.45,
+    "speed_flags": {
+      "oracle": {
+        "trials_over_limit": 0,
+        "max_ratio": 0.414009
+      },
+      "vision": {
+        "trials_over_limit": 0,
+        "max_ratio": 0.413549
+      },
+      "heuristic": {
+        "trials_over_limit": 0,
+        "max_ratio": 0.699246
+      },
+      "astra_vision": {
+        "trials_over_limit": 0,
+        "max_ratio": 0.411152
+      }
+    },
+    "oracle": {
+      "hits": 27,
+      "gaps": 0,
+      "spills": 0,
+      "wins_vs_oracle": 0,
+      "losses_vs_oracle": 0
+    },
+    "vision": {
+      "hits": 25,
+      "gaps": 0,
+      "spills": 0,
+      "wins_vs_oracle": 2,
+      "losses_vs_oracle": 0
+    },
+    "heuristic": {
+      "hits": 9,
+      "gaps": 9,
+      "spills": 0,
+      "wins_vs_oracle": 16,
+      "losses_vs_oracle": 5
+    }
+  },
+  "warehouse": {
+    "n": 10,
+    "solo": 3,
+    "supervised": 3,
+    "accepted": 9,
+    "changed": 9,
+    "gains": [
+      100
+    ],
+    "losses": [
+      106
+    ],
+    "median_response_s": 3.062,
+    "median_wall_s": 17.65,
+    "speed_flags": {
+      "oracle": {
+        "trials_over_limit": 0,
+        "max_ratio": 0.11306
+      },
+      "heuristic": {
+        "trials_over_limit": 0,
+        "max_ratio": 0.116979
+      },
+      "astra_vision": {
+        "trials_over_limit": 0,
+        "max_ratio": 0.11779
+      }
+    }
+  },
+  "server_rack": {
+    "n": 10,
+    "solo": 10,
+    "supervised": 10,
+    "accepted": 0,
+    "changed": 0,
+    "gains": [],
+    "losses": [],
+    "median_response_s": 3.291,
+    "median_wall_s": 8.539,
+    "speed_flags": {
+      "oracle": {
+        "trials_over_limit": 0,
+        "max_ratio": 0.011231
+      },
+      "heuristic": {
+        "trials_over_limit": 0,
+        "max_ratio": 0.011154
+      },
+      "bimanual": {
+        "trials_over_limit": 0,
+        "max_ratio": 0.038849
+      },
+      "astra_vision": {
+        "trials_over_limit": 0,
+        "max_ratio": 0.011154
+      }
+    }
+  }
+}

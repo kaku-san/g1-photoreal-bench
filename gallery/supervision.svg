@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 522" width="1200" height="522">
+<title>Did Astra change the outcome?</title>
+<rect rx="22" width="1200" height="522" fill="#08151f"/>
+<text x="40" y="49" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#85f3ce">G1 WORLDBENCH     /     SIMULATION</text>
+<text x="40" y="109" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#f3f8f8">Did Astra change the outcome?</text>
+<text x="40" y="151" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#b1c4cc">One camera review at the start. Each row compares the same controller and starting scenes.</text>
+<text x="40" y="215" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#b1c4cc">Task</text>
+<text x="280" y="215" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#b1c4cc">Solo passes</text>
+<text x="482" y="215" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#b1c4cc">With Astra</text>
+<text x="690" y="215" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#b1c4cc">On time</text>
+<text x="840" y="215" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#b1c4cc">Gained</text>
+<text x="1000" y="215" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#b1c4cc">Lost</text>
+<text x="40" y="274" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#f3f8f8">Café</text>
+<text x="280" y="274" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#f3f8f8">17 / 20</text>
+<rect x="280" y="286" width="125" height="6" rx="4" fill="#27404d"/>
+<rect x="280" y="286" width="106.25" height="6" rx="4" fill="#f3f8f8"/>
+<text x="482" y="274" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#85f3ce">17 / 20</text>
+<rect x="482" y="286" width="125" height="6" rx="4" fill="#27404d"/>
+<rect x="482" y="286" width="106.25" height="6" rx="4" fill="#85f3ce"/>
+<text x="690" y="274" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#ffca72">18 / 20</text>
+<rect x="690" y="286" width="125" height="6" rx="4" fill="#27404d"/>
+<rect x="690" y="286" width="112.5" height="6" rx="4" fill="#ffca72"/>
+<text x="840" y="274" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#f3f8f8">None</text>
+<text x="1000" y="274" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#f3f8f8">None</text>
+<text x="40" y="351" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#f3f8f8">Warehouse</text>
+<text x="280" y="351" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#f3f8f8">3 / 10</text>
+<rect x="280" y="363" width="125" height="6" rx="4" fill="#27404d"/>
+<rect x="280" y="363" width="37.5" height="6" rx="4" fill="#f3f8f8"/>
+<text x="482" y="351" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#85f3ce">3 / 10</text>
+<rect x="482" y="363" width="125" height="6" rx="4" fill="#27404d"/>
+<rect x="482" y="363" width="37.5" height="6" rx="4" fill="#85f3ce"/>
+<text x="690" y="351" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#ffca72">9 / 10</text>
+<rect x="690" y="363" width="125" height="6" rx="4" fill="#27404d"/>
+<rect x="690" y="363" width="112.5" height="6" rx="4" fill="#ffca72"/>
+<text x="840" y="351" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#85f3ce">100</text>
+<text x="1000" y="351" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#ff967d">106</text>
+<text x="40" y="428" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#f3f8f8">Rack</text>
+<text x="280" y="428" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#f3f8f8">10 / 10</text>
+<rect x="280" y="440" width="125" height="6" rx="4" fill="#27404d"/>
+<rect x="280" y="440" width="125.0" height="6" rx="4" fill="#f3f8f8"/>
+<text x="482" y="428" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#85f3ce">10 / 10</text>
+<rect x="482" y="440" width="125" height="6" rx="4" fill="#27404d"/>
+<rect x="482" y="440" width="125.0" height="6" rx="4" fill="#85f3ce"/>
+<text x="690" y="428" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#ffca72">0 / 10</text>
+<rect x="690" y="440" width="125" height="6" rx="4" fill="#27404d"/>
+<text x="840" y="428" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#f3f8f8">None</text>
+<text x="1000" y="428" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#f3f8f8">None</text>
+<text x="40" y="496" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#b1c4cc">Gained and lost list seed IDs. Late replies leave the robot on its local controller.</text>
+</svg>

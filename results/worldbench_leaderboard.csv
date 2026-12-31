@@ -1,0 +1,12 @@
+world,mode,trials,verified,rate,accepted,rechecked
+cafe,oracle,100,73,0.73,,100
+cafe,vision,100,75,0.75,,100
+cafe,heuristic,100,84,0.84,,100
+cafe,astra_vision,20,17,0.85,18,20
+warehouse,oracle,10,9,0.9,,10
+warehouse,heuristic,10,10,1.0,,10
+warehouse,astra_vision,10,3,0.3,9,10
+server_rack,oracle,10,10,1.0,,10
+server_rack,heuristic,10,10,1.0,,10
+server_rack,bimanual,10,10,1.0,,10
+server_rack,astra_vision,10,10,1.0,0,10
