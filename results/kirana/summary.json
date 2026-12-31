@@ -1,0 +1,190 @@
+{
+  "false": {
+    "fixed": {
+      "orders": 320.0,
+      "byClose": 311.93,
+      "onTime": 121.21,
+      "median": 163.13,
+      "p90": 326.8,
+      "walk": 11558.52,
+      "swapWalk": 0.0,
+      "setup": 0.0,
+      "refills": 47.56,
+      "wait": 70.47,
+      "elapsed": 3695.09,
+      "deferred": 0.0,
+      "pct": 37.878,
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 100,
+      "losses": 0
+    },
+    "frequency": {
+      "orders": 320.0,
+      "byClose": 316.27,
+      "onTime": 139.53,
+      "median": 139.02,
+      "p90": 278.71,
+      "walk": 11320.26,
+      "swapWalk": 758.66,
+      "setup": 256.57,
+      "refills": 47.56,
+      "wait": 125.82,
+      "elapsed": 3651.71,
+      "deferred": 0.01,
+      "pct": 43.603,
+      "gain": 5.725,
+      "ci": [
+        4.956,
+        6.525
+      ],
+      "wins": 93,
+      "ties": 0,
+      "losses": 7
+    },
+    "pairs": {
+      "orders": 320.0,
+      "byClose": 316.4,
+      "onTime": 148.23,
+      "median": 131.21,
+      "p90": 272.21,
+      "walk": 11151.16,
+      "swapWalk": 701.8,
+      "setup": 240.82,
+      "refills": 47.56,
+      "wait": 94.88,
+      "elapsed": 3651.67,
+      "deferred": 0.0,
+      "pct": 46.322,
+      "gain": 8.444,
+      "ci": [
+        7.803,
+        9.091
+      ],
+      "wins": 100,
+      "ties": 0,
+      "losses": 0
+    },
+    "light": {
+      "orders": 320.0,
+      "byClose": 313.8,
+      "onTime": 131.03,
+      "median": 152.27,
+      "p90": 314.27,
+      "walk": 11452.84,
+      "swapWalk": 142.18,
+      "setup": 63.82,
+      "refills": 47.56,
+      "wait": 79.99,
+      "elapsed": 3675.38,
+      "deferred": 0.0,
+      "pct": 40.947,
+      "gain": 3.069,
+      "ci": [
+        2.622,
+        3.528
+      ],
+      "wins": 91,
+      "ties": 1,
+      "losses": 8
+    }
+  },
+  "true": {
+    "fixed": {
+      "orders": 320.0,
+      "byClose": 315.37,
+      "onTime": 129.01,
+      "median": 153.79,
+      "p90": 299.36,
+      "walk": 11379.8,
+      "swapWalk": 0.0,
+      "setup": 0.0,
+      "refills": 43.02,
+      "wait": 73.55,
+      "elapsed": 3662.54,
+      "deferred": 0.0,
+      "pct": 40.316,
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 100,
+      "losses": 0
+    },
+    "frequency": {
+      "orders": 320.0,
+      "byClose": 316.31,
+      "onTime": 135.09,
+      "median": 143.43,
+      "p90": 267.54,
+      "walk": 11363.36,
+      "swapWalk": 758.66,
+      "setup": 256.57,
+      "refills": 43.02,
+      "wait": 119.9,
+      "elapsed": 3652.91,
+      "deferred": 0.0,
+      "pct": 42.216,
+      "gain": 1.9,
+      "ci": [
+        1.153,
+        2.659
+      ],
+      "wins": 61,
+      "ties": 6,
+      "losses": 33
+    },
+    "pairs": {
+      "orders": 320.0,
+      "byClose": 316.32,
+      "onTime": 144.73,
+      "median": 134.79,
+      "p90": 259.53,
+      "walk": 11207.94,
+      "swapWalk": 701.8,
+      "setup": 240.82,
+      "refills": 43.02,
+      "wait": 96.29,
+      "elapsed": 3653.13,
+      "deferred": 0.0,
+      "pct": 45.228,
+      "gain": 4.912,
+      "ci": [
+        4.241,
+        5.6
+      ],
+      "wins": 94,
+      "ties": 0,
+      "losses": 6
+    },
+    "light": {
+      "orders": 320.0,
+      "byClose": 315.88,
+      "onTime": 139.0,
+      "median": 143.54,
+      "p90": 289.53,
+      "walk": 11304.22,
+      "swapWalk": 142.18,
+      "setup": 63.82,
+      "refills": 43.02,
+      "wait": 78.78,
+      "elapsed": 3657.44,
+      "deferred": 0.0,
+      "pct": 43.438,
+      "gain": 3.122,
+      "ci": [
+        2.628,
+        3.631
+      ],
+      "wins": 91,
+      "ties": 4,
+      "losses": 5
+    }
+  }
+}
