@@ -65,19 +65,30 @@ Each row uses the same starts within its panel. A clean landing requires a stabl
 
 ### cafe-r2 · Lower approach
 
-**10 matched starts**, seeds 100–109. The target is 100 pairs. 0 additional unmatched attempts are excluded. The first 30, when available, are a subset. Validation used seeds 80–89 and selected a correction multiplier of 0.5.
+**50 matched starts**, seeds 100–149. The target is 100 pairs. 0 additional unmatched attempts are excluded. The first 30, when available, are a subset. Validation used seeds 80–89 and selected a correction multiplier of 0.5.
 
 [Rows](cafe-r2.csv) · [Training metadata, validation and counts](cafe-r2-summary.json)
 
-| Controller · 10 starts | Opposing lift | Clean | Strict |
+| Controller · 50 starts | Opposing lift | Clean | Strict |
 |---|---:|---:|---:|
-| Original ACT | 0 | 0 | 0 |
-| Vision heuristic | 10 | 10 | 10 |
-| Reactive with exact rim | 10 | 10 | 10 |
-| Plain oracle | 10 | 10 | 10 |
-| Fitted map | 10 | 10 | 10 |
-| Fitted map **+ ACT** | 10 | 10 | 10 |
+| Original ACT | 3 | 0 | 0 |
+| Vision heuristic | 50 | 39 | 39 |
+| Reactive with exact rim | 50 | 45 | 44 |
+| Plain oracle | 50 | 37 | 37 |
+| Fitted map | 50 | 39 | 39 |
+| Fitted map **+ ACT** | 50 | 38 | 38 |
 
-Relative to the map alone, ACT gained 0 strict passes and lost 0 on these same starts.
+Relative to the map alone, ACT gained 0 strict passes and lost 1 on these same starts.
+
+| Controller · 30 starts | Opposing lift | Clean | Strict |
+|---|---:|---:|---:|
+| Original ACT | 2 | 0 | 0 |
+| Vision heuristic | 30 | 25 | 25 |
+| Reactive with exact rim | 30 | 28 | 27 |
+| Plain oracle | 30 | 23 | 23 |
+| Fitted map | 30 | 25 | 25 |
+| Fitted map **+ ACT** | 30 | 24 | 24 |
+
+Relative to the map alone, ACT gained 0 strict passes and lost 1 on these same starts.
 
 The new systems use depth, calibration, a colored rim and a time-indexed movement fit. Comparing them with the original RGB policy measures all these changes together. The comparison with the map alone isolates the contribution of the ACT correction. The original baselines are archived. These results do not establish performance on hardware or on cups without a marked rim.

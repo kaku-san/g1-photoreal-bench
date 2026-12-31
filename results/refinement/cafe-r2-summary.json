@@ -120,31 +120,55 @@
     "gain": 0.5
   },
   "matched": {
-    "10": {
+    "30": {
       "map": {
-        "n": 10,
-        "opposing_lift": 10,
-        "tray_placed": 10,
-        "final_stable": 10,
-        "clean_landing": 10,
-        "strict": 10,
+        "n": 30,
+        "opposing_lift": 30,
+        "tray_placed": 30,
+        "final_stable": 30,
+        "clean_landing": 25,
+        "strict": 25,
         "any_spill": 0,
         "any_unsupported": 0,
-        "median_peak_lift_mm": 95.61
+        "median_peak_lift_mm": 95.12
       },
       "half": {
-        "n": 10,
-        "opposing_lift": 10,
-        "tray_placed": 10,
-        "final_stable": 10,
-        "clean_landing": 10,
-        "strict": 10,
+        "n": 30,
+        "opposing_lift": 30,
+        "tray_placed": 30,
+        "final_stable": 30,
+        "clean_landing": 24,
+        "strict": 24,
         "any_spill": 0,
         "any_unsupported": 0,
-        "median_peak_lift_mm": 95.69
+        "median_peak_lift_mm": 95.39
+      }
+    },
+    "50": {
+      "map": {
+        "n": 50,
+        "opposing_lift": 50,
+        "tray_placed": 50,
+        "final_stable": 50,
+        "clean_landing": 39,
+        "strict": 39,
+        "any_spill": 0,
+        "any_unsupported": 0,
+        "median_peak_lift_mm": 95.3
+      },
+      "half": {
+        "n": 50,
+        "opposing_lift": 50,
+        "tray_placed": 50,
+        "final_stable": 50,
+        "clean_landing": 38,
+        "strict": 38,
+        "any_spill": 0,
+        "any_unsupported": 0,
+        "median_peak_lift_mm": 95.39
       }
     }
   },
   "unpaired": 0,
-  "csv_sha256": "95fe6d86b2ebc520476ee6e504d65f12e550493996471bc08535e6f27e9ba66c"
+  "csv_sha256": "3a62d1806b438948dff456550d76975235d8812d22962b715f2af4435f182984"
 }
