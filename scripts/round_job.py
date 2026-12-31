@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import re
 import shutil
 import zipfile
@@ -9,6 +10,33 @@ from decimal import Decimal
 from pathlib import Path
 
 from scripts.hf_private import BOOT, CACHE, IMAGE, digest
+
+
+def available_credit(api):
+    """Conservative ceiling for this campaign, even if the account is topped up."""
+    credit = api.get_credits()
+    assert credit.billing_mode == "prepaid"
+    limit = Decimal("2.083474")
+    for p in sorted(CACHE.glob("*-r*/job.json")):
+        previous = json.loads(p.read_text())
+        info = api.inspect_job(job_id=previous["id"])
+        if info.status.stage not in (
+            "COMPLETED",
+            "ERROR",
+            "CANCELED",
+            "CANCELLED",
+            "FAILED",
+            "TIMEOUT",
+        ):
+            raise RuntimeError(f"Unsettled job in {p}")
+        if info.started_at and info.finished_at:
+            minutes = max(
+                1, math.ceil((info.finished_at - info.started_at).total_seconds() / 60)
+            )
+        else:
+            minutes = previous["minutes"]
+        limit -= minutes * Decimal(previous["price_per_minute"])
+    return min(limit, Decimal(str(credit.balance_usd)))
 
 
 def run(args):
@@ -29,7 +57,7 @@ def run(args):
         assert repo == job["repo"]
         info = api.dataset_info(repo, files_metadata=True)
         assert info.private
-        for f in info.siblings:
+        for f in sorted(info.siblings, key=lambda f: not f.rfilename.endswith(".json")):
             if not f.rfilename.startswith(job["prefix"] + "/"):
                 continue
             rel = Path(f.rfilename).relative_to(job["prefix"])
@@ -45,7 +73,7 @@ def run(args):
             shutil.copyfile(src, out)
         print(api.inspect_job(job_id=job["id"]).status.stage, info.sha)
         return
-    if marker.exists():
+    if marker.exists() or (dest / "submission.lock").exists():
         raise RuntimeError("Already submitted")
     base = CACHE / (task + ".zip")
     assert digest(base) == parent["sha256"]
@@ -70,6 +98,30 @@ def run(args):
             if task == "shock" or n != "act.safetensors":
                 z.write(CACHE / task / n, "prior/" + n)
         if task == "cafe":
+            if args.variant == "overhead":
+                z.write("scripts/refine_overhead.py")
+                manifests = []
+                for seed in range(80):
+                    path = CACHE / "high" / f"{seed:03d}.npz"
+                    trace = CACHE / "high" / "recordings" / str(seed)
+                    score = json.loads((trace / "results.json").read_text())
+                    assert score["seed"] == seed and score["mode"] == "heuristic"
+                    assert digest(trace / "trajectories.npz") == score["sha256"]
+                    assert score["verified"] == path.exists()
+                    manifests.append(
+                        dict(
+                            seed=seed,
+                            verified=score["verified"],
+                            trace=score["sha256"],
+                            sha256=digest(path) if path.exists() else None,
+                        )
+                    )
+                    if path.exists():
+                        z.write(path, "high/" + path.name)
+                assert sum(m["verified"] for m in manifests) > 35
+                manifest = json.dumps(manifests, indent=2)
+                z.writestr("high/manifest.json", manifest)
+                (dest / "demos.json").write_text(manifest)
             z.write("policies/vision_pose.py")
             z.write(CACHE / task / "dataset-hashes.json", "prior/dataset-hashes.json")
             z.writestr(
@@ -112,9 +164,7 @@ def run(args):
     if not __debug__:
         raise RuntimeError("No optimized execution")
     assert api.dataset_info(repo).private
-    credit = api.get_credits()
-    assert credit.billing_mode == "prepaid"
-    available = Decimal(str(credit.balance_usd))
+    available = available_credit(api)
     assert (
         available <= Decimal(str(args.ceiling))
         and price * (args.minutes + 1) <= available

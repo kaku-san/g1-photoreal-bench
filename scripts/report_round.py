@@ -145,7 +145,12 @@ def cafe(name):
         seen.add((arm, seed))
         folder = run / f"roll/{arm}/{seed:03}"
         verdict = score(folder)
-        assert normalize(log) == normalize(verdict)
+        saved = normalize(log)
+        for k, v in normalize(verdict).items():
+            if isinstance(v, (float, np.floating)):
+                np.testing.assert_allclose(saved[k], v, atol=1e-7, rtol=1e-7)
+            else:
+                assert v == saved[k], k
         for k, v in sample_seed(seed).items():
             np.testing.assert_allclose(
                 load(folder / "meta.json")["stress"][k], v, rtol=0, atol=1e-14

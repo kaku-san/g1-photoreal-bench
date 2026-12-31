@@ -46,8 +46,11 @@ def basis(xy):
 def load(get, variant):
     import cv2
     import pyarrow.parquet as pq
-    import torch
 
+    if variant == "overhead":
+        from scripts.refine_overhead import load_high
+
+        return fit_map(*load_high())
     from scripts.hf_train_cafe_vla import VIEWS
     from worlds.cafe.physics import model
 
@@ -94,6 +97,12 @@ def load(get, variant):
             ):
                 accept.append(e)
     x, a, xy = map(np.stack, (states, actions, positions))
+    return fit_map(im, x, a, xy, accept)
+
+
+def fit_map(im, x, a, xy, accept):
+    import torch
+
     # One approach family avoids averaging incompatible wrist paths. No scripted IK targets.
     design = np.array([basis(xy[:, t]) for t in range(112)])
     coeff = []

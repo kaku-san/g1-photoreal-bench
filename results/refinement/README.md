@@ -41,3 +41,20 @@ scripts/round_carry.sh
 .venv/bin/python -m scripts.report_round carry-r2
 shasum -a 256 -c results/refinement/SHA256SUMS
 ```
+
+## Round 3 protocol · Move above the clutter
+
+We ran one fixed reactive teacher on each training seed from 0 to 79 and retained the 63 passes. The teacher sees the exact rim during demonstration collection. It raises the open hand above the neighboring objects before descending. The 17 failures stay out of optimization. The next candidate starts from the original 80-episode ACT checkpoint with this new set for the second fit. The same regression and visual correction architecture allows a comparison with the lower approach. Both the approach and the set of successful demonstrations differ. We cannot attribute the difference to height alone.
+
+The candidate uses the same 80–89 validation set to select between two nonzero gains, then attempts paired starts beginning at 100 with the correction enabled and disabled. The initial panel is the first 30 full pairs. Partial batches and unpaired results stay outside headline totals. A shared test set supports paired comparisons but becomes weaker evidence of generalization with repeated reuse. No test trajectory or test score enters the optimizer.
+
+[Demonstration collector](../../scripts/cafe_high_demos.py) · [Collection manifest](overhead-demos.json) · [GPU image preparation](../../scripts/refine_overhead.py)
+
+For a private checkout with access to the original runs, these commands regenerate demonstrations, check status and reconstruct scores from finished jobs. They do not launch GPU training.
+
+```bash
+.venv/bin/python -m scripts.cafe_high_demos
+.cache/launch/bin/python -m scripts.round_status cafe-r2
+.cache/launch/bin/python -m scripts.round_job cafe-r2 --download
+.venv/bin/python -m scripts.report_round cafe-r2
+```
