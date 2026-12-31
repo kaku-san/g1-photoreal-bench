@@ -1,0 +1,125 @@
+{
+  "span": {
+    "constrained": {
+      "correct": 385,
+      "missed": 5,
+      "wrong": 10,
+      "false_dispatch": 39,
+      "cut_dispatch": 48,
+      "calibration_violations": 0,
+      "clean": [
+        89,
+        316,
+        382
+      ]
+    },
+    "pooled": {
+      "correct": 266,
+      "missed": 134,
+      "wrong": 0,
+      "false_dispatch": 0,
+      "cut_dispatch": 0,
+      "calibration_violations": 0,
+      "clean": [
+        266,
+        266,
+        266
+      ]
+    },
+    "local": {
+      "correct": 388,
+      "missed": 12,
+      "wrong": 0,
+      "false_dispatch": 0,
+      "cut_dispatch": 0,
+      "calibration_violations": 0,
+      "clean": [
+        388,
+        388,
+        388
+      ]
+    }
+  },
+  "ring": {
+    "constrained": {
+      "correct": 324,
+      "missed": 47,
+      "wrong": 29,
+      "false_dispatch": 27,
+      "cut_dispatch": 49,
+      "calibration_violations": 0,
+      "clean": [
+        216,
+        320,
+        324
+      ]
+    },
+    "pooled": {
+      "correct": 16,
+      "missed": 384,
+      "wrong": 0,
+      "false_dispatch": 0,
+      "cut_dispatch": 0,
+      "calibration_violations": 0,
+      "clean": [
+        16,
+        16,
+        16
+      ]
+    },
+    "local": {
+      "correct": 145,
+      "missed": 255,
+      "wrong": 0,
+      "false_dispatch": 1,
+      "cut_dispatch": 0,
+      "calibration_violations": 0,
+      "clean": [
+        145,
+        145,
+        145
+      ]
+    }
+  },
+  "fork": {
+    "constrained": {
+      "correct": 149,
+      "missed": 194,
+      "wrong": 57,
+      "false_dispatch": 22,
+      "cut_dispatch": 45,
+      "calibration_violations": 0,
+      "clean": [
+        9,
+        68,
+        142
+      ]
+    },
+    "pooled": {
+      "correct": 0,
+      "missed": 400,
+      "wrong": 0,
+      "false_dispatch": 0,
+      "cut_dispatch": 0,
+      "calibration_violations": 0,
+      "clean": [
+        0,
+        0,
+        0
+      ]
+    },
+    "local": {
+      "correct": 59,
+      "missed": 341,
+      "wrong": 0,
+      "false_dispatch": 0,
+      "cut_dispatch": 0,
+      "calibration_violations": 0,
+      "clean": [
+        51,
+        59,
+        59
+      ]
+    }
+  }
+}

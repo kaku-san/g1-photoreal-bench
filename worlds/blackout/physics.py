@@ -16,7 +16,7 @@ EDGES = {
 PULSE = np.sin(np.pi * np.arange(22) / 22) ** 2
 
 
-def matrices(kind, seeds):
+def matrices(kind, seeds, first_link=1.0):
     # Positive masses and independent spring and damping elements.
     edges = EDGES[kind]
     incidence = np.zeros((len(edges), N))
@@ -28,6 +28,7 @@ def matrices(kind, seeds):
         r = np.random.default_rng(int(seed))
         m = r.uniform(0.55, 0.95, N)
         k = r.uniform(3200.0, 5600.0, len(edges))
+        k[0] *= first_link
         if kind == "fork":
             m[11:] *= 2.8
         if kind == "ring":
@@ -40,9 +41,9 @@ def matrices(kind, seeds):
     return m, K, C, incidence
 
 
-def simulate(kind, seeds, drive):
+def simulate(kind, seeds, drive, first_link=1.0):
     """Semi-implicit Euler, rest start. Drive is force at node 0. Read node 10."""
-    m, K, C, D = matrices(kind, seeds)
+    m, K, C, D = matrices(kind, seeds, first_link)
     n = len(seeds)
     x = np.zeros((n, N))
     v = x.copy()
@@ -70,10 +71,10 @@ def shift(a):
     return np.stack([np.roll(a, i * GAP, axis=1) for i in range(SLOTS)], -1)
 
 
-def basis(kind, seeds, thin=1):
+def basis(kind, seeds, thin=1, first_link=1.0):
     # Linear until first budget crossing, which ends eligibility. A basis
     # response lets us try many signals without repeating integration.
-    x, a, e = simulate(kind, seeds, pulses(np.eye(SLOTS)[:1]))
+    x, a, e = simulate(kind, seeds, pulses(np.eye(SLOTS)[:1]), first_link)
 
     def delayed(v):
         z = shift(v)
