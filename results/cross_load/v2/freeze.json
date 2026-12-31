@@ -1,0 +1,33 @@
+{
+  "v2": {
+    "source_bytes": 100656,
+    "source_sha256": "d8b57ac41f895931e04fc949840c1db61932d3540c9927309193d0bd2ec2f326"
+  },
+  "sha256": {
+    "worlds/cross_load/residual_v2.py": "59a447afe6d69b465bb861ace860ea7d29909562438abdd4f612dea579b0c65e",
+    "worlds/cross_load/run_v2.py": "e45230506aed8c99416862c0b7da8275549e833af497921bc8fe32e60c52a603",
+    "worlds/cross_load/stop.py": "e16d01ce3815e08c5e490c540b1bb387b86a7f37456156aef9421bb03c62f0a5",
+    "worlds/cross_load/seal_v2.py": "75215c6a50cba65c9e5c5b8291566180c8018173e1cfce83af1b00a92bda3322",
+    "worlds/cross_load/sweep_v2.py": "dfed547c2cd101d194e366c563e469d84d8e46351b61312ff5f9f9cce0b7378b",
+    "results/cross_load/freeze.json": "69bad83b8592d4dd61613de439ef266c0b9f2b83e5aeffe602747f091b6c2bc7",
+    "results/cross_load/paired.csv": "13a3b8e3c828fdd4dbbbc625203decc7021bf2fdb22a4ee674bd42e42900ab0c",
+    "results/cross_load/stops/paired.csv": "b8869ec5af462cda885860a05a3effb069c765891f2552931aee5c1dcf799cc8"
+  },
+  "development": [
+    "booster_k1",
+    "unitree_g1",
+    "unitree_h1_2"
+  ],
+  "untuned": "booster_t1",
+  "pilot_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "old_panel": "300\u2013309, 4 robots, 2 load types. v0 and v1 reused from 83185b5.",
+  "fresh_panel": "600\u2013609, 4 robots, 2 load types plus empty. All arms use the same initial states and seeds.",
+  "decision": "Pilot C retained for upright performance and strict passes on development starts. No changes after sealing."
+}

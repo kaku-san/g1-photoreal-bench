@@ -19,3 +19,6 @@ gallery/*.partial.mp4
 results/cross_load/baseline/*.json
 results/cross_load/paired/*.json
 results/cross_load/stops/*/*.json
+
+results/cross_load/v2/[36]00/*.json
+results/cross_load/net/[36]00/*.json
