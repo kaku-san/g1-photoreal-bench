@@ -33,6 +33,25 @@ def allocate(customers, stations):
     return sorted(result, key=lambda o: o["lane"])
 
 
+def bagged_in_sequence(order, events):
+    """Verify hand contact at the presentation point before every bag entry."""
+    need = sorted(i["id"] for i in order["items"])
+    expected = [v["id"] for v in order["slots"] if v["id"] in need]
+    if sorted(expected) != need or [e["sku"] for e in events] != expected:
+        return False
+    last = order["arrival"]
+    for row in events:
+        if (
+            row["contact_s"] is None
+            or row["entered_s"] is None
+            or not last <= row["contact_s"] < row["entered_s"]
+            or (row["travel_cm"] or 0) < 6.5
+        ):
+            return False
+        last = row["entered_s"]
+    return True
+
+
 def checkout(meta):
     """Verify the complete manifest before issuing any simulated receipt."""
     journal = []
@@ -51,6 +70,14 @@ def checkout(meta):
         delivered = bool(
             r["passed"]
             and when is not None
+            and (
+                not o.get("bagging")
+                or (
+                    r["checks"].get("bagged_by_hand")
+                    and bagged_in_sequence(o, r.get("bagging", []))
+                    and r["bagging"][-1]["entered_s"] <= o["events"]["packed"]
+                )
+            )
             and r["checks"]["items"]
             and r["checks"]["released"]
             and r["checks"]["collected"]

@@ -1,0 +1,345 @@
+{
+  "tickets": [
+    {
+      "items": [
+        {
+          "id": 380,
+          "name": "Sambar mix",
+          "size": "Mini",
+          "kg": 0.064
+        },
+        {
+          "id": 36,
+          "name": "Salt",
+          "size": "Regular",
+          "kg": 0.1
+        },
+        {
+          "id": 126,
+          "name": "Ginger tea",
+          "size": "Regular",
+          "kg": 0.058
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.069
+        }
+      ],
+      "label": "Rainy chai",
+      "guest": "Dev",
+      "order": 13095,
+      "arrival": 1.59,
+      "slots": [
+        {
+          "id": 36,
+          "name": "Salt",
+          "size": "Regular",
+          "kg": 0.1
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.069
+        },
+        {
+          "id": 380,
+          "name": "Sambar mix",
+          "size": "Mini",
+          "kg": 0.064
+        },
+        {
+          "id": 126,
+          "name": "Ginger tea",
+          "size": "Regular",
+          "kg": 0.058
+        },
+        {
+          "id": 389,
+          "kg": 0.078,
+          "name": "Raisins",
+          "size": "Bulk"
+        }
+      ],
+      "speed": 0.77,
+      "lane": 1,
+      "dest": 2.52,
+      "total": 128,
+      "bagging": true
+    },
+    {
+      "items": [
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.057
+        },
+        {
+          "id": 195,
+          "name": "Jaljeera",
+          "size": "Mini",
+          "kg": 0.07
+        },
+        {
+          "id": 326,
+          "name": "Instant noodles",
+          "size": "Regular",
+          "kg": 0.056
+        },
+        {
+          "id": 325,
+          "name": "Instant noodles",
+          "size": "Mini",
+          "kg": 0.103
+        },
+        {
+          "id": 361,
+          "name": "Pav",
+          "size": "Regular",
+          "kg": 0.093
+        }
+      ],
+      "label": "Quick bite",
+      "guest": "Ravi",
+      "order": 13092,
+      "arrival": 0.61,
+      "slots": [
+        {
+          "id": 325,
+          "name": "Instant noodles",
+          "size": "Mini",
+          "kg": 0.103
+        },
+        {
+          "id": 361,
+          "name": "Pav",
+          "size": "Regular",
+          "kg": 0.093
+        },
+        {
+          "id": 195,
+          "name": "Jaljeera",
+          "size": "Mini",
+          "kg": 0.07
+        },
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.057
+        },
+        {
+          "id": 326,
+          "name": "Instant noodles",
+          "size": "Regular",
+          "kg": 0.056
+        }
+      ],
+      "speed": 0.7,
+      "lane": 2,
+      "dest": 2.77,
+      "total": 204,
+      "bagging": true
+    },
+    {
+      "items": [
+        {
+          "id": 486,
+          "name": "Pen",
+          "size": "Regular",
+          "kg": 0.088
+        },
+        {
+          "id": 51,
+          "name": "Turmeric",
+          "size": "Regular",
+          "kg": 0.059
+        },
+        {
+          "id": 371,
+          "name": "Tomato ketchup",
+          "size": "Regular",
+          "kg": 0.068
+        }
+      ],
+      "label": "Late shift",
+      "guest": "Asha",
+      "order": 13093,
+      "arrival": 0.97,
+      "slots": [
+        {
+          "id": 486,
+          "name": "Pen",
+          "size": "Regular",
+          "kg": 0.088
+        },
+        {
+          "id": 371,
+          "name": "Tomato ketchup",
+          "size": "Regular",
+          "kg": 0.068
+        },
+        {
+          "id": 51,
+          "name": "Turmeric",
+          "size": "Regular",
+          "kg": 0.059
+        },
+        {
+          "id": 310,
+          "kg": 0.078,
+          "name": "Cornflakes",
+          "size": "Mini"
+        },
+        {
+          "id": 476,
+          "kg": 0.078,
+          "name": "Bath sponge",
+          "size": "Regular"
+        }
+      ],
+      "speed": 0.67,
+      "lane": 3,
+      "dest": 2.63,
+      "total": 140,
+      "bagging": true
+    },
+    {
+      "items": [
+        {
+          "id": 328,
+          "name": "Instant noodles",
+          "size": "Value",
+          "kg": 0.096
+        },
+        {
+          "id": 141,
+          "name": "Coconut water",
+          "size": "Regular",
+          "kg": 0.076
+        },
+        {
+          "id": 326,
+          "name": "Instant noodles",
+          "size": "Regular",
+          "kg": 0.071
+        },
+        {
+          "id": 371,
+          "name": "Tomato ketchup",
+          "size": "Regular",
+          "kg": 0.075
+        }
+      ],
+      "label": "Late shift",
+      "guest": "Meera",
+      "order": 13091,
+      "arrival": 0.29,
+      "slots": [
+        {
+          "id": 328,
+          "name": "Instant noodles",
+          "size": "Value",
+          "kg": 0.096
+        },
+        {
+          "id": 141,
+          "name": "Coconut water",
+          "size": "Regular",
+          "kg": 0.076
+        },
+        {
+          "id": 371,
+          "name": "Tomato ketchup",
+          "size": "Regular",
+          "kg": 0.075
+        },
+        {
+          "id": 326,
+          "name": "Instant noodles",
+          "size": "Regular",
+          "kg": 0.071
+        },
+        {
+          "id": 132,
+          "kg": 0.078,
+          "name": "Rose syrup",
+          "size": "Family"
+        }
+      ],
+      "speed": 0.71,
+      "lane": 4,
+      "dest": 2.49,
+      "total": 180,
+      "bagging": true
+    },
+    {
+      "items": [
+        {
+          "id": 426,
+          "name": "Scrub pad",
+          "size": "Regular",
+          "kg": 0.094
+        },
+        {
+          "id": 406,
+          "name": "Detergent",
+          "size": "Regular",
+          "kg": 0.09
+        },
+        {
+          "id": 428,
+          "name": "Scrub pad",
+          "size": "Value",
+          "kg": 0.095
+        }
+      ],
+      "label": "Home care",
+      "guest": "Kabir",
+      "order": 13094,
+      "arrival": 1.29,
+      "slots": [
+        {
+          "id": 428,
+          "name": "Scrub pad",
+          "size": "Value",
+          "kg": 0.095
+        },
+        {
+          "id": 426,
+          "name": "Scrub pad",
+          "size": "Regular",
+          "kg": 0.094
+        },
+        {
+          "id": 406,
+          "name": "Detergent",
+          "size": "Regular",
+          "kg": 0.09
+        },
+        {
+          "id": 97,
+          "kg": 0.078,
+          "name": "Maida",
+          "size": "Family"
+        },
+        {
+          "id": 456,
+          "kg": 0.078,
+          "name": "Cotton",
+          "size": "Regular"
+        }
+      ],
+      "speed": 0.74,
+      "lane": 5,
+      "dest": 2.87,
+      "total": 93,
+      "bagging": true
+    }
+  ],
+  "error": "MuJoCo clock reset at 7.5825 seconds",
+  "receipts": []
+}

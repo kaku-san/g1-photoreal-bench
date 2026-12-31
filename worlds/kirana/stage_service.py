@@ -65,6 +65,8 @@ skin = [
 ]
 signwhite = mat("Printed white", (0.95, 0.96, 0.88), 0.48, 0, 0.22)
 jade = mat("Paid", (0.02, 0.81, 0.35), 0.27, 0, 1.2)
+if meta.get("bagging"):
+    exec(compile(Path("worlds/kirana/stage_thaila.py").read_text(), "thaila", "exec"))
 guests = []
 for i, ticket in enumerate(meta["tickets"]):
     p = f"s{i}_" if i else ""
@@ -74,9 +76,10 @@ for i, ticket in enumerate(meta["tickets"]):
     guest = link(p + "guest")
     basket = link(p + "basket")
     for sign, side in [(1, "left"), (-1, "right")]:
+        sweep = meta.get("bagging") and side == "right"
         cube(
-            (0.105, -sign * 0.049, 0),
-            (0.106, 0.052, 0.058),
+            (0.105, -sign * 0.049, -0.010 if sweep else 0),
+            (0.106, 0.052, 0.078 if sweep else 0.058),
             rubber,
             0.006,
             link(p + side + "_wrist_yaw_link"),
@@ -85,72 +88,87 @@ for i, ticket in enumerate(meta["tickets"]):
     cube((0, 0, -0.40), (0.118, 0.12, 0.732), green, 0.005, feed)
     cube((0.395, y - 0.282, 0.029), (0.25, 0.96, 0.055), brass, 0.009)
     cube((0.395, y - 0.282, 0.056), (0.103, 0.925, 0.012), black, 0.004)
-    # Magazine at the rear of each lane. The moving split gates and every pack have their own recorded transforms.
-    for side in [-1, 1]:
-        cube((0.395, y - 0.565 + side * 0.15, 1.02), (0.36, 0.024, 0.041), green, 0.003)
-        cube(
-            (0.395 + side * 0.18, y - 0.565, 1.012), (0.024, 0.31, 0.035), green, 0.004
-        )
-    cube((0.214, y - 0.565, 0.50), (0.04, 0.20, 1.0), green, 0.006)
-    cube((0.207, y - 0.565, 1.14), (0.05, 0.30, 0.25), teak, 0.009)
-    cube((0.205, y - 0.565, 1.264), (0.13, 0.32, 0.04), red, 0.003)
-    text_front((0.234, y - 0.565, 1.214), "BAY   0" + str(i + 1), 0.043, cream)
-    for j, u in enumerate(ticket["slots"]):
-        for side in ["a", "b"]:
+    if meta.get("bagging"):
+        thaila_station(ticket, p, y, basket)
+    else:
+        # Magazine at the rear of each lane. The moving split gates and every pack have their own recorded transforms.
+        for side in [-1, 1]:
             cube(
-                (0, 0, 0),
-                (0.052, 0.04, 0.01),
-                turmeric,
-                0.0008,
-                link(p + side + str(j)),
+                (0.395, y - 0.565 + side * 0.15, 1.02),
+                (0.36, 0.024, 0.041),
+                green,
+                0.003,
             )
-        pack = link(p + "item" + str(j))
-        c = palette[u["id"] % 8]
-        cube((0, 0, 0), (0.092, 0.036, 0.110), c, 0.002, pack)
-        cube((0, 0, 0.055), (0.091, 0.035, 0.001), cream, 0.0002, pack)
-        label(
-            (0, 0, 0.0558),
-            u["name"].upper(),
-            min(0.014, 0.124 / max(1, len(u["name"]))),
-            black,
-            (0, 0, 0),
-            pack,
-        )
-        for s in [-1, 1]:
-            cube((s * 0.0464, 0, 0), (0.0008, 0.031, 0.091), cream, 0.0001, pack)
-            tag = label(
-                (s * 0.04695, 0, 0),
-                u["name"].upper(),
-                min(0.012, 0.126 / len(u["name"])),
-                red,
-                (pi / 2, 0, s * pi / 2),
-                pack,
+            cube(
+                (0.395 + side * 0.18, y - 0.565, 1.012),
+                (0.024, 0.31, 0.035),
+                green,
+                0.004,
             )
-            tag.rotation_mode = "QUATERNION"
-            tag.rotation_quaternion = tag.rotation_euler.to_quaternion()
-            from mathutils import Quaternion
-
-            tag.rotation_quaternion = (
-                Quaternion((1, 0, 0), s * pi / 2) @ tag.rotation_quaternion
-            )
-            cube((0, s * 0.0182, 0.008), (0.083, 0.0006, 0.034), cream, 0.0001, pack)
+        cube((0.214, y - 0.565, 0.50), (0.04, 0.20, 1.0), green, 0.006)
+        cube((0.207, y - 0.565, 1.14), (0.05, 0.30, 0.25), teak, 0.009)
+        cube((0.205, y - 0.565, 1.264), (0.13, 0.32, 0.04), red, 0.003)
+        text_front((0.234, y - 0.565, 1.214), "BAY   0" + str(i + 1), 0.043, cream)
+        for j, u in enumerate(ticket["slots"]):
+            for side in ["a", "b"]:
+                cube(
+                    (0, 0, 0),
+                    (0.052, 0.04, 0.01),
+                    turmeric,
+                    0.0008,
+                    link(p + side + str(j)),
+                )
+            pack = link(p + "item" + str(j))
+            c = palette[u["id"] % 8]
+            cube((0, 0, 0), (0.092, 0.036, 0.110), c, 0.002, pack)
+            cube((0, 0, 0.055), (0.091, 0.035, 0.001), cream, 0.0002, pack)
             label(
-                (0, s * 0.0186, 0.008),
+                (0, 0, 0.0558),
                 u["name"].upper(),
-                min(0.014, 0.122 / len(u["name"])),
+                min(0.014, 0.124 / max(1, len(u["name"]))),
                 black,
-                (pi / 2, 0, pi if s == 1 else 0),
+                (0, 0, 0),
                 pack,
             )
-    cube((0, 0, -0.070), (0.146, 0.248, 0.01), turmeric, 0.001, basket)
-    for s in [-1, 1]:
-        cube((s * 0.069, 0, 0.005), (0.008, 0.248, 0.14), green, 0.001, basket)
-        cube((0, s * 0.119, 0.005), (0.13, 0.01, 0.14), green, 0.001, basket)
-        cube((0, s * 0.133, 0.068), (0.146, 0.018, 0.014), turmeric, 0.002, basket)
-        cube((s * 0.0735, 0, 0.004), (0.001, 0.198, 0.095), cream, 0.0002, basket)
-        mark = text_front if s == 1 else text_back
-        mark((s * 0.0743, 0, 0.022), "#" + str(ticket["order"]), 0.046, green, basket)
-        mark((s * 0.0743, 0, -0.018), ticket["guest"].upper(), 0.024, red, basket)
+            for s in [-1, 1]:
+                cube((s * 0.0464, 0, 0), (0.0008, 0.031, 0.091), cream, 0.0001, pack)
+                tag = label(
+                    (s * 0.04695, 0, 0),
+                    u["name"].upper(),
+                    min(0.012, 0.126 / len(u["name"])),
+                    red,
+                    (pi / 2, 0, s * pi / 2),
+                    pack,
+                )
+                tag.rotation_mode = "QUATERNION"
+                tag.rotation_quaternion = tag.rotation_euler.to_quaternion()
+                from mathutils import Quaternion
+
+                tag.rotation_quaternion = (
+                    Quaternion((1, 0, 0), s * pi / 2) @ tag.rotation_quaternion
+                )
+                cube(
+                    (0, s * 0.0182, 0.008), (0.083, 0.0006, 0.034), cream, 0.0001, pack
+                )
+                label(
+                    (0, s * 0.0186, 0.008),
+                    u["name"].upper(),
+                    min(0.014, 0.122 / len(u["name"])),
+                    black,
+                    (pi / 2, 0, pi if s == 1 else 0),
+                    pack,
+                )
+        cube((0, 0, -0.070), (0.146, 0.248, 0.01), turmeric, 0.001, basket)
+        for s in [-1, 1]:
+            cube((s * 0.069, 0, 0.005), (0.008, 0.248, 0.14), green, 0.001, basket)
+            cube((0, s * 0.119, 0.005), (0.13, 0.01, 0.14), green, 0.001, basket)
+            cube((0, s * 0.133, 0.068), (0.146, 0.018, 0.014), turmeric, 0.002, basket)
+            cube((s * 0.0735, 0, 0.004), (0.001, 0.198, 0.095), cream, 0.0002, basket)
+            mark = text_front if s == 1 else text_back
+            mark(
+                (s * 0.0743, 0, 0.022), "#" + str(ticket["order"]), 0.046, green, basket
+            )
+            mark((s * 0.0743, 0, -0.018), ticket["guest"].upper(), 0.024, red, basket)
     # Return rails and green tray. Contact surface follows the simulated slide.
     cube((desk + 0.24, y, 0.36), (0.836, 0.624, 0.72), green, 0.022)
     for j in range(10):
@@ -344,6 +362,8 @@ def kirana_camera(frame):
                 o.rotation_quaternion = (en - st).to_track_quat("Z", "Y")
                 o.scale = (r, r, (en - st).length / 2 + 0.03)
             hand.location = wrist
+    if meta.get("bagging"):
+        return thaila_camera(frame)
     if t < 0.95:
         return (2.43, 0.29, 1.53), (3.775, 1.65, 1.188), 31
     if t < 2.20:

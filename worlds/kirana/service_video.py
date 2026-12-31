@@ -32,7 +32,7 @@ def font(size, bold=False):
     return ImageFont.load_default(size=size)
 
 
-def encode(path, size, frames, expected=20 * T):
+def encode(path, size, frames, expected=20 * T, fps="20"):
     if path.suffix == ".png":
         next(frames).save(path)
         return
@@ -48,7 +48,7 @@ def encode(path, size, frames, expected=20 * T):
         "-s",
         size,
         "-r",
-        "20",
+        fps,
         "-i",
         "-",
         "-c:v",
@@ -73,11 +73,11 @@ def encode(path, size, frames, expected=20 * T):
             raise RuntimeError(f"Incomplete film ({count} frames)")
 
 
-def status(o, r, t):
+def status(o, r, t, duration=T):
     e = o["events"]
     state = "Waiting"
     for when, label in [
-        (o["arrival"], "Dispensing"),
+        (o["arrival"], "Bagging" if o.get("bagging") else "Dispensing"),
         (e["packed"], "Packed"),
         (e["lifted"], "Carrying"),
         (e["arrived"], "At counter"),
@@ -86,7 +86,10 @@ def status(o, r, t):
     ]:
         if when is not None and t >= when:
             state = label
-    if t >= T - 0.65:
+    if state == "Bagging":
+        n = sum(u["entered_s"] is not None and u["entered_s"] < t for u in r["bagging"])
+        state = f"Bagging   {n}/{len(o['items'])}"
+    if t >= duration - 0.65:
         state = "Received" if r["passed"] else "Review"
     return state
 
@@ -95,7 +98,8 @@ def board(root, single=None):
     meta = json.loads((root / "meta.json").read_text())
     tickets = meta["tickets"]
     controls = np.load(root / "controls.npz")
-    m = model(tickets)
+    duration = meta.get("seconds", T)
+    m = model(tickets, meta.get("bagging", False))
     d = mj.MjData(m)
     d.qpos[:] = controls["start"]
     mj.mj_forward(m, d)
@@ -113,7 +117,7 @@ def board(root, single=None):
     cam.lookat[1] = 2.55
     frames = controls["ctrl"]
     with mj.Renderer(shown, height=768, width=760, max_geom=5000) as renderer:
-        for k in range(HZ * T):
+        for k in range(HZ * duration):
             if k % (HZ // RATE) == 0:
                 d.ctrl[:] = frames[k // (HZ // RATE)]
             if k % 20 == 0 and (single is None or k == single * 20):
@@ -143,7 +147,7 @@ def board(root, single=None):
                     reversed(list(zip(tickets, meta["results"])))
                 ):
                     y = 84 + row * 151
-                    st = status(o, r, t)
+                    st = status(o, r, t, duration)
                     pen.line((783, y, 1222, y), fill="#3e5655")
                     pen.text(
                         (785, y + 14),
@@ -231,6 +235,58 @@ def shop(root, folder):
         yield im
 
 
+def thaila_shop(root, folder):
+    """The first 24.75 seconds of seed 42, sampled every third 40 Hz pose."""
+    meta = json.loads((root / "meta.json").read_text())
+    assert meta["seed"] == 42 and meta["controller"] == "thaila"
+    assert all(r["passed"] for r in meta["results"])
+    assert meta["tickets"][0]["guest"] == "Ravi"
+    # Keep captions short enough to read at phone width.
+    shots = [
+        (0, "NUKKAD KIRANA", "Five customers. Five Unitree G1s."),
+        (
+            1.45,
+            "ORDER 424",
+            "The right hand pushes tea into an open thaila.",
+        ),
+        (3.44, "PACKING", "Salt goes in next. Each pack moves freely."),
+        (5.49, "KABIR   /   ORDER 422", "Two packets inside. Both hands grip the bag."),
+        (7.7, "FIVE COUNTERS", "Shorter orders leave the packing bench first."),
+        (
+            9.73,
+            "ORDER 424",
+            "The last packet goes in. All five IDs must match.",
+        ),
+        (12.53, "PICKUP", "The G1 squeezes the reinforced sides and lifts."),
+        (15.27, "WALKING", "The loaded bag rests between the palms."),
+        (18.20, "PICKUP COUNTERS", "Each G1 walks to its assigned customer."),
+        (19.58, "HANDOFF   /   RAVI", "The tray waits until both hands are clear."),
+        (
+            21.70,
+            "ORDER 424",
+            "Ravi’s five packs reach his tray. Simulated bill Rs 170.",
+        ),
+        (23.25, "SEED 42   /   COMPLETE", "18 packets delivered across 5 orders."),
+    ]
+    for j in range(330):
+        t = j * 3 / 40
+        _, title, sub = [row for row in shots if row[0] <= t][-1]
+        if 1.45 <= t < 5.49 or 9.73 <= t < 15.27:
+            count = sum(e["entered_s"] <= t for e in meta["results"][0]["bagging"])
+            title += f"     •     RAVI’S BAG    {count} / 5"
+        im = Image.new("RGB", (704, 474), BG)
+        with Image.open(folder / f"{3 * j:04d}.png") as src:
+            assert src.size == (704, 396)
+            im.paste(src, (0, 0))
+        pen = ImageDraw.Draw(im)
+        pen.rectangle((0, 396, round(704 * (j + 1) / 330), 398), fill=GOLD)
+        pen.text((20, 409), title, GOLD, font(15, True))
+        pen.text((20, 435), sub, PAPER, font(20, True))
+        pen.text((684, 409), "SIMULATION", MINT, font(14, True), anchor="ra")
+        pen.text((684, 434), f"{t:05.2f} s", FAINT, font(20), anchor="ra")
+        yield im
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path)
@@ -239,6 +295,10 @@ if __name__ == "__main__":
     ap.add_argument("--single", type=int)
     args = ap.parse_args()
     if args.shop:
-        encode(args.out, "896x592", shop(args.root, args.shop))
+        if json.loads((args.root / "meta.json").read_text()).get("bagging"):
+            encode(args.out, "704x474", thaila_shop(args.root, args.shop), 330, "40/3")
+        else:
+            encode(args.out, "896x592", shop(args.root, args.shop))
     else:
-        encode(args.out, "1248x844", board(args.root, args.single))
+        duration = json.loads((args.root / "meta.json").read_text()).get("seconds", T)
+        encode(args.out, "1248x844", board(args.root, args.single), 20 * duration)

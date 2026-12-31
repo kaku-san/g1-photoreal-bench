@@ -93,7 +93,7 @@ def px(i):
     return f"s{i}_" if i else ""
 
 
-def model(tickets):
+def model(tickets, bagging=False):
     root = ET.fromstring(build_mjcf(sample_seed(0)))
     walk = ET.parse("upstream/g1.xml")
     opts = root.find("option")
@@ -106,8 +106,14 @@ def model(tickets):
     world.find("geom[@name='floor']").set("size", "12 12 .05")
     for s, side in [(1, "left"), (-1, "right")]:
         pad = world.find(f".//geom[@name='{side}_pad']")
-        pad.set("size", ".053 .026 .029")
-        pad.set("pos", vec([0.105, -s * 0.049, 0]))
+        pad.set(
+            "size",
+            ".053 .026 .039" if bagging and side == "right" else ".053 .026 .029",
+        )
+        pad.set(
+            "pos",
+            vec([0.105, -s * 0.049, -0.010 if bagging and side == "right" else 0]),
+        )
     original = {e.get("joint"): e for e in walk.find("actuator")}
     for a in root.find("actuator"):
         n = a.get("joint")
@@ -169,14 +175,15 @@ def model(tickets):
         red = ".85 .08 .04 1"
         green = ".04 .42 .25 1"
         yellow = ".98 .61 .04 1"
-        feed = body("feed", X, -OFFSET, Z)
+        start_y = 0 if bagging else -OFFSET
+        feed = body("feed", X, start_y, Z)
         slide(feed, "supply", "0 1 0")
         box(feed, "deck", (0, 0, -0.017), (0.114, 0.159, 0.017), 2, red)
         box(feed, "stem", (0, 0, -0.40), (0.059, 0.06, 0.366), 1, red)
         guest = body("guest", o["dest"] + 0.385, 0, 0.808)
         slide(guest, "collect", "1 0 0")
         box(guest, "tray", (0, 0, -0.018), (0.216, 0.286, 0.018), 2, green)
-        b = body("basket", X, -OFFSET, Z + H + 0.0001)
+        b = body("basket", X, start_y, Z + H + 0.0001)
         ET.SubElement(b, "freejoint", name=p + "cargo")
         box(b, "bottom", (0, 0, -H + 0.005), (D, W, 0.005), 0.10, yellow)
         for s in (-1, 1):
@@ -204,6 +211,11 @@ def model(tickets):
                 0.015,
                 yellow,
             )
+        if bagging:
+            from .thaila import workstation
+
+            workstation(slide, box, body, b, o, p)
+            continue
         for j, item in enumerate(o["slots"]):
             row = -OFFSET + (j - 2) * 0.043
             for sign, side in [(-1, "a"), (1, "b")]:
@@ -310,24 +322,28 @@ class Policy:
             d.qpos[q + 22 : q + 50] = self.arms[0]
         mj.mj_forward(m, d)
 
+    def prep(self, m, d, t, mon, i, o, p):
+        a = t - o["arrival"] - PACK
+        for j, item in enumerate(o["slots"]):
+            if item["id"] in [v["id"] for v in o["items"]]:
+                for side in ("a", "b"):
+                    d.actuator(p + "gate" + side + str(j)).ctrl[0] = 0.083 * ease(
+                        (a + PACK - j * 0.094) / 0.165
+                    )
+        if a >= -1.34 and self.packed[i] is None and mon[i].correct(d):
+            self.packed[i] = t
+        if self.packed[i] is None:
+            a = -PACK
+        else:
+            a = t - self.packed[i] - 1.34
+        return a
+
     def act(self, m, d, t, mon):
         for i, o in enumerate(self.tickets):
             p = px(i)
             q, v = self.early[i], self.vel[i]
             R = d.body(p + "pelvis").xmat.reshape(3, 3)
-            a = t - o["arrival"] - PACK
-            for j, item in enumerate(o["slots"]):
-                if item["id"] in [v["id"] for v in o["items"]]:
-                    for side in ("a", "b"):
-                        d.actuator(p + "gate" + side + str(j)).ctrl[0] = 0.083 * ease(
-                            (a + PACK - j * 0.094) / 0.165
-                        )
-            if a >= -1.34 and self.packed[i] is None and mon[i].correct(d):
-                self.packed[i] = t
-            if self.packed[i] is None:
-                a = -PACK
-            else:
-                a = t - self.packed[i] - 1.34
+            a = self.prep(m, d, t, mon, i, o, p)
             if a >= 1.72 and self.lifted[i] is None and mon[i].ready(d):
                 self.lifted[i] = t
             x, y = d.qpos[q : q + 2]
@@ -564,6 +580,11 @@ def observe(d, k, mon, mapper):
         j, v = mapper[b]
         if i >= 0 and j >= 0 and i != j:
             hits[i][6] = hits[j][6] = True
+        if i == j and i >= 0 and hasattr(mon[i], "contact"):
+            if u == "item" and v == "robot":
+                mon[i].contact(d, k, a, b)
+            if v == "item" and u == "robot":
+                mon[i].contact(d, k, b, a)
         if v == "floor" or v == "bin" and u != "floor":
             i, j, u, v, a, b = j, i, v, u, b, a
         if u == "floor" and j >= 0:
@@ -583,7 +604,21 @@ def observe(d, k, mon, mapper):
         r.observe(d, k, h)
 
 
-def run(seed=42, out=None, replay=None, short=False, live=False, baseline=False):
+class SimulationReset(RuntimeError):
+    """The integrator reset a scene. No order in that scene can be scored."""
+
+
+def run(
+    seed=42,
+    out=None,
+    replay=None,
+    short=False,
+    live=False,
+    baseline=False,
+    bagging=False,
+    no_sweep=False,
+    spaced=False,
+):
     from core.record import dump
 
     if replay:
@@ -591,19 +626,32 @@ def run(seed=42, out=None, replay=None, short=False, live=False, baseline=False)
         tickets = meta["tickets"]
         recorded = np.load(replay / "controls.npz")
         seed = meta["seed"]
+        bagging = meta.get("bagging", False)
     else:
         tickets = plan(seed)
-    m = model(tickets)
+        bagging = bagging or spaced
+    if baseline and bagging:
+        raise ValueError("Use --baseline only for the original basket experiment")
+    if no_sweep and not bagging:
+        raise ValueError("--no-sweep needs --bagging")
+    if bagging:
+        from .thaila import SECONDS, BagMonitor, BagPolicy, order_stock
+
+        if not replay:
+            order_stock(tickets, spaced)
+    m = model(tickets, bagging)
     d = mj.MjData(m)
     if replay:
         d.qpos[:] = recorded["start"]
-        stream=recorded["ctrl"]
+        stream = recorded["ctrl"]
         mj.mj_forward(m, d)
     else:
-        pol = Policy(m, tickets, not baseline)
+        pol = (BagPolicy if bagging else Policy)(m, tickets, not baseline)
+        if bagging:
+            pol.active = not no_sweep
         pol.init(m, d)
     start = d.qpos.copy()
-    mon = [Monitor(m, o) for o in tickets]
+    mon = [(BagMonitor if bagging else Monitor)(m, o) for o in tickets]
     mapper = contact_map(m, mon)
     assert m.neq == 0 and not m.body_gravcomp.any() and m.nmocap == 0
     view = None
@@ -613,7 +661,8 @@ def run(seed=42, out=None, replay=None, short=False, live=False, baseline=False)
         view = Live(m, tickets)
     controls = []
     frames = []
-    for k in range(T * HZ):
+    duration = SECONDS if bagging else T
+    for k in range(duration * HZ):
         if k % (HZ // RATE) == 0:
             if replay:
                 d.ctrl[:] = stream[k // (HZ // RATE)]
@@ -621,6 +670,8 @@ def run(seed=42, out=None, replay=None, short=False, live=False, baseline=False)
                 pol.act(m, d, k / HZ, mon)
             controls.append(d.ctrl.copy())
         mj.mj_step(m, d)
+        if abs(d.time - (k + 1) / HZ) > 1e-6:
+            raise SimulationReset(f"MuJoCo clock reset at {k / HZ:.4f} seconds")
         assert not d.qfrc_applied.any() and not d.xfrc_applied.any()
         observe(d, k, mon, mapper)
         if view and k % 10 == 0:
@@ -637,7 +688,7 @@ def run(seed=42, out=None, replay=None, short=False, live=False, baseline=False)
             )
     if view:
         view.close()
-    assert abs(d.time - T) < 1e-6 and np.isfinite(d.qpos).all()
+    assert abs(d.time - duration) < 1e-6 and np.isfinite(d.qpos).all()
     results = [r.finish(d) for r in mon]
     if replay:
         np.testing.assert_allclose(d.qpos, recorded["end"], atol=1e-7, rtol=1e-7)
@@ -663,6 +714,12 @@ def run(seed=42, out=None, replay=None, short=False, live=False, baseline=False)
             "names": [m.body(i).name for i in range(m.nbody)],
             "mujoco": mj.__version__,
         }
+    if bagging and not replay:
+        meta.update(
+            bagging=True,
+            controller="no-sweep" if no_sweep else "thaila",
+            seconds=duration,
+        )
     receipts = checkout(meta)
     if out:
         out.mkdir(exist_ok=True, parents=True)
@@ -688,8 +745,9 @@ def run(seed=42, out=None, replay=None, short=False, live=False, baseline=False)
         print(
             f"G1-{receipt['lane']}  #{receipt['order']}  {receipt['guest']} | {names} | {receipt['status']}  Rs {receipt['simulation_rupees']}"
         )
+    container = "bags" if bagging else "baskets"
     print(
-        f"Checked {len(receipts)} baskets, {sum(r['delivered'] for r in receipts)} accepted. Simulation only."
+        f"Checked {len(receipts)} {container}, {sum(r['delivered'] for r in receipts)} accepted. Simulation only."
     )
     if out:
         print(f"Saved to {out}")
@@ -704,6 +762,13 @@ if __name__ == "__main__":
     ap.add_argument("--out", type=Path)
     ap.add_argument("--replay", type=Path)
     ap.add_argument("--baseline", action="store_true")
+    ap.add_argument("--bagging", action="store_true")
+    ap.add_argument(
+        "--spaced",
+        action="store_true",
+        help="Use thaila mode with the wider tray spacing",
+    )
+    ap.add_argument("--no-sweep", action="store_true")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--short", action="store_true")
     args = ap.parse_args()
@@ -711,6 +776,12 @@ if __name__ == "__main__":
         args.seed = secrets.randbelow(9000) + 1000
     if not args.out and not args.replay:
         mode = "initial" if args.baseline else "clearance"
+        if args.bagging:
+            mode = "thaila"
+        if args.spaced:
+            mode = "spaced"
+        if args.no_sweep:
+            mode += "-control"
         args.out = Path(f"runs/kirana/service-{args.seed}-{mode}")
     print("Running", args.replay or args.seed, flush=True)
     run(**vars(args))

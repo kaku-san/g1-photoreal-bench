@@ -1,0 +1,993 @@
+{
+  "seed": 42,
+  "controller": "no-sweep",
+  "world": "kirana",
+  "service": true,
+  "hz": 400,
+  "tickets": [
+    {
+      "items": [
+        {
+          "id": 68,
+          "name": "Ghee",
+          "size": "Value",
+          "kg": 0.057
+        },
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.105
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.093
+        },
+        {
+          "id": 38,
+          "name": "Salt",
+          "size": "Value",
+          "kg": 0.094
+        },
+        {
+          "id": 139,
+          "name": "Lime soda",
+          "size": "Bulk",
+          "kg": 0.059
+        }
+      ],
+      "label": "Chai break",
+      "guest": "Ravi",
+      "order": 424,
+      "arrival": 1.29,
+      "slots": [
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.105
+        },
+        {
+          "id": 38,
+          "name": "Salt",
+          "size": "Value",
+          "kg": 0.094
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.093
+        },
+        {
+          "id": 139,
+          "name": "Lime soda",
+          "size": "Bulk",
+          "kg": 0.059
+        },
+        {
+          "id": 68,
+          "name": "Ghee",
+          "size": "Value",
+          "kg": 0.057
+        }
+      ],
+      "speed": 0.76,
+      "lane": 1,
+      "dest": 2.6,
+      "total": 170,
+      "bagging": true,
+      "events": {
+        "packed": null,
+        "lifted": null,
+        "arrived": null,
+        "collect": null
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 241,
+          "name": "Masala chips",
+          "size": "Regular",
+          "kg": 0.087
+        },
+        {
+          "id": 165,
+          "name": "Masala tea",
+          "size": "Mini",
+          "kg": 0.096
+        },
+        {
+          "id": 25,
+          "name": "Chana dal",
+          "size": "Mini",
+          "kg": 0.076
+        }
+      ],
+      "label": "Snacks",
+      "guest": "Dev",
+      "order": 421,
+      "arrival": 0.2,
+      "slots": [
+        {
+          "id": 165,
+          "name": "Masala tea",
+          "size": "Mini",
+          "kg": 0.096
+        },
+        {
+          "id": 241,
+          "name": "Masala chips",
+          "size": "Regular",
+          "kg": 0.087
+        },
+        {
+          "id": 25,
+          "name": "Chana dal",
+          "size": "Mini",
+          "kg": 0.076
+        },
+        {
+          "id": 335,
+          "kg": 0.078,
+          "name": "Idli mix",
+          "size": "Mini"
+        },
+        {
+          "id": 282,
+          "kg": 0.078,
+          "name": "Jeera cookies",
+          "size": "Family"
+        }
+      ],
+      "speed": 0.65,
+      "lane": 2,
+      "dest": 2.71,
+      "total": 119,
+      "bagging": true,
+      "events": {
+        "packed": null,
+        "lifted": null,
+        "arrived": null,
+        "collect": null
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 265,
+          "name": "Bhel mix",
+          "size": "Mini",
+          "kg": 0.097
+        },
+        {
+          "id": 86,
+          "name": "Chilli powder",
+          "size": "Regular",
+          "kg": 0.086
+        }
+      ],
+      "label": "Mithai",
+      "guest": "Kabir",
+      "order": 422,
+      "arrival": 0.65,
+      "slots": [
+        {
+          "id": 265,
+          "name": "Bhel mix",
+          "size": "Mini",
+          "kg": 0.097
+        },
+        {
+          "id": 86,
+          "name": "Chilli powder",
+          "size": "Regular",
+          "kg": 0.086
+        },
+        {
+          "id": 48,
+          "kg": 0.078,
+          "name": "Mustard oil",
+          "size": "Value"
+        },
+        {
+          "id": 156,
+          "kg": 0.078,
+          "name": "Instant coffee",
+          "size": "Regular"
+        },
+        {
+          "id": 349,
+          "kg": 0.078,
+          "name": "Vermicelli",
+          "size": "Bulk"
+        }
+      ],
+      "speed": 0.77,
+      "lane": 3,
+      "dest": 2.59,
+      "total": 86,
+      "bagging": true,
+      "events": {
+        "packed": null,
+        "lifted": null,
+        "arrived": null,
+        "collect": null
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 106,
+          "name": "Filter coffee",
+          "size": "Regular",
+          "kg": 0.1
+        },
+        {
+          "id": 301,
+          "name": "Bread",
+          "size": "Regular",
+          "kg": 0.094
+        },
+        {
+          "id": 326,
+          "name": "Instant noodles",
+          "size": "Regular",
+          "kg": 0.063
+        }
+      ],
+      "label": "Quick bite",
+      "guest": "Meera",
+      "order": 423,
+      "arrival": 0.94,
+      "slots": [
+        {
+          "id": 106,
+          "name": "Filter coffee",
+          "size": "Regular",
+          "kg": 0.1
+        },
+        {
+          "id": 301,
+          "name": "Bread",
+          "size": "Regular",
+          "kg": 0.094
+        },
+        {
+          "id": 326,
+          "name": "Instant noodles",
+          "size": "Regular",
+          "kg": 0.063
+        },
+        {
+          "id": 144,
+          "kg": 0.078,
+          "name": "Coconut water",
+          "size": "Bulk"
+        },
+        {
+          "id": 448,
+          "kg": 0.078,
+          "name": "Hair oil",
+          "size": "Value"
+        }
+      ],
+      "speed": 0.66,
+      "lane": 4,
+      "dest": 2.42,
+      "total": 136,
+      "bagging": true,
+      "events": {
+        "packed": null,
+        "lifted": null,
+        "arrived": null,
+        "collect": null
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 281,
+          "name": "Jeera cookies",
+          "size": "Regular",
+          "kg": 0.089
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.092
+        },
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.104
+        },
+        {
+          "id": 121,
+          "name": "Cardamom",
+          "size": "Regular",
+          "kg": 0.07
+        },
+        {
+          "id": 347,
+          "name": "Vermicelli",
+          "size": "Family",
+          "kg": 0.072
+        }
+      ],
+      "label": "Rainy chai",
+      "guest": "Asha",
+      "order": 425,
+      "arrival": 1.64,
+      "slots": [
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.104
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.092
+        },
+        {
+          "id": 281,
+          "name": "Jeera cookies",
+          "size": "Regular",
+          "kg": 0.089
+        },
+        {
+          "id": 347,
+          "name": "Vermicelli",
+          "size": "Family",
+          "kg": 0.072
+        },
+        {
+          "id": 121,
+          "name": "Cardamom",
+          "size": "Regular",
+          "kg": 0.07
+        }
+      ],
+      "speed": 0.66,
+      "lane": 5,
+      "dest": 2.5,
+      "total": 147,
+      "bagging": true,
+      "events": {
+        "packed": null,
+        "lifted": null,
+        "arrived": null,
+        "collect": null
+      }
+    }
+  ],
+  "results": [
+    {
+      "order": 424,
+      "guest": "Ravi",
+      "lane": 1,
+      "requested": [
+        38,
+        68,
+        101,
+        116,
+        139
+      ],
+      "received": [],
+      "checks": {
+        "items": false,
+        "lifted": false,
+        "carried": false,
+        "upright": true,
+        "clear": true,
+        "released": false,
+        "collected": false,
+        "bagged_by_hand": false
+      },
+      "steps": 0,
+      "carry_m": 0,
+      "lift_cm": 0,
+      "both_pads_pct": 0.0,
+      "tilt_deg": 0.0,
+      "release_at": null,
+      "retouch_at": null,
+      "min_pelvis_cm": 75.847,
+      "lowest_at": 0.025,
+      "final_basket_deg": 0.0,
+      "passed": false,
+      "bagging": [
+        {
+          "sku": 101,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 38,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 116,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 139,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 68,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        }
+      ]
+    },
+    {
+      "order": 421,
+      "guest": "Dev",
+      "lane": 2,
+      "requested": [
+        25,
+        165,
+        241
+      ],
+      "received": [],
+      "checks": {
+        "items": false,
+        "lifted": false,
+        "carried": false,
+        "upright": true,
+        "clear": true,
+        "released": false,
+        "collected": false,
+        "bagged_by_hand": false
+      },
+      "steps": 0,
+      "carry_m": 0,
+      "lift_cm": 0,
+      "both_pads_pct": 0.0,
+      "tilt_deg": 0.0,
+      "release_at": null,
+      "retouch_at": null,
+      "min_pelvis_cm": 75.847,
+      "lowest_at": 0.025,
+      "final_basket_deg": 0.0,
+      "passed": false,
+      "bagging": [
+        {
+          "sku": 165,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 241,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 25,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        }
+      ]
+    },
+    {
+      "order": 422,
+      "guest": "Kabir",
+      "lane": 3,
+      "requested": [
+        86,
+        265
+      ],
+      "received": [],
+      "checks": {
+        "items": false,
+        "lifted": false,
+        "carried": false,
+        "upright": true,
+        "clear": true,
+        "released": false,
+        "collected": false,
+        "bagged_by_hand": false
+      },
+      "steps": 0,
+      "carry_m": 0,
+      "lift_cm": 0,
+      "both_pads_pct": 0.0,
+      "tilt_deg": 0.0,
+      "release_at": null,
+      "retouch_at": null,
+      "min_pelvis_cm": 75.847,
+      "lowest_at": 0.025,
+      "final_basket_deg": 0.0,
+      "passed": false,
+      "bagging": [
+        {
+          "sku": 265,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 86,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        }
+      ]
+    },
+    {
+      "order": 423,
+      "guest": "Meera",
+      "lane": 4,
+      "requested": [
+        106,
+        301,
+        326
+      ],
+      "received": [],
+      "checks": {
+        "items": false,
+        "lifted": false,
+        "carried": false,
+        "upright": true,
+        "clear": true,
+        "released": false,
+        "collected": false,
+        "bagged_by_hand": false
+      },
+      "steps": 0,
+      "carry_m": 0,
+      "lift_cm": 0,
+      "both_pads_pct": 0.0,
+      "tilt_deg": 0.0,
+      "release_at": null,
+      "retouch_at": null,
+      "min_pelvis_cm": 75.847,
+      "lowest_at": 0.025,
+      "final_basket_deg": 0.0,
+      "passed": false,
+      "bagging": [
+        {
+          "sku": 106,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 301,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 326,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        }
+      ]
+    },
+    {
+      "order": 425,
+      "guest": "Asha",
+      "lane": 5,
+      "requested": [
+        116,
+        121,
+        201,
+        281,
+        347
+      ],
+      "received": [],
+      "checks": {
+        "items": false,
+        "lifted": false,
+        "carried": false,
+        "upright": true,
+        "clear": true,
+        "released": false,
+        "collected": false,
+        "bagged_by_hand": false
+      },
+      "steps": 0,
+      "carry_m": 0,
+      "lift_cm": 0,
+      "both_pads_pct": 0.0,
+      "tilt_deg": 0.0,
+      "release_at": null,
+      "retouch_at": null,
+      "min_pelvis_cm": 75.847,
+      "lowest_at": 0.025,
+      "final_basket_deg": 0.0,
+      "passed": false,
+      "bagging": [
+        {
+          "sku": 201,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 116,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 281,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 347,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        },
+        {
+          "sku": 121,
+          "contact_s": null,
+          "entered_s": null,
+          "travel_cm": null
+        }
+      ]
+    }
+  ],
+  "body_names": [
+    "world",
+    "pelvis",
+    "left_hip_pitch_link",
+    "left_hip_roll_link",
+    "left_hip_yaw_link",
+    "left_knee_link",
+    "left_ankle_pitch_link",
+    "left_ankle_roll_link",
+    "right_hip_pitch_link",
+    "right_hip_roll_link",
+    "right_hip_yaw_link",
+    "right_knee_link",
+    "right_ankle_pitch_link",
+    "right_ankle_roll_link",
+    "waist_yaw_link_rev_1_0",
+    "waist_roll_link_rev_1_0",
+    "torso_link_rev_1_0",
+    "left_shoulder_pitch_link",
+    "left_shoulder_roll_link",
+    "left_shoulder_yaw_link",
+    "left_elbow_link",
+    "left_wrist_roll_link",
+    "left_wrist_pitch_link",
+    "left_wrist_yaw_link",
+    "left_hand_thumb_0_link",
+    "left_hand_thumb_1_link",
+    "left_hand_thumb_2_link",
+    "left_hand_middle_0_link",
+    "left_hand_middle_1_link",
+    "left_hand_index_0_link",
+    "left_hand_index_1_link",
+    "right_shoulder_pitch_link",
+    "right_shoulder_roll_link",
+    "right_shoulder_yaw_link",
+    "right_elbow_link",
+    "right_wrist_roll_link",
+    "right_wrist_pitch_link",
+    "right_wrist_yaw_link",
+    "right_hand_thumb_0_link",
+    "right_hand_thumb_1_link",
+    "right_hand_thumb_2_link",
+    "right_hand_middle_0_link",
+    "right_hand_middle_1_link",
+    "right_hand_index_0_link",
+    "right_hand_index_1_link"
+  ],
+  "names": [
+    "world",
+    "pelvis",
+    "left_hip_pitch_link",
+    "left_hip_roll_link",
+    "left_hip_yaw_link",
+    "left_knee_link",
+    "left_ankle_pitch_link",
+    "left_ankle_roll_link",
+    "right_hip_pitch_link",
+    "right_hip_roll_link",
+    "right_hip_yaw_link",
+    "right_knee_link",
+    "right_ankle_pitch_link",
+    "right_ankle_roll_link",
+    "waist_yaw_link_rev_1_0",
+    "waist_roll_link_rev_1_0",
+    "torso_link_rev_1_0",
+    "left_shoulder_pitch_link",
+    "left_shoulder_roll_link",
+    "left_shoulder_yaw_link",
+    "left_elbow_link",
+    "left_wrist_roll_link",
+    "left_wrist_pitch_link",
+    "left_wrist_yaw_link",
+    "left_hand_thumb_0_link",
+    "left_hand_thumb_1_link",
+    "left_hand_thumb_2_link",
+    "left_hand_middle_0_link",
+    "left_hand_middle_1_link",
+    "left_hand_index_0_link",
+    "left_hand_index_1_link",
+    "right_shoulder_pitch_link",
+    "right_shoulder_roll_link",
+    "right_shoulder_yaw_link",
+    "right_elbow_link",
+    "right_wrist_roll_link",
+    "right_wrist_pitch_link",
+    "right_wrist_yaw_link",
+    "right_hand_thumb_0_link",
+    "right_hand_thumb_1_link",
+    "right_hand_thumb_2_link",
+    "right_hand_middle_0_link",
+    "right_hand_middle_1_link",
+    "right_hand_index_0_link",
+    "right_hand_index_1_link",
+    "s1_pelvis",
+    "s1_left_hip_pitch_link",
+    "s1_left_hip_roll_link",
+    "s1_left_hip_yaw_link",
+    "s1_left_knee_link",
+    "s1_left_ankle_pitch_link",
+    "s1_left_ankle_roll_link",
+    "s1_right_hip_pitch_link",
+    "s1_right_hip_roll_link",
+    "s1_right_hip_yaw_link",
+    "s1_right_knee_link",
+    "s1_right_ankle_pitch_link",
+    "s1_right_ankle_roll_link",
+    "s1_waist_yaw_link_rev_1_0",
+    "s1_waist_roll_link_rev_1_0",
+    "s1_torso_link_rev_1_0",
+    "s1_left_shoulder_pitch_link",
+    "s1_left_shoulder_roll_link",
+    "s1_left_shoulder_yaw_link",
+    "s1_left_elbow_link",
+    "s1_left_wrist_roll_link",
+    "s1_left_wrist_pitch_link",
+    "s1_left_wrist_yaw_link",
+    "s1_left_hand_thumb_0_link",
+    "s1_left_hand_thumb_1_link",
+    "s1_left_hand_thumb_2_link",
+    "s1_left_hand_middle_0_link",
+    "s1_left_hand_middle_1_link",
+    "s1_left_hand_index_0_link",
+    "s1_left_hand_index_1_link",
+    "s1_right_shoulder_pitch_link",
+    "s1_right_shoulder_roll_link",
+    "s1_right_shoulder_yaw_link",
+    "s1_right_elbow_link",
+    "s1_right_wrist_roll_link",
+    "s1_right_wrist_pitch_link",
+    "s1_right_wrist_yaw_link",
+    "s1_right_hand_thumb_0_link",
+    "s1_right_hand_thumb_1_link",
+    "s1_right_hand_thumb_2_link",
+    "s1_right_hand_middle_0_link",
+    "s1_right_hand_middle_1_link",
+    "s1_right_hand_index_0_link",
+    "s1_right_hand_index_1_link",
+    "s2_pelvis",
+    "s2_left_hip_pitch_link",
+    "s2_left_hip_roll_link",
+    "s2_left_hip_yaw_link",
+    "s2_left_knee_link",
+    "s2_left_ankle_pitch_link",
+    "s2_left_ankle_roll_link",
+    "s2_right_hip_pitch_link",
+    "s2_right_hip_roll_link",
+    "s2_right_hip_yaw_link",
+    "s2_right_knee_link",
+    "s2_right_ankle_pitch_link",
+    "s2_right_ankle_roll_link",
+    "s2_waist_yaw_link_rev_1_0",
+    "s2_waist_roll_link_rev_1_0",
+    "s2_torso_link_rev_1_0",
+    "s2_left_shoulder_pitch_link",
+    "s2_left_shoulder_roll_link",
+    "s2_left_shoulder_yaw_link",
+    "s2_left_elbow_link",
+    "s2_left_wrist_roll_link",
+    "s2_left_wrist_pitch_link",
+    "s2_left_wrist_yaw_link",
+    "s2_left_hand_thumb_0_link",
+    "s2_left_hand_thumb_1_link",
+    "s2_left_hand_thumb_2_link",
+    "s2_left_hand_middle_0_link",
+    "s2_left_hand_middle_1_link",
+    "s2_left_hand_index_0_link",
+    "s2_left_hand_index_1_link",
+    "s2_right_shoulder_pitch_link",
+    "s2_right_shoulder_roll_link",
+    "s2_right_shoulder_yaw_link",
+    "s2_right_elbow_link",
+    "s2_right_wrist_roll_link",
+    "s2_right_wrist_pitch_link",
+    "s2_right_wrist_yaw_link",
+    "s2_right_hand_thumb_0_link",
+    "s2_right_hand_thumb_1_link",
+    "s2_right_hand_thumb_2_link",
+    "s2_right_hand_middle_0_link",
+    "s2_right_hand_middle_1_link",
+    "s2_right_hand_index_0_link",
+    "s2_right_hand_index_1_link",
+    "s3_pelvis",
+    "s3_left_hip_pitch_link",
+    "s3_left_hip_roll_link",
+    "s3_left_hip_yaw_link",
+    "s3_left_knee_link",
+    "s3_left_ankle_pitch_link",
+    "s3_left_ankle_roll_link",
+    "s3_right_hip_pitch_link",
+    "s3_right_hip_roll_link",
+    "s3_right_hip_yaw_link",
+    "s3_right_knee_link",
+    "s3_right_ankle_pitch_link",
+    "s3_right_ankle_roll_link",
+    "s3_waist_yaw_link_rev_1_0",
+    "s3_waist_roll_link_rev_1_0",
+    "s3_torso_link_rev_1_0",
+    "s3_left_shoulder_pitch_link",
+    "s3_left_shoulder_roll_link",
+    "s3_left_shoulder_yaw_link",
+    "s3_left_elbow_link",
+    "s3_left_wrist_roll_link",
+    "s3_left_wrist_pitch_link",
+    "s3_left_wrist_yaw_link",
+    "s3_left_hand_thumb_0_link",
+    "s3_left_hand_thumb_1_link",
+    "s3_left_hand_thumb_2_link",
+    "s3_left_hand_middle_0_link",
+    "s3_left_hand_middle_1_link",
+    "s3_left_hand_index_0_link",
+    "s3_left_hand_index_1_link",
+    "s3_right_shoulder_pitch_link",
+    "s3_right_shoulder_roll_link",
+    "s3_right_shoulder_yaw_link",
+    "s3_right_elbow_link",
+    "s3_right_wrist_roll_link",
+    "s3_right_wrist_pitch_link",
+    "s3_right_wrist_yaw_link",
+    "s3_right_hand_thumb_0_link",
+    "s3_right_hand_thumb_1_link",
+    "s3_right_hand_thumb_2_link",
+    "s3_right_hand_middle_0_link",
+    "s3_right_hand_middle_1_link",
+    "s3_right_hand_index_0_link",
+    "s3_right_hand_index_1_link",
+    "s4_pelvis",
+    "s4_left_hip_pitch_link",
+    "s4_left_hip_roll_link",
+    "s4_left_hip_yaw_link",
+    "s4_left_knee_link",
+    "s4_left_ankle_pitch_link",
+    "s4_left_ankle_roll_link",
+    "s4_right_hip_pitch_link",
+    "s4_right_hip_roll_link",
+    "s4_right_hip_yaw_link",
+    "s4_right_knee_link",
+    "s4_right_ankle_pitch_link",
+    "s4_right_ankle_roll_link",
+    "s4_waist_yaw_link_rev_1_0",
+    "s4_waist_roll_link_rev_1_0",
+    "s4_torso_link_rev_1_0",
+    "s4_left_shoulder_pitch_link",
+    "s4_left_shoulder_roll_link",
+    "s4_left_shoulder_yaw_link",
+    "s4_left_elbow_link",
+    "s4_left_wrist_roll_link",
+    "s4_left_wrist_pitch_link",
+    "s4_left_wrist_yaw_link",
+    "s4_left_hand_thumb_0_link",
+    "s4_left_hand_thumb_1_link",
+    "s4_left_hand_thumb_2_link",
+    "s4_left_hand_middle_0_link",
+    "s4_left_hand_middle_1_link",
+    "s4_left_hand_index_0_link",
+    "s4_left_hand_index_1_link",
+    "s4_right_shoulder_pitch_link",
+    "s4_right_shoulder_roll_link",
+    "s4_right_shoulder_yaw_link",
+    "s4_right_elbow_link",
+    "s4_right_wrist_roll_link",
+    "s4_right_wrist_pitch_link",
+    "s4_right_wrist_yaw_link",
+    "s4_right_hand_thumb_0_link",
+    "s4_right_hand_thumb_1_link",
+    "s4_right_hand_thumb_2_link",
+    "s4_right_hand_middle_0_link",
+    "s4_right_hand_middle_1_link",
+    "s4_right_hand_index_0_link",
+    "s4_right_hand_index_1_link",
+    "feed",
+    "guest",
+    "basket",
+    "counter0",
+    "item0",
+    "counter1",
+    "item1",
+    "counter2",
+    "item2",
+    "counter3",
+    "item3",
+    "counter4",
+    "item4",
+    "s1_feed",
+    "s1_guest",
+    "s1_basket",
+    "s1_counter0",
+    "s1_item0",
+    "s1_counter1",
+    "s1_item1",
+    "s1_counter2",
+    "s1_item2",
+    "s1_counter3",
+    "s1_item3",
+    "s1_counter4",
+    "s1_item4",
+    "s2_feed",
+    "s2_guest",
+    "s2_basket",
+    "s2_counter0",
+    "s2_item0",
+    "s2_counter1",
+    "s2_item1",
+    "s2_counter2",
+    "s2_item2",
+    "s2_counter3",
+    "s2_item3",
+    "s2_counter4",
+    "s2_item4",
+    "s3_feed",
+    "s3_guest",
+    "s3_basket",
+    "s3_counter0",
+    "s3_item0",
+    "s3_counter1",
+    "s3_item1",
+    "s3_counter2",
+    "s3_item2",
+    "s3_counter3",
+    "s3_item3",
+    "s3_counter4",
+    "s3_item4",
+    "s4_feed",
+    "s4_guest",
+    "s4_basket",
+    "s4_counter0",
+    "s4_item0",
+    "s4_counter1",
+    "s4_item1",
+    "s4_counter2",
+    "s4_item2",
+    "s4_counter3",
+    "s4_item3",
+    "s4_counter4",
+    "s4_item4"
+  ],
+  "mujoco": "3.3.2",
+  "bagging": true,
+  "seconds": 27
+}

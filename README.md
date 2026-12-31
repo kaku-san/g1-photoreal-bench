@@ -1,5 +1,13 @@
 # G1-WorldBench
 
+## [Five Unitree G1s pack shopping bags at Nukkad Kirana](results/kirana/thaila)
+
+[**Watch the shop film**](gallery/kirana-thaila.mp4) · [Hand sweep on and off](gallery/kirana-thaila-compare.mp4) · [All five orders, uncut](gallery/kirana-thaila-uncut.mp4) · [Try a new shift](results/kirana/thaila#try-a-new-shift)
+
+[![A G1 slides a packet of Assam tea into Ravi’s thaila](gallery/kirana-thaila.png)](gallery/kirana-thaila.mp4)
+
+With the feed running alone, **0 of 18 packets** entered a bag. When the G1s swept the same packets across the tray edge, **18 of 18** landed inside and **all five orders** reached their assigned counters. The robots carry open, stiff-sided bags. On [45 matched orders](results/kirana/thaila#when-the-next-pack-gets-in-the-way), spacing the trays 7 cm farther apart raised deliveries from **33 to 45**. A simulator reset left five more orders unscored at the original spacing.
+
 ## [Nukkad Kirana · From a customer order to a loaded handoff](results/kirana/service)
 
 [**Inside the store**](gallery/kirana-orders.mp4) · [Five robots and all five orders, uncut](gallery/kirana-orders-uncut.mp4) · [Watch the release fix](gallery/kirana-release.mp4) · [Run a fresh shift](results/kirana/service#run-a-new-shift)
