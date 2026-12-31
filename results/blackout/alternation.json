@@ -1,0 +1,110 @@
+{
+  "span": {
+    "repeat": {
+      "quiet": {
+        "clean": 400,
+        "miss": 0,
+        "wrong": 0,
+        "breach": 0
+      },
+      "periodic": {
+        "clean": 395,
+        "miss": 0,
+        "wrong": 0,
+        "breach": 5
+      },
+      "steady": 26,
+      "drift": 0,
+      "independent": 0
+    },
+    "alternate": {
+      "quiet": {
+        "clean": 400,
+        "miss": 0,
+        "wrong": 0,
+        "breach": 0
+      },
+      "periodic": {
+        "clean": 390,
+        "miss": 0,
+        "wrong": 0,
+        "breach": 10
+      },
+      "steady": 0,
+      "drift": 0,
+      "independent": 0
+    }
+  },
+  "ring": {
+    "repeat": {
+      "quiet": {
+        "clean": 372,
+        "miss": 28,
+        "wrong": 0,
+        "breach": 0
+      },
+      "periodic": {
+        "clean": 366,
+        "miss": 34,
+        "wrong": 0,
+        "breach": 0
+      },
+      "steady": 9,
+      "drift": 0,
+      "independent": 0
+    },
+    "alternate": {
+      "quiet": {
+        "clean": 385,
+        "miss": 15,
+        "wrong": 0,
+        "breach": 0
+      },
+      "periodic": {
+        "clean": 385,
+        "miss": 15,
+        "wrong": 0,
+        "breach": 0
+      },
+      "steady": 0,
+      "drift": 1,
+      "independent": 1
+    }
+  },
+  "fork": {
+    "repeat": {
+      "quiet": {
+        "clean": 231,
+        "miss": 169,
+        "wrong": 0,
+        "breach": 0
+      },
+      "periodic": {
+        "clean": 229,
+        "miss": 156,
+        "wrong": 0,
+        "breach": 19
+      },
+      "steady": 5,
+      "drift": 0,
+      "independent": 0
+    },
+    "alternate": {
+      "quiet": {
+        "clean": 310,
+        "miss": 87,
+        "wrong": 3,
+        "breach": 0
+      },
+      "periodic": {
+        "clean": 283,
+        "miss": 87,
+        "wrong": 3,
+        "breach": 38
+      },
+      "steady": 0,
+      "drift": 7,
+      "independent": 2
+    }
+  }
+}

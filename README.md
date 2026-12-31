@@ -1,5 +1,7 @@
 # G1-WorldBench
 
+**New experiments** · [Can a scout signal through a pipe during a blackout?](results/blackout) · [Watch the 15-second replay](gallery/blackout.mp4) · [Can a G1 detect loose cargo without disturbing it?](results/fragile_probe)
+
 ## Can a humanoid feel what is inside a box?
 
 **6,300 new simulations.** The G1 lifted identical-looking cartons with different weights, surfaces and moving contents. A short first lift improved clean transfers from **449 to 532 out of 1,000**. Using the estimated weight to adjust grip yielded 528. The extra motion helped more than the estimate.

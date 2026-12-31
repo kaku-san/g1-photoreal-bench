@@ -1,0 +1,62 @@
+{
+  "0": {
+    "correct": [
+      24,
+      29,
+      24,
+      24
+    ],
+    "disturbed": 0,
+    "pre": 0,
+    "clean_pairs": [
+      5,
+      5,
+      5
+    ]
+  },
+  "2": {
+    "correct": [
+      26,
+      30,
+      24,
+      24
+    ],
+    "disturbed": 0,
+    "pre": 0,
+    "clean_pairs": [
+      6,
+      6,
+      6
+    ]
+  },
+  "6": {
+    "correct": [
+      36,
+      35,
+      31,
+      24
+    ],
+    "disturbed": 0,
+    "pre": 0,
+    "clean_pairs": [
+      6,
+      11,
+      11
+    ]
+  },
+  "14": {
+    "correct": [
+      44,
+      48,
+      44,
+      27
+    ],
+    "disturbed": 24,
+    "pre": 0,
+    "clean_pairs": [
+      0,
+      0,
+      23
+    ]
+  }
+}
