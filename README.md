@@ -1,62 +1,10 @@
 # G1-WorldBench
 
-## [Live kirana simulation · Five G1s pick from fixed shelves](results/kirana/shelf)
+## Cross-Embodiment Loaded
 
-Run **`./Shelf.command`** on a [configured Mac](results/kirana/shelf#run-the-shop). Follow one robot as it walks to the rack, grips each requested packet, packs a thaila and carries it to the customer’s counter. Press **N** for new orders, **R** to repeat or **0** to see all five G1s.
+Can one controller keep a free carton between both palms as its contents shift? This study tests a squat, a turn and a weight shift on different humanoids. Evaluation in progress.
 
-[![G1 carrying two packets away from the shelf at Nukkad Kirana](results/kirana/shelf/carry.png)](results/kirana/shelf)
-
-**9 of 10 orders** passed on two development runs. The shelves, bag stands and counters stay still. Each G1 uses a simulated wrist gripper and known product slots. [See the failed pickup, checks and recorded positions](results/kirana/shelf#what-happened).
-
-## [Earlier experiment · G1s sweep groceries from feed trays](results/kirana/thaila)
-
-[**Watch the shop film**](gallery/kirana-thaila.mp4) · [Hand sweep on and off](gallery/kirana-thaila-compare.mp4) · [All five orders, uncut](gallery/kirana-thaila-uncut.mp4) · [Try a new shift](results/kirana/thaila#try-a-new-shift)
-
-[![A G1 slides a packet of Assam tea into Ravi’s thaila](gallery/kirana-thaila.png)](gallery/kirana-thaila.mp4)
-
-With the feed running alone, **0 of 18 packets** entered a bag. When the G1s swept the same packets across the tray edge, **18 of 18** landed inside and **all five orders** reached their assigned counters. The robots carry open, stiff-sided bags. On [45 matched orders](results/kirana/thaila#when-the-next-pack-gets-in-the-way), spacing the trays 7 cm farther apart raised deliveries from **33 to 45**. A simulator reset left five more orders unscored at the original spacing.
-
-## [Nukkad Kirana · From a customer order to a loaded handoff](results/kirana/service)
-
-[**Inside the store**](gallery/kirana-orders.mp4) · [Five robots and all five orders, uncut](gallery/kirana-orders-uncut.mp4) · [Watch the release fix](gallery/kirana-release.mp4) · [Run a fresh shift](results/kirana/service#run-a-new-shift)
-
-[![G1 delivering a basket to Ravi at Nukkad Kirana](gallery/kirana-orders.png)](gallery/kirana-orders.mp4)
-
-Five Unitree G1s lift baskets, walk across the store and deliver them to guests’ pickup trays in one simulation. Stock dispensers pack the groceries. The first release passed **48/50** orders. Moving the palms farther apart and waiting for clearance produced **50/50** on the same orders and **50/50** on fresh ones. Customers are animated. The benchmark measures the contents and stability of baskets on the trays in fixed lanes.
-
-## [Five Unitree G1s walk to pickup at Nukkad Kirana](results/kirana/walk)
-
-[**Watch the walk**](gallery/kirana-walk.mp4) · [One continuous shot with step counts and foot forces](gallery/kirana-walk-contacts.mp4) · [Run the simulation and inspect the scores](results/kirana/walk)
-
-[![Unitree G1s walking to the pickup stations](gallery/kirana-walk.png)](gallery/kirana-walk.mp4)
-
-All five robots walked over three meters and stopped within 5.2 cm of their targets. With different starting positions and headings, **48 of 50** passed every check. Two moved too much in the final second. The robots follow known lanes and stop empty-handed at the pads.
-
-## [Standing carton transfers](results/kirana/g1)
-
-[**Watch the five G1s with live force readings**](gallery/kirana-g1-audit.mp4) · [Blender close-ups](gallery/kirana-g1.mp4) · [45 transfer scores and controller code](results/kirana/g1)
-
-[![A simulated G1 lifting a packed snack order](gallery/kirana-g1.png)](gallery/kirana-g1.mp4)
-
-Five humanoids share one MuJoCo scene. Each takes a packed grocery order from a trolley and sets it on a pickup shelf. Keeping the palms 8 mm lower through placement raised strict passes from **6/10 to 8/10** on ten fresh cartons. Both controllers delivered all ten. The difference was continuous two-hand support. This is a standing transfer test.
-
-[Separate grid scheduling experiment](results/kirana) · [Play the offline order simulator](https://github.com/kaku-san/g1-photoreal-bench/raw/refs/heads/main/results/kirana/index.html)
-
-**New experiments** · [Can a scout signal through a pipe during a blackout?](results/blackout) · [Watch the 15-second replay](gallery/blackout.mp4) · [Can a G1 detect loose cargo without disturbing it?](results/fragile_probe)
-
-## Can a humanoid feel what is inside a box?
-
-**6,300 new simulations.** The G1 lifted identical-looking cartons with different weights, surfaces and moving contents. A short first lift improved clean transfers from **449 to 532 out of 1,000**. Using the estimated weight to adjust grip yielded 528. The extra motion helped more than the estimate.
-
-The hardest cases needed two changes. Grippier hands alone put 30 of 30 heavy, slippery boxes on the shelf, yet every run briefly lost support. Restraining the contents as well produced **28 clean transfers** on those same 30 starts.
-
-[**Read the study and charts**](results/mystery) · [Paired replay](gallery/mystery.mp4) · [Public recordings](showcase/mystery) · [All six controllers](results/mystery/trials.csv) · [Check the results](results/mystery#reproduce)
-
-[![Four combinations of palm friction and cargo restraint on 30 fresh cartons](gallery/mystery-packing.svg)](results/mystery)
-
-These are simulated, standing transfers using wrist feedback. The earlier Astra study below uses a different task mix and evaluation protocol.
-
-## Original benchmark · three tasks
+## Three photoreal Cycles worlds
 
 **The box landed on the shelf in all ten supervised trials. Only three passed.** In the other seven, the robot briefly lost the required two-sided grip. The shortest gap lasted one physics step, about 1.7 milliseconds. You can miss it even in slow motion.
 
@@ -83,6 +31,20 @@ These are selected replays of local controllers. The film identifies each one an
 | [Café](worlds/cafe) | [Warehouse](worlds/warehouse) |
 |---|---|
 | [![Glass and tray](gallery/cafe-v2.png)](gallery/cafe-v2.mp4) | [![G1 standing on both feet beside a trolley](gallery/warehouse.png)](gallery/warehouse.mp4) |
+
+## Mystery Sliding-Load Box · 6,300 trials
+
+[![Mystery carton transfer](gallery/mystery.png)](results/mystery)
+
+**6,300 new simulations.** The G1 lifted identical-looking cartons with different weights, surfaces and moving contents. A short first lift improved clean transfers from **449 to 532 out of 1,000**. Using the estimated weight to adjust grip yielded 528. The extra motion helped more than the estimate.
+
+The hardest cases needed two changes. Grippier hands alone put 30 of 30 heavy, slippery boxes on the shelf, yet every run briefly lost support. Restraining the contents as well produced **28 clean transfers** on those same 30 starts.
+
+[**Read the study and charts**](results/mystery) · [Paired replay](gallery/mystery.mp4) · [Public recordings](showcase/mystery) · [All six controllers](results/mystery/trials.csv) · [Check the results](results/mystery#reproduce)
+
+[![Four combinations of palm friction and cargo restraint on 30 fresh cartons](gallery/mystery-packing.svg)](results/mystery)
+
+These are simulated, standing transfers using wrist feedback. The earlier Astra study uses a different task mix and evaluation protocol.
 
 ## What made the biggest difference?
 
@@ -169,3 +131,49 @@ See [the reproduction guide](REPRODUCE.md) for the full sweep, controls, hardwar
 The model comes from [Lucky Robots](https://github.com/luckyrobots/g1-manipulation-challenge) and [Unitree](https://www.unitree.com/opensource). Setup fetches those files separately under their upstream terms. We used [MuJoCo](https://github.com/google-deepmind/mujoco), NumPy, SciPy, OpenCV, Pillow, [Blender](https://www.blender.org/), [Poly Haven CC0 materials](https://polyhaven.com/license), [FFmpeg](https://ffmpeg.org/) and [Hugging Face Jobs](https://huggingface.co/docs/hub/jobs). The release builds on [our earlier manipulation benchmark](https://github.com/kaku-san/robot-manipulation-bench) and [learning guide](https://github.com/kaku-san/robot-manipulation-bench-guide).
 
 [Argon Robotics](https://argonrobotics.ai/simreal) inspired the rack presentation. [Kratik Lodha](https://x.com/kratikl_/status/2132503533442482439) and the [EgoViz-120 box task](https://data.humaid.co/open-source/egoviz-120/clips/unloading-and-placing-box-on-shelf-7115c084e3af17ba6cef28ed54e2f564) inspired the warehouse design. [Frank Dou](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/PlayGround_Reconstruction) and [Jiayi Weng](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) inspired the replay and controller experiments. These are independent simulations, with no head-to-head results against those projects, π0.5 or GR00T. Dream-1 was skipped because we could not verify access. Dishwashing, Dex5-S, scanned rooms, navigating crowded aisles with cargo and hardware validation remain future work.
+
+## Exploratory Side Studies
+
+### [Live kirana simulation · Five G1s pick from fixed shelves](results/kirana/shelf)
+
+Run **`./Shelf.command`** on a [configured Mac](results/kirana/shelf#run-the-shop). Follow one robot as it walks to the rack, grips each requested packet, packs a thaila and carries it to the customer’s counter. Press **N** for new orders, **R** to repeat or **0** to see all five G1s.
+
+[![G1 carrying two packets away from the shelf at Nukkad Kirana](results/kirana/shelf/carry.png)](results/kirana/shelf)
+
+**9 of 10 orders** passed on two development runs. The shelves, bag stands and counters stay still. Each G1 uses a simulated wrist gripper and known product slots. [See the failed pickup, checks and recorded positions](results/kirana/shelf#what-happened).
+
+### [Earlier experiment · G1s sweep groceries from feed trays](results/kirana/thaila)
+
+[**Watch the shop film**](gallery/kirana-thaila.mp4) · [Hand sweep on and off](gallery/kirana-thaila-compare.mp4) · [All five orders, uncut](gallery/kirana-thaila-uncut.mp4) · [Try a new shift](results/kirana/thaila#try-a-new-shift)
+
+[![A G1 slides a packet of Assam tea into Ravi’s thaila](gallery/kirana-thaila.png)](gallery/kirana-thaila.mp4)
+
+With the feed running alone, **0 of 18 packets** entered a bag. When the G1s swept the same packets across the tray edge, **18 of 18** landed inside and **all five orders** reached their assigned counters. The robots carry open, stiff-sided bags. On [45 matched orders](results/kirana/thaila#when-the-next-pack-gets-in-the-way), spacing the trays 7 cm farther apart raised deliveries from **33 to 45**. A simulator reset left five more orders unscored at the original spacing.
+
+### [Nukkad Kirana · From a customer order to a loaded handoff](results/kirana/service)
+
+[**Inside the store**](gallery/kirana-orders.mp4) · [Five robots and all five orders, uncut](gallery/kirana-orders-uncut.mp4) · [Watch the release fix](gallery/kirana-release.mp4) · [Run a fresh shift](results/kirana/service#run-a-new-shift)
+
+[![G1 delivering a basket to Ravi at Nukkad Kirana](gallery/kirana-orders.png)](gallery/kirana-orders.mp4)
+
+Five Unitree G1s lift baskets, walk across the store and deliver them to guests’ pickup trays in one simulation. Stock dispensers pack the groceries. The first release passed **48/50** orders. Moving the palms farther apart and waiting for clearance produced **50/50** on the same orders and **50/50** on fresh ones. Customers are animated. The benchmark measures the contents and stability of baskets on the trays in fixed lanes.
+
+### [Five Unitree G1s walk to pickup at Nukkad Kirana](results/kirana/walk)
+
+[**Watch the walk**](gallery/kirana-walk.mp4) · [One continuous shot with step counts and foot forces](gallery/kirana-walk-contacts.mp4) · [Run the simulation and inspect the scores](results/kirana/walk)
+
+[![Unitree G1s walking to the pickup stations](gallery/kirana-walk.png)](gallery/kirana-walk.mp4)
+
+All five robots walked over three meters and stopped within 5.2 cm of their targets. With different starting positions and headings, **48 of 50** passed every check. Two moved too much in the final second. The robots follow known lanes and stop empty-handed at the pads.
+
+### [Standing carton transfers](results/kirana/g1)
+
+[**Watch the five G1s with live force readings**](gallery/kirana-g1-audit.mp4) · [Blender close-ups](gallery/kirana-g1.mp4) · [45 transfer scores and controller code](results/kirana/g1)
+
+[![A simulated G1 lifting a packed snack order](gallery/kirana-g1.png)](gallery/kirana-g1.mp4)
+
+Five humanoids share one MuJoCo scene. Each takes a packed grocery order from a trolley and sets it on a pickup shelf. Keeping the palms 8 mm lower through placement raised strict passes from **6/10 to 8/10** on ten fresh cartons. Both controllers delivered all ten. The difference was continuous two-hand support. This is a standing transfer test.
+
+[Separate grid scheduling experiment](results/kirana) · [Play the offline order simulator](https://github.com/kaku-san/g1-photoreal-bench/raw/refs/heads/main/results/kirana/index.html)
+
+**Blackout and probing** · [Can a scout signal through a pipe during a blackout?](results/blackout) · [Watch the 15-second replay](gallery/blackout.mp4) · [Can a G1 detect loose cargo without disturbing it?](results/fragile_probe)

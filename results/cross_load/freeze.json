@@ -1,0 +1,53 @@
+{
+  "cbwbt": "064905b23bf6bed5b646fec45d0df22d769df7ab",
+  "gmr": "25f56db79ac411258b377b6d4ccba0c8ff3372ac",
+  "stock": {
+    "source_bytes": 93788,
+    "source_sha256": "3122e5d1d81cd5682e5d55f8ee0b749c5d671f9e2e02a5692bdb465f4c1c7395"
+  },
+  "residual": {
+    "source_bytes": 99388,
+    "source_sha256": "a6026daba3fc4a64330186ad417e4e1faab43202f9a8704ed9a6cfb3f877b953"
+  },
+  "sha256": {
+    "worlds/cross_load/scene.py": "a6f874330b93efd31ffb2749a0246bb16c9be081a3973dda51185e9f3bd50df1",
+    "worlds/cross_load/audit.py": "75771b912cb1ceaea9c601ec0949d44086457a0ebea1b3753c627e57b724472c",
+    "worlds/cross_load/run.py": "e95c586a0b5cbfaf4124cc883d9694013b1b80b68018b4c0e3590f57f0c64cf6",
+    "worlds/cross_load/residual.py": "a9a29b92de5d8cb38ce060832ce2645bff993488243cac433e8355f3600d1d24",
+    "scripts/cross_compile.py": "754e30923027fd2c93c50d6320afe2beaffc9dccdc16fe9532d40fcdec9ec6fa",
+    "scripts/cross_sweep.sh": "b07095bee2ece784038191d4c195e9b1893d2cbcbef16a582f8b8e457461897a",
+    "results/cross_load/baseline.csv": "440e046c56321e932a34b7a1f409d533fe1ebe90149c409a4a7bc6afd043fc83"
+  },
+  "dev": [
+    "booster_k1",
+    "unitree_g1",
+    "unitree_h1_2"
+  ],
+  "unseen_for_loaded_trials": "booster_t1",
+  "development_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "evaluation_seeds": [
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309
+  ],
+  "protocol": "Three dev robots with rigid and sliding loads. T1 adds empty. Stock and residual on each. No retuning.",
+  "strict": "Complete all 1280 ticks, upright, squat, swing, support shift, final double support, yaw within 15 deg of 90. Loaded also requires uninterrupted opposing support, no other body contact, no drop and <=25 deg tilt."
+}
