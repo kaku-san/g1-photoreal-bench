@@ -35,3 +35,5 @@ if __name__ == '__main__':
     (out/'summary.json').write_text(json.dumps(stats,indent=2)+'\n')
     dispatch = report('dispatch.csv',['pairs','dispatch'],range(2100,2200),'pairs')
     (out/'dispatch.json').write_text(json.dumps(dispatch,indent=2)+'\n')
+    guard = report('guard.csv',['pairs','dispatch','guarded'],range(4100,4200),'pairs')
+    (out/'guard.json').write_text(json.dumps(guard,indent=2)+'\n')

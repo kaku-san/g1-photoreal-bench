@@ -1,0 +1,156 @@
+{
+  "false": {
+    "pairs": {
+      "orders": 320.0,
+      "byClose": 316.14,
+      "onTime": 147.49,
+      "median": 132.14,
+      "p90": 270.95,
+      "walk": 11174.08,
+      "swapWalk": 694.36,
+      "setup": 238.77,
+      "refills": 47.28,
+      "wait": 95.88,
+      "elapsed": 3657.07,
+      "deferred": 0.0,
+      "maxDelay": 375.33,
+      "over5min": 18.7,
+      "pct": 46.091,
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 100,
+      "losses": 0
+    },
+    "dispatch": {
+      "orders": 320.0,
+      "byClose": 316.32,
+      "onTime": 229.65,
+      "median": 66.51,
+      "p90": 254.66,
+      "walk": 10416.88,
+      "swapWalk": 694.36,
+      "setup": 238.77,
+      "refills": 47.28,
+      "wait": 80.78,
+      "elapsed": 3656.36,
+      "deferred": 0.0,
+      "maxDelay": 512.24,
+      "over5min": 21.35,
+      "pct": 71.766,
+      "gain": 25.675,
+      "ci": [
+        25.031,
+        26.334
+      ],
+      "wins": 100,
+      "ties": 0,
+      "losses": 0
+    },
+    "guarded": {
+      "orders": 320.0,
+      "byClose": 316.3,
+      "onTime": 203.99,
+      "median": 78.3,
+      "p90": 260.16,
+      "walk": 10604.12,
+      "swapWalk": 694.36,
+      "setup": 238.77,
+      "refills": 47.28,
+      "wait": 85.12,
+      "elapsed": 3656.53,
+      "deferred": 0.0,
+      "maxDelay": 349.41,
+      "over5min": 10.19,
+      "pct": 63.747,
+      "gain": 17.656,
+      "ci": [
+        17.059,
+        18.247
+      ],
+      "wins": 100,
+      "ties": 0,
+      "losses": 0
+    }
+  },
+  "true": {
+    "pairs": {
+      "orders": 320.0,
+      "byClose": 316.42,
+      "onTime": 145.91,
+      "median": 133.76,
+      "p90": 257.18,
+      "walk": 11194.0,
+      "swapWalk": 694.36,
+      "setup": 238.77,
+      "refills": 43.45,
+      "wait": 96.33,
+      "elapsed": 3655.27,
+      "deferred": 0.01,
+      "maxDelay": 349.22,
+      "over5min": 10.26,
+      "pct": 45.597,
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 100,
+      "losses": 0
+    },
+    "dispatch": {
+      "orders": 320.0,
+      "byClose": 316.47,
+      "onTime": 222.48,
+      "median": 71.47,
+      "p90": 257.01,
+      "walk": 10556.58,
+      "swapWalk": 694.36,
+      "setup": 238.77,
+      "refills": 43.45,
+      "wait": 84.88,
+      "elapsed": 3655.58,
+      "deferred": 0.0,
+      "maxDelay": 490.43,
+      "over5min": 20.93,
+      "pct": 69.525,
+      "gain": 23.928,
+      "ci": [
+        23.347,
+        24.525
+      ],
+      "wins": 100,
+      "ties": 0,
+      "losses": 0
+    },
+    "guarded": {
+      "orders": 320.0,
+      "byClose": 316.48,
+      "onTime": 197.87,
+      "median": 84.38,
+      "p90": 252.95,
+      "walk": 10721.38,
+      "swapWalk": 694.36,
+      "setup": 238.77,
+      "refills": 43.45,
+      "wait": 88.56,
+      "elapsed": 3655.47,
+      "deferred": 0.0,
+      "maxDelay": 330.7,
+      "over5min": 5.86,
+      "pct": 61.834,
+      "gain": 16.238,
+      "ci": [
+        15.703,
+        16.778
+      ],
+      "wins": 100,
+      "ties": 0,
+      "losses": 0
+    }
+  }
+}

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nukkad Kirana • G1-WorldBench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091522;color:#f4f5ed;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;--mint:#85f3ce;--gold:#ffc968;--edge:#2b4051;--muted:#acbfcb;color-scheme:dark}
+main{width:min(1540px,96%);margin:auto;padding:18px 0 60px}
+header,.row,.controls,.facts,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{margin-bottom:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,43px);line-height:1.15;letter-spacing:-1.4px}h2{font-size:27px;letter-spacing:-.7px;margin:6px 0}h3{font-size:17px}
+small,.mono,th{font:600 11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1.1px;text-transform:uppercase;color:var(--mint)}
+small{display:block}p,.dim{color:var(--muted)}.dim{font-size:13px}a{color:var(--mint)}
+button,select,input{line-height:1.3;font-family:inherit;background:#172939;color:inherit;border-radius:7px;border:1px solid #385062;padding:10px;cursor:pointer;font-size:14px;font-weight:600;min-height:39px}
+input{width:100%;cursor:text}button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold)}.primary{color:#091522;background:var(--mint)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}.scene,aside,article{background:#102130;border:1px solid var(--edge);border-radius:15px;overflow:hidden}.scene{align-self:start}canvas{display:block;width:100%}.controls{padding:11px 13px;gap:7px}.controls small{margin-right:auto}#timer{font:700 21px Menlo,monospace}.track{height:5px;background:#364554}.track div{height:5px;background:var(--gold)}aside{padding:15px;align-self:start}
+.facts{margin:10px 0 14px;justify-content:space-between}.facts b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.facts div{color:var(--muted);font-size:13px}.facts b{color:#fff}.facts div:last-child b{color:var(--gold)}
+.bot{display:flex;align-items:center;width:100%;border:1px solid transparent;gap:9px;padding:7px;background:none;text-align:left;font-size:14px}.bot span{margin-left:auto;color:var(--muted);font-size:12px}.bot b{width:26px;line-height:24px;text-align:center;border-radius:6px;color:#091522}.bot.on{background:#213849}
+#detail{min-height:88px;padding:10px 0;color:#d0dee6;font-size:13px;line-height:1.55}hr{border:none;border-top:1px solid var(--edge);margin:12px 0}
+#loc{color:var(--gold);margin:6px 0;font-size:13px}.buttons button{flex:1;padding:6px}.buttons{gap:6px;margin-top:10px}
+#notice{margin-top:8px;min-height:20px}summary{cursor:pointer}details{margin:14px 0;color:var(--muted)}article{margin-top:17px;padding:22px}.tables{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:12px 8px;text-align:right;border-bottom:1px solid var(--edge)}th:first-child,td:first-child{text-align:left}.bar{display:inline-block;width:105px;margin-right:9px;background:#253e50;height:10px;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint)}
+.tag{background:#243948;padding:5px 9px;border-radius:5px;color:var(--gold);font-size:12px}#finder{flex:1;min-width:0}header .controls{padding:0}.gold{color:var(--gold)}article p{max-width:90ch;margin:10px 0}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 300px}.controls{gap:5px}.controls button,.controls select{font-size:13px;padding:7px}}
+@media(max-width:940px){.layout{grid-template-columns:1fr}main{width:min(96%,810px)}aside{width:100%}article{padding:13px}.controls small{width:100%}header .controls{width:100%}header select{flex:1;min-width:0;max-width:48%}.bar{display:none}.facts{justify-content:space-around}.buttons{flex-wrap:wrap}#detail{min-height:0}.scene .controls{justify-content:space-between}#timer{font-size:17px}.controls button{min-height:40px}th,td{padding:9px 6px}#seed{font-size:12px}}
+@media(max-width:600px){header select{flex:0 0 100%;max-width:100%;width:100%}header .controls{display:grid;grid-template-columns:1fr auto}#policy,#mix{grid-column:1/-1}#seed{grid-column:1}header a{grid-column:2}.scene .controls small{width:auto;margin-right:15%}}
+</style></head>
+<body><main>
+<header><div><small>G1-WorldBench &nbsp; / &nbsp; Store simulation</small><h1>Nukkad Kirana</h1></div>
+<div class="controls">
+<select id="policy" aria-label="Strategy"><option value="fixed">Original shelves</option><option value="frequency">Popular items first</option><option value="light">Four swaps</option><option value="pairs">Bought together</option><option value="dispatch" selected>Bought together + routing</option><option value="guarded">Routing + wait priority</option></select>
+<select id="mix" aria-label="Demand"><option value="0">Regular demand</option><option value="1">Mithai &amp; chai rush</option></select>
+<button id="seed" title="Switch to the next store"></button><a href="#study">Results ↓</a>
+</div></header>
+<div class="layout"><div class="scene">
+<canvas width="2160" height="1420" id="view" aria-label="Five robots collecting customer orders from 25 shelf bays and returning to the counter"></canvas>
+<div class="track"><div id="progress"></div></div>
+<div class="controls"><strong id="timer"></strong><small id="phase"></small>
+<button class="primary" id="play">Pause</button><select aria-label="Playback speed" id="speed"><option value="1">1×</option><option value="5" selected>5×</option><option value="20">20×</option><option value="60">60×</option></select>
+<button id="start">Restart</button><button id="skip">Next rush</button><button id="end">Finish shift</button></div>
+</div>
+<aside><div class="row"><small>Counter · live shift</small><span class="tag" id="mode"></span></div>
+<div class="facts"><div><b id="done"></b>Delivered</div><div><b id="queue"></b>Waiting</div><div><b id="due"></b>Within 2 min</div></div>
+<div class="row"><h3>Follow a robot</h3><span id="restock" class="dim"></span></div>
+<div id="fleet"></div><div id="detail"></div><hr>
+<h3>Find a product</h3><div class="row" style="margin-top:9px"><input list="catalog" id="finder" placeholder="Try Assam tea" aria-label="Search products" autocomplete="off"><datalist id="catalog"></datalist><button id="send" class="primary">Order</button></div>
+<div id="loc"></div>
+<div class="buttons"><button data-k="0">+ Chai</button><button data-k="4">+ Dosa</button><button data-k="9">+ Mithai</button><button id="burst">+ 10 orders</button></div>
+<p class="dim" id="notice" role="status"></p>
+</aside></div>
+<details><summary>How to play · 5 robots, 25 bays, 500 products</summary>
+<p>The shop opens partway through a replay. Press Restart to watch the robots swap stock while customers start ordering. Choose a robot to see its route. The yellow marker shows the product you searched for. Select another strategy to replay the same orders from the start. New store changes the layout and baskets.</p>
+<p>Each shift takes 320 synthetic orders over one hour. Waiting counts unassigned baskets. The live percentage uses delivered orders so far. Finish shift clears the backlog and shows the final score. Adding orders changes only your local run. Routes and stock use the actual benchmark engine. Packages, shoppers and vehicles are illustrations. Robots take one second per cell and spend fixed times picking items. Grasping and walking physics are outside this experiment.</p></details>
+<article id="study"><small>Experiment 01 &nbsp; / &nbsp; 800 shifts · 100 paired stores per mix</small>
+<h2>Is it worth rearranging the shop?</h2>
+<p>Each strategy gets the same orders. Customers start waiting while robots rearrange stock. The goal is to get each basket to the counter within two minutes. Change the demand menu above to compare both mixes.</p>
+<div id="table1" class="tables"></div><p id="answer"></p>
+<hr><small>Experiment 02 &nbsp; / &nbsp; 400 shifts · 100 fresh stores per mix</small>
+<h2>Which customer should a free robot serve next?</h2>
+<p>Keep the shelves the same. Give nearby orders a head start, but increase each order’s priority as it waits. The weight came from 20 practice shifts. Watch the last column to see who pays for the speedup.</p>
+<div id="table2" class="tables"></div><p id="trade"></p>
+<hr><small>Experiment 03 &nbsp; / &nbsp; 600 shifts · 100 fresh stores per mix</small>
+<h2>Can we protect the customers waiting longest?</h2>
+<p>After three minutes in the queue, an order gets priority regardless of distance. It may still need a refill or a free robot. This experiment uses another set of stores.</p>
+<div id="table3" class="tables"></div><p id="fair"></p>
+<p class="dim">Each row averages 100 shifts. The 90th percentile is the time by which nine in ten orders arrived, computed separately per shift. The experiments use different sets of stores. Longest is the average of each shift’s single longest wait. User-added orders never affect these tables.</p>
+<a href="https://github.com/kaku-san/g1-photoreal-bench/tree/main/results/kirana">Protocol, assumptions and raw data ↗</a>
+</article></main>
+<script>
+/* One engine for the store, benchmark and replay. No network or wall clock. */
+const Kirana=(()=>{
+"use strict";
+const W=19,H=12, SIZE=W*H, T=3600, MAXSWAPS=20;
+const X=t=>t%W,Y=t=>Math.floor(t/W),at=(x,y)=>y*W+x;
+const aisles=[3,6,9,12,15], rows=[2,3,4,6,7];
+const docks=aisles.map(x=>at(x,11)),inlet=at(9,0);
+const bays=aisles.flatMap(x=>rows.map(y=>at(x,y)));
+const entries=bays.map(t=>[t-1,t+1]);
+const cat=['Staples','Chai & drinks','Namkeen','Breakfast','Household'];
+const items=[
+'Atta|Basmati rice|Toor dal|Moong dal|Poha|Chana dal|Besan|Salt|Cumin|Mustard oil|Turmeric|Jeera rice|Ragi|Ghee|Rajma|Suji|Jaggery|Chilli powder|Urad dal|Maida',
+'Assam tea|Filter coffee|UHT milk|Sugar|Cardamom|Ginger tea|Rose syrup|Lime soda|Coconut water|Mango juice|Green tea|Instant coffee|Drinking water|Masala tea|Iced tea|Cocoa|Almond milk|Saffron|Badam mix|Jaljeera',
+'Glucose biscuits|Aloo bhujia|Peanuts|Khakhra|Banana chips|Mathri|Makhana|Sev|Masala chips|Cream crackers|Chikki|Melon seeds|Rusk|Bhel mix|Moong snack|Roasted gram|Jeera cookies|Papad|Chakli|Cashews',
+'Bread|Peanut butter|Cornflakes|Jam|Oats|Instant noodles|Dosa mix|Idli mix|Coconut chutney|Vermicelli|Muesli|Upma mix|Pav|Honey|Tomato ketchup|Pasta|Sambar mix|Raisins|Puffed rice|Dry dates',
+'Soap|Detergent|Dish bar|Toothpaste|Shampoo|Scrub pad|Tissues|Floor cleaner|Toothbrush|Hair oil|Laundry bar|Cotton|Handwash|Trash bags|Dish gel|Bath sponge|Notebook|Pen|Candles|Matchbox'
+].flatMap((s,c)=>s.split('|').flatMap((name,j)=>['Mini','Regular','Family','Value','Bulk'].map((size,v)=>({name,size,cat:c,heavy:v===4||[0,1,9].includes(j)&&c===0,fragile:c===2&&[0,3,9,16].includes(j)||name==='Jam'}))));
+const sku=i=>items[i].name+' · '+items[i].size;
+// Standard pack IDs. Every synthetic basket has one anchor occasion.
+const sets=[
+[101,111,116,201,121,261],[21,211,46,36,106],[301,306,316,111,156],
+[1,6,11,36,46,66],[331,336,341,381,106],[401,406,411,416,426],
+[221,241,201,146,166,211],[66,16,81,36,96],[326,371,141,221,156],
+[86,191,111,116,296,366],[126,101,201,121,116],[301,361,106,326,201]
+];
+const labels=['Chai break','Poha','Breakfast','Dal & roti','Dosa','Home care','Snacks','Lunch','Late shift','Mithai','Rainy chai','Quick bite'];
+function random(seed){
+ let z=seed>>>0;
+ return ()=>{z=(z+0x6D2B79F5)|0;let v=Math.imul(z^z>>>15,1|z);v^=v+Math.imul(v^v>>>7,61|v);return ((v^v>>>14)>>>0)/4294967296};
+}
+function orders(seed,rush=false){
+ const r=random(seed),list=[];
+ for(let i=0;i<320;i++){
+  let t=Math.floor(T*(i+r())/320);
+  if(i%4===0)t=(i%8===0?570:1980)+Math.floor(r()*420);
+  const k=rush&&r()<.56?[8,9,10,11][Math.floor(r()*4)]:Math.floor(r()*9);
+  const a=new Set(), n=2+Math.floor(r()*4);
+  while(a.size<n){
+   const b=sets[k],u=b[Math.floor(r()*b.length)],p=r();
+   a.add(p<.60?u:p<.78?u-1+Math.floor(r()*5):Math.floor(r()*500));
+  }
+  list.push({t,k,ids:[...a]});
+ }
+ return list.sort((a,b)=>a.t-b.t).map((r,i)=>({...r,id:i+1}));
+}
+const walls=new Set(bays), base=new Set(docks);
+const adj=Array.from({length:SIZE},(_,p)=>[p+1,p-1,p-W,p+W].filter(q=>q>=0&&q<SIZE&&Math.abs(X(p)-X(q))<=1&&!walls.has(q)&&Y(q)<11));
+const dist=Array.from({length:SIZE},(_,p)=>{
+ const d=new Int16Array(SIZE).fill(1000), q=[p];d[p]=0;
+ for(let i=0;i<q.length;i++)for(const v of adj[q[i]])if(d[v]===1000){d[v]=d[q[i]]+1;q.push(v)}
+ for(const v of docks)if(v!==p)d[v]=d[v-W]+1;
+ return d;
+});
+const near=bays.map((_,i)=>docks.reduce((s,p)=>s+Math.min(...entries[i].map(q=>dist[p][q])),0)/5);
+const across=entries.map(a=>entries.map(b=>Math.min(...a.flatMap(p=>b.map(q=>dist[p][q])))));
+function initial(seed){
+ const r=random(seed),s=[];
+ for(let c=0;c<5;c++){
+  let arr=Array.from({length:100},(_,i)=>100*c+i);
+  for(let i=arr.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+  s.push(...arr);
+ }
+ return s;
+}
+function layout(original,history,policy){
+ const slots=original.slice(),swaps=[];
+ const budget=policy==='light'?4:MAXSWAPS;
+ if(policy==='light')policy='pairs';
+ if(policy==='fixed')return {slots,swaps};
+ const freq=new Int32Array(500), links=items.map(()=>new Map());
+ for(const order of history)for(const a of order.ids){
+  freq[a]++;
+  for(const b of order.ids)if(b!==a)links[a].set(b,(links[a].get(b)||0)+1);
+ }
+ const bin=new Int32Array(500);
+ slots.forEach((u,i)=>bin[u]=Math.floor(i/20));
+ const hot=items.map((_,i)=>i).sort((a,b)=>freq[b]-freq[a]).slice(0,40);
+ const moved=new Set();
+ for(let round=0;round<budget;round++){
+  const cost=new Float64Array(500*25);
+  for(let u=0;u<500;u++)for(let k=0;k<25;k++){
+   let sum=freq[u]*near[k];
+   if(policy==='pairs')for(const [v,n] of links[u])sum+=.52*n*across[k][bin[v]];
+   cost[25*u+k]=sum;
+  }
+  let best=0,pair;
+  for(const u of hot)if(!moved.has(u))for(let v=0;v<500;v++){
+   let a=bin[u],b=bin[v];
+   if(a===b||moved.has(v)||(items[u].cat===4)!==(items[v].cat===4))continue;
+   let gain=cost[25*u+a]+cost[25*v+b]-cost[25*u+b]-cost[25*v+a];
+   if(policy==='pairs')gain-=1.04*(links[u].get(v)||0)*across[a][b];
+   if(gain>best){best=gain;pair=[u,v,a,b]}
+  }
+  if(!pair)break;
+  const [u,v,a,b]=pair,i=slots.indexOf(u),j=slots.indexOf(v);
+  [slots[i],slots[j]]=[v,u]; bin[u]=b;bin[v]=a;moved.add(u);moved.add(v);
+  swaps.push({u,v,a,b});
+ }
+ return {slots,swaps};
+}
+// A* over time and position. Occupancy is reserved through each dwell.
+// Distinct home pads are inaccessible to other robots.
+function path(from,targets,start,dwell,book){
+ const h=p=>targets.length===1?dist[p][targets[0]]:Math.min(dist[p][targets[0]],dist[p][targets[1]]);
+ const seen=new Set(),heap=[];
+ function push(p,t,parent){
+  let key=t*SIZE+p;
+  if(seen.has(key))return;
+  seen.add(key);
+  const node={p,t,parent,f:(t+h(p))*1000-t};
+  let i=heap.length;heap.push(node);
+  while(i>0){const j=(i-1)>>1;if(heap[j].f<=node.f)break;heap[i]=heap[j];i=j}heap[i]=node;
+ }
+ push(from,start,null);
+ while(heap.length){
+  const node=heap[0],end=heap.pop();
+  if(heap.length){let i=0;while(i*2+1<heap.length){
+    let j=i*2+1;if(j+1<heap.length&&heap[j+1].f<heap[j].f)j++;
+    if(heap[j].f>=end.f)break;heap[i]=heap[j];i=j;
+  }heap[i]=end}
+  let {p,t}=node;
+  if(targets.includes(p)){
+    let ok=true;for(let j=1;j<=dwell;j++)if(book[t+j]?.has(p)){ok=false;break}
+    if(ok){let a=[];for(let q=node;q.parent;q=q.parent)a.push(q.p);return a.reverse().concat(Array(dwell).fill(p))}
+  }
+  if(t>start+180)continue;
+  let next=adj[p].concat(p);
+  if(base.has(targets[0])&&p===targets[0]-W)next.unshift(targets[0]);
+  for(const q of next){
+   if(book[t+1]?.has(q)||book[t+1]?.get(p)===q)continue;
+   push(q,t+1,node);
+  }
+ }
+ return null;
+}
+class Store{
+ constructor(seed=1,policy='pairs',rush=false){
+   this.seed=seed;this.policy=policy;this.rush=rush;
+   this.list=orders(seed+100000,rush);this.next=0;this.time=0;this.pending=[];
+   this.original=initial(seed+70000);
+   const trained=layout(this.original,[...orders(seed+40000),...orders(seed+50000)],policy);
+   this.slots=trained.slots;this.swaps=trained.swaps;
+   this.bin=new Int16Array(500);this.slots.forEach((u,i)=>this.bin[u]=Math.floor(i/20));
+   this.stock=items.map(()=>10);this.onWay=new Set();this.sales=items.map(()=>0);this.incoming=items.map(()=>0);
+   this.bots=docks.map((home,i)=>({i,home,p:home,job:null,busy:0,walk:0,done:0}));
+   this.walk=0;this.delivered=[];this.refills=0;this.book=[];this.events=[];this.swapDone=0;this.seq=320;this.moves=0;this.wait=0;
+   this.open=0;this.deferred=0;
+   for(const s of this.swaps){
+    const bot=this.bots.reduce((a,b)=>(a.job?.end||0)<=(b.job?.end||0)?a:b);
+    const start=bot.job?.end||0;
+    const swap={kind:'swap',s,stops:[{bay:s.a,d:5},{bay:s.b,d:8},{bay:s.a,d:5}]};
+    const job=this.plan(bot,swap,start);
+    if(!job)throw Error('swap route blocked');
+    // Chain before opening. Keep the earliest job in view.
+    bot.chain??=[];bot.chain.push(job);bot.job=job;this.open=Math.max(job.end,this.open);
+   }
+   for(const b of this.bots)b.job=b.chain?.shift()||null;
+ }
+ log(line){this.events.unshift({t:this.time,line});this.events.length=Math.min(this.events.length,10)}
+ plan(bot,job,start=this.time){
+   const itinerary=[],stages=[];
+   let p=bot.home,t=start;
+   for(const stop of job.stops.concat({dock:true,d:job.kind==='order'?4:1})){
+    let target=stop.dock?[bot.home]:stop.load?[inlet]:entries[stop.bay];
+    const leg=path(p,target,t,stop.d,this.book);
+    if(!leg)return null;
+    itinerary.push(...leg);t+=leg.length;p=leg.at(-1);
+    stages.push({...stop,t,arrive:t-stop.d,p});
+   }
+   let prev=bot.home;
+   for(let j=0;j<itinerary.length;j++){
+    const tick=start+j+1,q=itinerary[j];
+    (this.book[tick]??=new Map()).set(q,prev);prev=q;
+   }
+   return {...job,start,end:t,itinerary,stages};
+ }
+ serve(bot){
+   const needs=new Set(),available=[];
+   for(const order of this.pending){
+     const missing=order.ids.filter(u=>!this.stock[u]);
+     if(!missing.length){available.push(order);break}
+     for(const u of missing)if(!this.onWay.has(u))needs.add(u);
+   }
+   if(needs.size){
+     const u=[...needs][0],bay=this.bin[u];
+     const refill=this.plan(bot,{kind:'refill',u,stops:[{load:true,d:5},{bay,d:5}]});
+     if(refill){bot.job=refill;this.onWay.add(u);return}
+   }
+   if(!available.length)return;
+   const order=available[0],groups=new Map();
+   for(const u of order.ids){
+    const k=this.bin[u];if(!groups.has(k))groups.set(k,[]);groups.get(k).push(u);
+   }
+   const stops=[];let p=bot.home;
+   while(groups.size){
+     let k=-1,min=Infinity,next;
+     for(const [bay,ids] of groups)for(const q of entries[bay]){
+       const cost=dist[p][q]+(ids.some(u=>items[u].fragile)?7:0)-(ids.some(u=>items[u].heavy)?3:0);
+       if(cost<min){min=cost;k=bay;next=q}
+     }
+     const ids=groups.get(k);stops.push({bay:k,d:1+ids.length*2,ids});groups.delete(k);p=next;
+   }
+   const job=this.plan(bot,{kind:'order',order,stops});
+   if(!job){this.deferred++;return}
+   this.pending.splice(this.pending.indexOf(order),1);bot.job=job;
+   for(const u of order.ids){this.stock[u]--;this.sales[u]++}
+ }
+ add(k){
+   const ids=sets[k].slice(0,4);
+   this.pending.push({id:++this.seq,k,t:this.time,ids});
+   this.log('Added '+labels[k]+' · '+ids.length+' items');
+ }
+ tick(){
+   let t=++this.time;
+   while(this.next<this.list.length&&this.list[this.next].t<=t)this.pending.push(this.list[this.next++]);
+   for(const b of this.bots){
+     const j=b.job;
+     if(!j)continue;
+     const q=j.itinerary[t-j.start-1];
+     if(q===undefined)throw Error('bad clock');
+     if(b.p!==q){b.walk++;this.walk++;if(j.kind==='swap')this.moves++}
+     else if(!j.stages.some(s=>s.arrive<t&&t<=s.t))this.wait++;
+     b.p=q;b.busy++;
+     if(j.end===t){
+       if(j.kind==='order'){this.delivered.push({...j.order,at:t,delay:t-j.order.t});b.done++;this.log('R'+(b.i+1)+' delivered #'+j.order.id+' · '+(t-j.order.t)+'s')}
+       else if(j.kind==='refill'){this.stock[j.u]+=10;this.incoming[j.u]+=10;this.onWay.delete(j.u);this.refills++;this.log('Restocked '+items[j.u].name)}
+       else{this.swapDone++;this.log('Moved '+items[j.s.u].name+' ↔ '+items[j.s.v].name)}
+       b.job=b.chain?.shift()||null;
+     }
+   }
+   if(t>=this.open&&this.pending.length)for(const b of this.bots)if(!b.job)this.serve(b);
+   delete this.book[t];
+ }
+ finished(){return this.next===this.list.length&&!this.pending.length&&!this.bots.some(b=>b.job)}
+ run(check=false){
+   const last=docks.slice();
+   while(!this.finished()){
+     this.tick();
+     if(this.time>12000)throw Error('deadline');
+     if(check){
+       for(const b of this.bots){
+        if(walls.has(b.p)||Math.abs(X(b.p)-X(last[b.i]))+Math.abs(Y(b.p)-Y(last[b.i]))>1)throw Error('invalid motion');
+        for(const c of this.bots)if(c.i<b.i&&(b.p===c.p||(b.p===last[c.i]&&c.p===last[b.i])))throw Error('collision');
+       }
+       for(const b of this.bots)last[b.i]=b.p;
+     }
+   }
+   if(this.stock.some((n,i)=>n<0||10+this.incoming[i]-this.sales[i]!==n))throw Error('stock mismatch');
+   const served=new Set(this.delivered.map(o=>o.id));
+   if(served.size!==this.seq||this.delivered.length!==this.seq)throw Error('order mismatch');
+   return this.score();
+ }
+ score(){
+   let d=this.delivered.map(o=>o.delay).sort((a,b)=>a-b);
+   return {seed:this.seed,policy:this.policy,rush:this.rush,orders:this.delivered.length,byClose:this.delivered.filter(o=>o.at<=T).length,onTime:d.filter(x=>x<=120).length,median:d[Math.floor(d.length/2)]||0,p90:d[Math.ceil(.9*d.length)-1]||0,walk:this.walk,swapWalk:this.moves,setup:this.open,refills:this.refills,wait:this.wait,elapsed:this.time,deferred:this.deferred};
+ }
+}
+return {Store,items,cat,sku,sets,labels,at,X,Y,W,H,aisles,rows,bays,docks,inlet,entries,initial,layout,orders,MAXSWAPS,T};
+})();
+if(typeof module!=='undefined')module.exports=Kirana;
+
+// Shared scheduling baseline and experiment. A robot only sees arrived orders.
+// The score approximates horizontal travel to the furthest stops plus delay.
+function priority(order, x, bin, t, weight) {
+  let lo=x, hi=x;
+  for (const id of order.ids) {
+    const aisle=3+3*Math.floor(bin[id]/5);
+    lo=Math.min(lo,aisle);
+    hi=Math.max(hi,aisle);
+  }
+  return weight*(hi-lo)-(t-order.t);
+}
+const ShopEngine=typeof module==='undefined'?Kirana:require('./engine.js');
+class Dispatch extends ShopEngine.Store {
+  constructor(seed,rush,weight){
+    super(seed,'pairs',rush);
+    this.policy='dispatch';
+    this.weight=weight;
+  }
+  serve(bot){
+    const score=o=>priority(o,ShopEngine.X(bot.home),this.bin,this.time,this.weight);
+    this.pending.sort((a,b)=>score(a)-score(b)||a.t-b.t||a.id-b.id);
+    super.serve(bot);
+  }
+}
+if(typeof module!=='undefined')module.exports=Dispatch;
+
+// Follow-up after observing very long waits. Once a basket has waited three
+// minutes it takes priority over nearby, newer baskets. Keep stock handling.
+class Guarded extends Dispatch {
+  constructor(seed,rush,weight){
+    super(seed,rush,weight);
+    this.policy='guarded';
+  }
+  serve(bot){
+    const score=o=>this.time-o.t>=180?o.t-this.time:priority(o,ShopEngine.X(bot.home),this.bin,this.time,this.weight);
+    this.pending.sort((a,b)=>score(a)-score(b)||a.t-b.t||a.id-b.id);
+    ShopEngine.Store.prototype.serve.call(this,bot);
+  }
+}
+if(typeof module!=='undefined')module.exports.Guarded=Guarded;
+
+const summary={"false": {"fixed": {"orders": 320.0, "byClose": 311.93, "onTime": 121.21, "median": 163.13, "p90": 326.8, "walk": 11558.52, "swapWalk": 0.0, "setup": 0.0, "refills": 47.56, "wait": 70.47, "elapsed": 3695.09, "deferred": 0.0, "pct": 37.878, "gain": 0.0, "ci": [0.0, 0.0], "wins": 0, "ties": 100, "losses": 0}, "frequency": {"orders": 320.0, "byClose": 316.27, "onTime": 139.53, "median": 139.02, "p90": 278.71, "walk": 11320.26, "swapWalk": 758.66, "setup": 256.57, "refills": 47.56, "wait": 125.82, "elapsed": 3651.71, "deferred": 0.01, "pct": 43.603, "gain": 5.725, "ci": [4.956, 6.525], "wins": 93, "ties": 0, "losses": 7}, "pairs": {"orders": 320.0, "byClose": 316.4, "onTime": 148.23, "median": 131.21, "p90": 272.21, "walk": 11151.16, "swapWalk": 701.8, "setup": 240.82, "refills": 47.56, "wait": 94.88, "elapsed": 3651.67, "deferred": 0.0, "pct": 46.322, "gain": 8.444, "ci": [7.803, 9.091], "wins": 100, "ties": 0, "losses": 0}, "light": {"orders": 320.0, "byClose": 313.8, "onTime": 131.03, "median": 152.27, "p90": 314.27, "walk": 11452.84, "swapWalk": 142.18, "setup": 63.82, "refills": 47.56, "wait": 79.99, "elapsed": 3675.38, "deferred": 0.0, "pct": 40.947, "gain": 3.069, "ci": [2.622, 3.528], "wins": 91, "ties": 1, "losses": 8}}, "true": {"fixed": {"orders": 320.0, "byClose": 315.37, "onTime": 129.01, "median": 153.79, "p90": 299.36, "walk": 11379.8, "swapWalk": 0.0, "setup": 0.0, "refills": 43.02, "wait": 73.55, "elapsed": 3662.54, "deferred": 0.0, "pct": 40.316, "gain": 0.0, "ci": [0.0, 0.0], "wins": 0, "ties": 100, "losses": 0}, "frequency": {"orders": 320.0, "byClose": 316.31, "onTime": 135.09, "median": 143.43, "p90": 267.54, "walk": 11363.36, "swapWalk": 758.66, "setup": 256.57, "refills": 43.02, "wait": 119.9, "elapsed": 3652.91, "deferred": 0.0, "pct": 42.216, "gain": 1.9, "ci": [1.153, 2.659], "wins": 61, "ties": 6, "losses": 33}, "pairs": {"orders": 320.0, "byClose": 316.32, "onTime": 144.73, "median": 134.79, "p90": 259.53, "walk": 11207.94, "swapWalk": 701.8, "setup": 240.82, "refills": 43.02, "wait": 96.29, "elapsed": 3653.13, "deferred": 0.0, "pct": 45.228, "gain": 4.912, "ci": [4.241, 5.6], "wins": 94, "ties": 0, "losses": 6}, "light": {"orders": 320.0, "byClose": 315.88, "onTime": 139.0, "median": 143.54, "p90": 289.53, "walk": 11304.22, "swapWalk": 142.18, "setup": 63.82, "refills": 43.02, "wait": 78.78, "elapsed": 3657.44, "deferred": 0.0, "pct": 43.438, "gain": 3.122, "ci": [2.628, 3.631], "wins": 91, "ties": 4, "losses": 5}}}, follow={"false": {"pairs": {"orders": 320.0, "byClose": 316.43, "onTime": 147.04, "median": 132.32, "p90": 276.36, "walk": 11190.96, "swapWalk": 694.7, "setup": 239.58, "refills": 47.55, "wait": 94.49, "elapsed": 3655.61, "deferred": 0.0, "maxDelay": 382.51, "over5min": 20.73, "pct": 45.95, "gain": 0.0, "ci": [0.0, 0.0], "wins": 0, "ties": 100, "losses": 0}, "dispatch": {"orders": 320.0, "byClose": 316.48, "onTime": 227.99, "median": 66.82, "p90": 254.59, "walk": 10418.1, "swapWalk": 694.7, "setup": 239.58, "refills": 47.55, "wait": 79.27, "elapsed": 3655.7, "deferred": 0.0, "maxDelay": 515.2, "over5min": 20.81, "pct": 71.247, "gain": 25.297, "ci": [24.588, 25.997], "wins": 100, "ties": 0, "losses": 0}}, "true": {"pairs": {"orders": 320.0, "byClose": 316.32, "onTime": 144.42, "median": 135.75, "p90": 258.73, "walk": 11254.0, "swapWalk": 694.7, "setup": 239.58, "refills": 43.54, "wait": 95.25, "elapsed": 3653.22, "deferred": 0.01, "maxDelay": 349.32, "over5min": 10.78, "pct": 45.131, "gain": 0.0, "ci": [0.0, 0.0], "wins": 0, "ties": 100, "losses": 0}, "dispatch": {"orders": 320.0, "byClose": 316.31, "onTime": 221.3, "median": 71.81, "p90": 259.43, "walk": 10597.52, "swapWalk": 694.7, "setup": 239.58, "refills": 43.54, "wait": 84.39, "elapsed": 3652.77, "deferred": 0.02, "maxDelay": 481.88, "over5min": 21.57, "pct": 69.156, "gain": 24.025, "ci": [23.394, 24.644], "wins": 100, "ties": 0, "losses": 0}}}, guard={"false": {"pairs": {"orders": 320.0, "byClose": 316.14, "onTime": 147.49, "median": 132.14, "p90": 270.95, "walk": 11174.08, "swapWalk": 694.36, "setup": 238.77, "refills": 47.28, "wait": 95.88, "elapsed": 3657.07, "deferred": 0.0, "maxDelay": 375.33, "over5min": 18.7, "pct": 46.091, "gain": 0.0, "ci": [0.0, 0.0], "wins": 0, "ties": 100, "losses": 0}, "dispatch": {"orders": 320.0, "byClose": 316.32, "onTime": 229.65, "median": 66.51, "p90": 254.66, "walk": 10416.88, "swapWalk": 694.36, "setup": 238.77, "refills": 47.28, "wait": 80.78, "elapsed": 3656.36, "deferred": 0.0, "maxDelay": 512.24, "over5min": 21.35, "pct": 71.766, "gain": 25.675, "ci": [25.031, 26.334], "wins": 100, "ties": 0, "losses": 0}, "guarded": {"orders": 320.0, "byClose": 316.3, "onTime": 203.99, "median": 78.3, "p90": 260.16, "walk": 10604.12, "swapWalk": 694.36, "setup": 238.77, "refills": 47.28, "wait": 85.12, "elapsed": 3656.53, "deferred": 0.0, "maxDelay": 349.41, "over5min": 10.19, "pct": 63.747, "gain": 17.656, "ci": [17.059, 18.247], "wins": 100, "ties": 0, "losses": 0}}, "true": {"pairs": {"orders": 320.0, "byClose": 316.42, "onTime": 145.91, "median": 133.76, "p90": 257.18, "walk": 11194.0, "swapWalk": 694.36, "setup": 238.77, "refills": 43.45, "wait": 96.33, "elapsed": 3655.27, "deferred": 0.01, "maxDelay": 349.22, "over5min": 10.26, "pct": 45.597, "gain": 0.0, "ci": [0.0, 0.0], "wins": 0, "ties": 100, "losses": 0}, "dispatch": {"orders": 320.0, "byClose": 316.47, "onTime": 222.48, "median": 71.47, "p90": 257.01, "walk": 10556.58, "swapWalk": 694.36, "setup": 238.77, "refills": 43.45, "wait": 84.88, "elapsed": 3655.58, "deferred": 0.0, "maxDelay": 490.43, "over5min": 20.93, "pct": 69.525, "gain": 23.928, "ci": [23.347, 24.525], "wins": 100, "ties": 0, "losses": 0}, "guarded": {"orders": 320.0, "byClose": 316.48, "onTime": 197.87, "median": 84.38, "p90": 252.95, "walk": 10721.38, "swapWalk": 694.36, "setup": 238.77, "refills": 43.45, "wait": 88.56, "elapsed": 3655.47, "deferred": 0.0, "maxDelay": 330.7, "over5min": 5.86, "pct": 61.834, "gain": 16.238, "ci": [15.703, 16.778], "wins": 100, "ties": 0, "losses": 0}}}, weight=40;
+// Original canvas artwork. The floor, bays, routes and robots share one projection.
+const view=document.getElementById('view'), ctx=view.getContext('2d');
+const mural=document.createElement('canvas');
+mural.width=view.width;mural.height=view.height;
+let c=mural.getContext('2d');c.scale(2,2);ctx.scale(2,2);
+const ink='#321f34', cream='#fff2bd', gold='#ffbf34', red='#c92f26', teal='#006457';
+const colors=['#13dfd7','#ff865e','#b59aff','#a9eb48','#ffcd3d'];
+const pack=['#f84527','#fdb72a','#11997d','#fff0b0','#ff5871','#3675b5','#a54dab','#57ae36'];
+const zone=['#a33221','#16604b','#b84c18','#234f86','#6e3462'];
+const hindi=['अनाज','चाय पानी','नमकीन','नाश्ता','घर का सामान'];
+function box(x,y,w,h,fill,r=0){c.fillStyle=fill;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function dot(x,y,r,fill){c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function shape(points,f){c.fillStyle=f;c.beginPath();for(const [x,y] of points)c.lineTo(x,y);c.closePath();c.fill()}
+function line(points,f,w=2){c.strokeStyle=f;c.lineWidth=w;c.beginPath();for(const [x,y] of points)c.lineTo(x,y);c.stroke()}
+function txt(s,x,y,n,f=cream,font='Arial',bold=800){c.font=bold+' '+n+'px '+font;c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(s,x,y)}
+function light(x,y,r,f){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,f);g.addColorStop(1,'#ffb13100');box(x-r,y-r,2*r,2*r,g)}
+function project(p){const y=Kirana.Y(p);return [540+(Kirana.X(p)-9)*(42+y*.57),198+36*y]}
+const bayName=i=>'ABCDE'[Math.floor(i/5)]+(i%5+1);
+function bag(x,y,w,h,i){
+ const f=pack[i%8];box(x+1,y+1,w,h,'#240f1a8a',1);box(x,y,w,h,f,1);
+ box(x,y+1,w,1,'#ffffff80');box(x+.5,y+h-2,w-1,1,'#51230d55');
+ dot(x+w/2,y+h*.52,w*.32,i%8===3?red:cream);
+ box(x+1,y+h*.52,w-2,1,i%8===3?cream:red);box(x+w-2,y+1,1,h-2,'#36221f33')
+}
+function rack(x,y,i){
+ const z=Math.floor(i/5);
+ c.save();c.translate(x,y);
+ shape([[-23,-15],[23,-15],[32,13],[25,17],[-16,17]],'#6d301459');
+ box(-24,-27,48,39,'#46201d',3);box(-22,-26,44,34,'#814126',2);
+ for(let j=0;j<2;j++){
+  for(let k=0;k<10;k++)bag(-21+k*4.25,-24+14*j,3.9,11,(i*13+Math.floor(k/3)+j*4)%8);
+  box(-23,-13+j*14,46,2,'#ffbe6b');
+ }
+ box(-24,3,48,10,zone[z],2);txt(bayName(i),0,8,9);
+ box(-23,-27,46,2,'#ffe49b');
+ c.restore()
+}
+function sacks(x,y){
+ for(let i=0;i<3;i++){
+  const a=x+(i-1)*24,b=y+(i%2)*14;
+  box(a-14,b-10,28,34,'#7e4324',7);box(a-13,b-11,25,32,'#cea05a',7);
+  box(a-12,b+6,24,7,i===1?teal:red);txt(['दाल','चावल','गेहूँ'][i],a,b+10,7);
+  dot(a,b-8,12,'#97662a');
+  for(let k=0;k<32;k++)dot(a+Math.cos(k*2.4)*Math.sqrt(k)*1.92,b-8+Math.sin(k*2.4)*Math.sqrt(k)*1.55,1.9,[gold,cream,'#d68832'][i]);
+ }
+}
+function crate(x,y,fruit){
+ box(x,y,70,31,'#43281a',4);box(x+2,y+1,66,24,'#99552c',3);
+ for(let j=0;j<2;j++)for(let i=0;i<7;i++){
+  const a=x+7+i*9+j*3,b=y+4+j*10;
+  dot(a,b,5.5,fruit);dot(a-2,b-2,1.8,'#fff8ac8c');dot(a+1,b-4,1.7,'#30480c');
+ }
+ box(x+1,y+21,68,7,'#d69340');box(x+27,y+22,16,4,'#47250f')
+}
+function hanging(x,y,n){
+ line([[x+5,y-6],[x+5,y+n*15]],ink);
+ for(let k=0;k<n;k++)bag(x+Math.sin(k)*1.7,y+k*15,11,14,Math.floor(x/12)+Math.floor(k/4))
+}
+function garland(x,y,n,h){
+ for(let j=0;j<=n;j+=7){
+  const v=y+Math.sin(j/n*Math.PI)*h;
+  dot(x+j,v,5.4,j%5===0?'#337247':'#ed7612');dot(x+j-1,v-1,3.7,j%5===0?'#83bb47':'#ffd431')
+ }
+}
+function awning(x,y,w,n){
+ box(x,y+2,w,36,'#51261f99',3);
+ for(let i=0;i<n;i++){
+  const a=x+i*w/n,b=w/n,col=i%2?cream:'#ef4a27';
+  box(a,y,b+.3,22,col);box(a,y+16,b,14,col,6);
+  box(a,y+17,b,4,'#662b1a44');
+ }
+}
+function drawBase(){
+ box(0,0,1080,710,'#542b23');
+ for(let x=0;x<1080;x+=9)box(x,0,4,710,'#723824');
+ box(50,0,980,190,'#dd8333');box(66,0,948,188,'#7b261a');
+ for(let x=6;x<1080;x+=61)box(x,0,3,186,'#612720');
+ for(let i=0;i<14;i++){
+  const x=4+i*83;
+  box(x,91,80,92,'#49251f',2);
+  for(let j=0;j<3;j++){
+   for(let k=0;k<8;k++)bag(x+2+k*9.6,97+j*26,8,21,(i*3+j*5+Math.floor(k/4))%8);
+   box(x,118+j*26,80,4,'#c67b43')
+  }
+ }
+ // Hand-painted enamel sign, striped awnings, strings of marigolds and fairy lights.
+ box(165,6,750,100,ink,8);box(169,10,742,92,gold,7);box(173,14,734,84,'#a61617',6);
+ box(180,20,720,72,'#d8391f',4);box(183,23,714,66,'#ac1d19',4);
+ txt('नुक्कड़ किराना स्टोर',541,49,42,ink);txt('नुक्कड़ किराना स्टोर',539,46,42,'#fff5b2');
+ txt('★   N U K K A D    K I R A N A    •    G E N E R A L    S T O R E S   ★',540,78,12,gold);
+ for(const x of [239,841]){
+  dot(x,55,31,gold);dot(x,55,27,teal);txt(x===239?'शुभ':'लाभ',x,54,21);txt('★',x,74,8,gold)
+ }
+ for(const x of [14,928]){
+  box(x,12,138,79,cream,6);box(x+4,16,130,71,teal,4);
+  txt(x===14?'ताज़ा':'UPI',x+69,43,28,gold);txt(x===14?'दूध • दही':'स्वीकार है',x+69,69,17)
+ }
+ awning(3,100,429,19);awning(648,100,429,19);
+ box(443,105,194,74,'#442730',4);for(let i=0;i<7;i++)box(447,109+i*9,186,5,'#725447');
+ box(456,120,168,30,teal,4);txt('गोदाम   /   STOCK',540,135,15);
+ for(const x of [3,647])garland(x,126,429,28);
+ for(let j=0;j<3;j++)garland(179+240*j,3,240,12);
+ for(let x=8;x<1080;x+=35){
+  if(x>427&&x<657)continue;
+  dot(x,161,4,'#fffcc9');light(x,161,23,'#ffcf48aa')
+ }
+ // Tile floor in perspective.
+ for(let row=0;row<12;row++)for(let col=0;col<19;col++){
+  let a=198+36*row-18,dx=col-9;
+  let X=(d,j)=>540+(dx+d)*(42+(row+j)*.57);
+  shape([[X(-.51,-.5),a],[X(.51,-.5),a],[X(.51,.5),a+37],[X(-.51,.5),a+37]],(col+row)%2?'#e8b477':'#f4cf95');
+  dot(X(-.5,-.5),a,1.6,'#b6784d')
+ }
+ box(491,174,98,38,'#93533c',4);
+ for(let x=497;x<585;x+=12)box(x,178,6,30,gold);
+ txt('↓',540,193,27,ink);
+ for(let i=0;i<5;i++){
+  const [x,y]=project(Kirana.at(Kirana.aisles[i],1));
+  box(x-53,y-19,106,20,zone[i],6);txt(hindi[i],x,y-9,14);
+  const [a,b]=project(Kirana.docks[i]);
+  box(a-33,b-16,66,31,'#874829',7);box(a-30,b-13,60,25,colors[i],4);txt('R'+(i+1),a,b,15,ink)
+ }
+ for(const [i,p] of Kirana.bays.entries())rack(...project(p),i);
+ for(let side=0;side<2;side++){
+  c.save();if(side){c.translate(1080,0);c.scale(-1,1)}
+  shape([[0,176],[141,176],[80,616],[0,616]],'#754023');
+  for(let i=0;i<11;i++)box(6,177+i*38,125-i*5,34,'#98502a',3);
+  c.restore();
+  const x=side?1024:56;
+  for(let i=-3;i<=3;i++)hanging(x+i*13-5,173,5+(i*i+2*side)%4);
+  box(x-41,300,82,45,cream,4);txt(side?'मसाले':'चाय पत्ती',x,313,15,red);
+  txt(side?'₹10':'₹5',x,334,20,teal);
+  sacks(x,370);sacks(x,416);
+  for(let i=0;i<3;i++)crate((side?1002:8),463+i*40,['#dd421b','#a1b735','#ffa51f'][(i+side)%3])
+ }
+ // Customer counter with paper labels, scale, ledger and digital payment placard.
+ box(0,614,1080,96,'#3a2523');box(0,619,1080,54,'#ae6036');
+ for(let i=0;i<1080;i+=44)box(i,620,2,52,'#8b4023');
+ for(let i=0;i<5;i++){
+  const [x]=project(Kirana.docks[i]);box(x-46,621,92,30,ink,4);
+  box(x-44,621,88,26,teal,4);txt('PICKUP  0'+(i+1),x,635,13);
+  for(let k=0;k<4;k++)bag(x-40+k*20,656,15,22,i+k);
+ }
+ for(let x of [321,756]){
+  box(x-28,603,56,42,'#28615b',6);box(x-20,617,40,20,ink,3);txt('0.00',x,627,12,'#afff8f','monospace');
+  shape([[x-35,595],[x+35,595],[x+24,609],[x-24,609]],'#ced9ce');box(x-34,595,68,4,'#ffffdb')
+ }
+ box(586,614,54,53,cream,3);txt('UPI',613,623,12,teal);
+ for(let i=0;i<13;i++)for(let j=0;j<13;j++)if(Math.sin(i*42+j*39)>.1)box(597+i*2.5,631+j*2.5,2.5,2.5,ink);
+ for(let i=0;i<5;i++){
+  const x=895+i*31;box(x,607,26,46,'#ffecc4',6);box(x+2,615,22,33,pack[i],4);box(x+1,603,24,6,red,2);txt('₹'+(i+1)*5,x+13,632,10,ink)
+ }
+ box(0,678,1080,32,'#0b4b46');
+ txt('★     आज नकद, कल उधार     ★      N U K K A D     •     5 0 0    P R O D U C T S      ★     फिर आइए     ★',540,694,16,cream);
+ // Black-and-yellow auto at the curb.
+ box(10,588,178,75,ink,17);box(15,603,168,54,gold,12);box(32,592,141,34,ink,9);
+ for(let i=0;i<3;i++)box(39+i*45,597,38,25,'#5a978d',5);
+ box(16,636,165,19,'#243330',6);box(74,644,44,11,gold,3);txt('MH 02',96,650,9,ink);
+ for(const x of [43,150]){dot(x,659,14,ink);dot(x,659,6,'#adb6aa')}
+ for(const x of [22,176])dot(x,637,5,cream)
+}
+drawBase();c=ctx;
+function paint(sim,alpha,focus,marker){
+ c.drawImage(mural,0,0,1080,710);
+ const robots=[];
+ for(const b of sim.bots){
+  const j=b.job,leg=j?.itinerary.slice(sim.time-j.start)||[];
+  const [x,y]=project(b.p),[dx,dy]=project(leg[0]??b.p);
+  const a=x+alpha*(dx-x),v=y+alpha*(dy-y);
+  robots.push({a,v,i:b.i,j});
+  const path=[[a,v],...leg.slice(0,b.i===focus?100:9).map(project)];
+  c.save();c.lineJoin='round';c.lineCap='round';c.globalAlpha=b.i===focus?.94:.68;
+  line(path,'#47251e',b.i===focus?7:5);c.setLineDash([6,7]);line(path,colors[b.i],b.i===focus?4:3);c.restore()
+ }
+ if(marker>=0){
+  const [x,y]=project(Kirana.bays[marker]);
+  c.strokeStyle=ink;c.lineWidth=6;c.strokeRect(x-25,y-29,50,44);c.strokeStyle='#ffef30';c.lineWidth=3;c.strokeRect(x-25,y-29,50,44);
+ }
+ for(const {a:x,v:y,i,j} of robots.sort((a,b)=>a.v-b.v)){
+  const col=colors[i];
+  if(i===focus){dot(x,y,23,'#ffffffbc');dot(x,y,21,'#71462873')}
+  box(x-15,y-5,33,20,'#69371678',8);box(x-16,y-10,32,22,'#172639',6);
+  box(x-13,y-17,26,26,col,7);box(x-10,y-14,20,14,'#132539',4);
+  txt(i+1,x,y-6,12,'#fff');box(x-7,y+3,14,3,'#fff9da',2);
+  if(j?.kind==='refill'){box(x+9,y-20,12,13,red,3);txt('+',x+15,y-13,12)}
+ }
+}
+
+const el=id=>document.getElementById(id);
+const put=(id,text)=>el(id).textContent=text;
+const pct=n=>n.toFixed(1)+'%',clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const names={fixed:'Original shelves',frequency:'Popularity',light:'Four swaps',pairs:'Bought together',dispatch:'Bought together + routing',guarded:'Routing + wait priority'};
+const pausedFilm=location.search.includes('film');
+let tracked=0,sim,seed=2100,focusBot=0,alpha=0,marker=-1,playing=!pausedFilm&&!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now();
+const products=Kirana.items.map((p,i)=>Kirana.sku(i));
+el('catalog').innerHTML=products.slice().sort().map(s=>'<option value="'+s+'"></option>').join('');
+function selected(){
+ const q=el('finder').value.trim().toLowerCase();
+ if(!q)return -1;
+ const exact=products.findIndex(p=>p.toLowerCase()===q);
+ if(exact>=0)return exact;
+ const match=Kirana.items.findIndex(p=>p.name.toLowerCase().includes(q)&&p.size==='Regular');
+ return match;
+}
+function locate(){
+ const u=selected();
+ marker=-1;
+ if(u<0){put('loc',el('finder').value?'Choose a product from the list.':'Search all 500 packs.');return}
+ if(sim.time<sim.open){put('loc','Moving stock · ready at '+clock(sim.open));return}
+ marker=sim.bin[u];
+ put('loc',bayName(marker)+' · '+products[u]+' · '+sim.stock[u]+' left')
+}
+function tables(){
+ const r=sim.rush;
+ for(const [id,stats] of [['table1',summary[r]],['table2',follow[r]],['table3',guard[r]]]){
+  const first=id==='table1';
+  let s='<table><thead><tr><th>Strategy</th><th>≤ 2 min</th><th>Median (s)</th><th>90th (s)</th><th>Steps</th><th>'+(first?'Setup (s)':'Longest (s)')+'</th></tr></thead><tbody>';
+  for(const [key,m] of Object.entries(stats)){
+   s+='<tr><td>'+names[key]+'</td><td><span class="bar"><i style="width:'+m.pct+'%"></i></span>'+pct(m.pct)+'</td>';
+   for(const k of ['median','p90','walk',first?'setup':'maxDelay'])s+='<td>'+Math.round(m[k]).toLocaleString('en-US')+'</td>';
+   s+='</tr>'
+  }
+  el(id).innerHTML=s+'</tbody></table>'
+ }
+ const g=guard[r].guarded,h=guard[r].dispatch;
+ put('fair','Adding wait priority changes the longest wait from '+Math.round(h.maxDelay)+' to '+Math.round(g.maxDelay)+' seconds on average. The two-minute delivery rate changes from '+pct(h.pct)+' to '+pct(g.pct)+'.');
+ const a=summary[r].pairs,b=follow[r].dispatch,t=follow[r].pairs;
+ put('answer','Grouping items bought together beats the original layout in '+a.wins+' of 100 stores. The average gain is '+a.gain.toFixed(1)+' percentage points, including '+Math.round(a.setup)+' seconds of setup.');
+ put('trade','The routing rule saves '+Math.round(t.median-b.median)+' seconds on the median order. The average longest wait rises by '+Math.round(b.maxDelay-t.maxDelay)+' seconds. Orders waiting over five minutes average '+t.over5min.toFixed(1)+' vs '+b.over5min.toFixed(1)+' per shift.')
+}
+function advance(t){
+ while(sim.time<t&&!sim.finished()){
+  if(sim.time>20000)throw Error('Shift did not finish');
+  sim.tick();
+ }
+ if(sim.finished())playing=false;
+}
+function reset(t=0){
+ const p=el('policy').value,r=el('mix').value==='1';
+ sim=p==='guarded'?new Guarded(seed,r,weight):p==='dispatch'?new Dispatch(seed,r,weight):new Kirana.Store(seed,p,r);
+ tracked=0;alpha=0;advance(t);tables();put('seed','Store '+seed+' →');
+ put('notice',t?'Replay starts during the first rush.':'A new shift · 320 incoming orders');
+ refresh();
+}
+function refresh(){
+ put('play',pausedFilm?'Replay':sim.finished()?'Replay':playing?'Pause':'Play');
+ put('timer',clock(sim.time));put('mode',sim.seq===320?'Seeded replay':'Custom orders');
+ const d=sim.delivered.length;
+ put('done',d);put('queue',sim.pending.length);put('due',d?Math.round(sim.score().onTime*100/d)+'%':'—');
+ put('phase',sim.finished()?'Shift complete':sim.time<sim.open?'Swaps '+sim.swapDone+'/'+sim.swaps.length:sim.time>=3600?'Last orders':(sim.time>=570&&sim.time<990||sim.time>=1980&&sim.time<2400)?'Rush hour':'Open');
+ put('restock',sim.refills+' refills');el('progress').style.width=Math.min(sim.time/36,100)+'%';
+ if(tracked){
+  const bot=sim.bots.find(b=>b.job?.order?.id===tracked),done=sim.delivered.find(o=>o.id===tracked);
+  if(bot){focusBot=bot.i;put('notice','Robot '+(bot.i+1)+' is collecting your order #'+tracked+'.')}
+  if(done){put('notice','Order #'+tracked+' delivered in '+done.delay+' seconds.');tracked=0}
+ }
+ for(const b of sim.bots){
+  const j=b.job,s=j?.stages.find(v=>v.t>sim.time);
+  const name=!j?'At counter':j.kind==='swap'?'Swap stock':j.kind==='refill'?'Refill':('#'+j.order.id+' '+(Kirana.labels[j.order.k]||'Custom'));
+  const where=s?.dock?'Counter':s?.load?'Stockroom':s?'Bay '+bayName(s.bay):b.done+' done';
+  const row=el('b'+b.i);row.classList.toggle('on',b.i===focusBot);
+  row.setAttribute('aria-pressed',String(b.i===focusBot));row.children[1].textContent=name;row.children[2].textContent=where;
+  if(b.i===focusBot){
+   const items=!j?'Waiting at the counter.':j.kind==='swap'?[j.s.u,j.s.v].map(Kirana.sku).join(' ↔ '):j.kind==='refill'?'10 × '+Kirana.sku(j.u):j.order.ids.map(u=>Kirana.items[u].name).join(' · ');
+   el('detail').innerHTML='<small>R'+(b.i+1)+' / '+b.walk+' steps · '+b.done+' delivered</small>'+items;
+  }
+ }
+ locate();paint(sim,alpha,focusBot,marker)
+}
+for(let i=0;i<5;i++){
+ const b=document.createElement('button');b.className='bot';b.id='b'+i;
+ b.innerHTML='<b style="background:'+colors[i]+'">'+(i+1)+'</b><strong></strong><span></span>';
+ b.onclick=()=>{tracked=0;focusBot=i;refresh()};el('fleet').appendChild(b);
+}
+el('play').onclick=()=>{if(sim.finished()){reset();playing=true}else playing=!playing;refresh()};
+el('start').onclick=()=>{playing=true;reset()};
+el('skip').onclick=()=>{if(sim.time>=1980)reset();advance(sim.time<570?570:1980);refresh()};
+el('end').onclick=()=>{advance(Infinity);refresh()};
+el('seed').onclick=()=>{seed=2100+(seed-2099)%100;reset(685)};
+for(const id of ['mix','policy'])el(id).onchange=()=>{reset();playing=true;refresh()};
+el('finder').oninput=()=>refresh();
+function added(n){
+ tracked=n===1?sim.seq:0;
+ put('notice',n===1?'Order #'+sim.seq+' added to the queue.':'Added '+n+' baskets to this shift.');
+ refresh();
+}
+el('send').onclick=()=>{
+ const u=selected();if(u<0){el('finder').focus();return}
+ sim.pending.push({id:++sim.seq,k:-1,t:sim.time,ids:[u]});added(1)
+};
+el('finder').onkeydown=e=>{if(e.key==='Enter')el('send').click()};
+for(const btn of document.querySelectorAll('[data-k]'))btn.onclick=()=>{sim.add(+btn.dataset.k);added(1)};
+el('burst').onclick=()=>{for(let i=0;i<10;i++)sim.add(i);added(10)};
+function frame(now){
+ const elapsed=Math.min(100,now-last);last=now;
+ if(playing&&!pausedFilm){
+  alpha+=elapsed*Number(el('speed').value)/1000;
+  const n=Math.floor(alpha);alpha-=n;
+  if(n){advance(sim.time+n);refresh()}else paint(sim,alpha,focusBot,marker)
+ }
+ requestAnimationFrame(frame)
+}
+window.replay={get shop(){return sim},seek(t){if(t<sim.time)reset();advance(Math.floor(t));alpha=t%1;refresh()}};
+reset(685);requestAnimationFrame(frame);
+
+</script></body></html>

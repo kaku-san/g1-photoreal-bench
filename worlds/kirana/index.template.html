@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nukkad Kirana • G1-WorldBench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091522;color:#f4f5ed;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;--mint:#85f3ce;--gold:#ffc968;--edge:#2b4051;--muted:#acbfcb;color-scheme:dark}
+main{width:min(1540px,96%);margin:auto;padding:18px 0 60px}
+header,.row,.controls,.facts,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{margin-bottom:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,43px);line-height:1.15;letter-spacing:-1.4px}h2{font-size:27px;letter-spacing:-.7px;margin:6px 0}h3{font-size:17px}
+small,.mono,th{font:600 11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1.1px;text-transform:uppercase;color:var(--mint)}
+small{display:block}p,.dim{color:var(--muted)}.dim{font-size:13px}a{color:var(--mint)}
+button,select,input{line-height:1.3;font-family:inherit;background:#172939;color:inherit;border-radius:7px;border:1px solid #385062;padding:10px;cursor:pointer;font-size:14px;font-weight:600;min-height:39px}
+input{width:100%;cursor:text}button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold)}.primary{color:#091522;background:var(--mint)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}.scene,aside,article{background:#102130;border:1px solid var(--edge);border-radius:15px;overflow:hidden}.scene{align-self:start}canvas{display:block;width:100%}.controls{padding:11px 13px;gap:7px}.controls small{margin-right:auto}#timer{font:700 21px Menlo,monospace}.track{height:5px;background:#364554}.track div{height:5px;background:var(--gold)}aside{padding:15px;align-self:start}
+.facts{margin:10px 0 14px;justify-content:space-between}.facts b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.facts div{color:var(--muted);font-size:13px}.facts b{color:#fff}.facts div:last-child b{color:var(--gold)}
+.bot{display:flex;align-items:center;width:100%;border:1px solid transparent;gap:9px;padding:7px;background:none;text-align:left;font-size:14px}.bot span{margin-left:auto;color:var(--muted);font-size:12px}.bot b{width:26px;line-height:24px;text-align:center;border-radius:6px;color:#091522}.bot.on{background:#213849}
+#detail{min-height:88px;padding:10px 0;color:#d0dee6;font-size:13px;line-height:1.55}hr{border:none;border-top:1px solid var(--edge);margin:12px 0}
+#loc{color:var(--gold);margin:6px 0;font-size:13px}.buttons button{flex:1;padding:6px}.buttons{gap:6px;margin-top:10px}
+#notice{margin-top:8px;min-height:20px}summary{cursor:pointer}details{margin:14px 0;color:var(--muted)}article{margin-top:17px;padding:22px}.tables{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:12px 8px;text-align:right;border-bottom:1px solid var(--edge)}th:first-child,td:first-child{text-align:left}.bar{display:inline-block;width:105px;margin-right:9px;background:#253e50;height:10px;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint)}
+.tag{background:#243948;padding:5px 9px;border-radius:5px;color:var(--gold);font-size:12px}#finder{flex:1;min-width:0}header .controls{padding:0}.gold{color:var(--gold)}article p{max-width:90ch;margin:10px 0}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 300px}.controls{gap:5px}.controls button,.controls select{font-size:13px;padding:7px}}
+@media(max-width:940px){.layout{grid-template-columns:1fr}main{width:min(96%,810px)}aside{width:100%}article{padding:13px}.controls small{width:100%}header .controls{width:100%}header select{flex:1;min-width:0;max-width:48%}.bar{display:none}.facts{justify-content:space-around}.buttons{flex-wrap:wrap}#detail{min-height:0}.scene .controls{justify-content:space-between}#timer{font-size:17px}.controls button{min-height:40px}th,td{padding:9px 6px}#seed{font-size:12px}}
+@media(max-width:600px){header select{flex:0 0 100%;max-width:100%;width:100%}header .controls{display:grid;grid-template-columns:1fr auto}#policy,#mix{grid-column:1/-1}#seed{grid-column:1}header a{grid-column:2}.scene .controls small{width:auto;margin-right:15%}}
+</style></head>
+<body><main>
+<header><div><small>G1-WorldBench &nbsp; / &nbsp; Store simulation</small><h1>Nukkad Kirana</h1></div>
+<div class="controls">
+<select id="policy" aria-label="Strategy"><option value="fixed">Original shelves</option><option value="frequency">Popular items first</option><option value="light">Four swaps</option><option value="pairs">Bought together</option><option value="dispatch" selected>Bought together + routing</option><option value="guarded">Routing + wait priority</option></select>
+<select id="mix" aria-label="Demand"><option value="0">Regular demand</option><option value="1">Mithai &amp; chai rush</option></select>
+<button id="seed" title="Switch to the next store"></button><a href="#study">Results ↓</a>
+</div></header>
+<div class="layout"><div class="scene">
+<canvas width="2160" height="1420" id="view" aria-label="Five robots collecting customer orders from 25 shelf bays and returning to the counter"></canvas>
+<div class="track"><div id="progress"></div></div>
+<div class="controls"><strong id="timer"></strong><small id="phase"></small>
+<button class="primary" id="play">Pause</button><select aria-label="Playback speed" id="speed"><option value="1">1×</option><option value="5" selected>5×</option><option value="20">20×</option><option value="60">60×</option></select>
+<button id="start">Restart</button><button id="skip">Next rush</button><button id="end">Finish shift</button></div>
+</div>
+<aside><div class="row"><small>Counter · live shift</small><span class="tag" id="mode"></span></div>
+<div class="facts"><div><b id="done"></b>Delivered</div><div><b id="queue"></b>Waiting</div><div><b id="due"></b>Within 2 min</div></div>
+<div class="row"><h3>Follow a robot</h3><span id="restock" class="dim"></span></div>
+<div id="fleet"></div><div id="detail"></div><hr>
+<h3>Find a product</h3><div class="row" style="margin-top:9px"><input list="catalog" id="finder" placeholder="Try Assam tea" aria-label="Search products" autocomplete="off"><datalist id="catalog"></datalist><button id="send" class="primary">Order</button></div>
+<div id="loc"></div>
+<div class="buttons"><button data-k="0">+ Chai</button><button data-k="4">+ Dosa</button><button data-k="9">+ Mithai</button><button id="burst">+ 10 orders</button></div>
+<p class="dim" id="notice" role="status"></p>
+</aside></div>
+<details><summary>How to play · 5 robots, 25 bays, 500 products</summary>
+<p>The shop opens partway through a replay. Press Restart to watch the robots swap stock while customers start ordering. Choose a robot to see its route. The yellow marker shows the product you searched for. Select another strategy to replay the same orders from the start. New store changes the layout and baskets.</p>
+<p>Each shift takes 320 synthetic orders over one hour. Waiting counts unassigned baskets. The live percentage uses delivered orders so far. Finish shift clears the backlog and shows the final score. Adding orders changes only your local run. Routes and stock use the actual benchmark engine. Packages, shoppers and vehicles are illustrations. Robots take one second per cell and spend fixed times picking items. Grasping and walking physics are outside this experiment.</p></details>
+<article id="study"><small>Experiment 01 &nbsp; / &nbsp; 800 shifts · 100 paired stores per mix</small>
+<h2>Is it worth rearranging the shop?</h2>
+<p>Each strategy gets the same orders. Customers start waiting while robots rearrange stock. The goal is to get each basket to the counter within two minutes. Change the demand menu above to compare both mixes.</p>
+<div id="table1" class="tables"></div><p id="answer"></p>
+<hr><small>Experiment 02 &nbsp; / &nbsp; 400 shifts · 100 fresh stores per mix</small>
+<h2>Which customer should a free robot serve next?</h2>
+<p>Keep the shelves the same. Give nearby orders a head start, but increase each order’s priority as it waits. The weight came from 20 practice shifts. Watch the last column to see who pays for the speedup.</p>
+<div id="table2" class="tables"></div><p id="trade"></p>
+<hr><small>Experiment 03 &nbsp; / &nbsp; 600 shifts · 100 fresh stores per mix</small>
+<h2>Can we protect the customers waiting longest?</h2>
+<p>After three minutes in the queue, an order gets priority regardless of distance. It may still need a refill or a free robot. This experiment uses another set of stores.</p>
+<div id="table3" class="tables"></div><p id="fair"></p>
+<p class="dim">Each row averages 100 shifts. The 90th percentile is the time by which nine in ten orders arrived, computed separately per shift. The experiments use different sets of stores. Longest is the average of each shift’s single longest wait. User-added orders never affect these tables.</p>
+<a href="https://github.com/kaku-san/g1-photoreal-bench/tree/main/results/kirana">Protocol, assumptions and raw data ↗</a>
+</article></main>
+<script>
+/*ENGINE*/
+/*DISPATCH*/
+const summary=/*STATS*/, follow=/*FOLLOW*/, guard=/*GUARD*/, weight=/*WEIGHT*/;
+/*ART*/
+/*APP*/
+</script></body></html>

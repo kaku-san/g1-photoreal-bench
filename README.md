@@ -1,5 +1,13 @@
 # G1-WorldBench
 
+## [Nukkad Kirana · five robots in an Indian grocery store](results/kirana)
+
+Which order should a free robot take? In a simulated shop with **500 products**, favoring nearby orders got more customers served quickly. Giving orders priority after three minutes cut the number waiting over five minutes from **21.35 to 10.19 per shift** under regular demand. The two-minute delivery rate fell from 71.8% to 63.7%. These are grid-based logistics experiments with synthetic orders.
+
+[**Play the offline store**](https://github.com/kaku-san/g1-photoreal-bench/raw/refs/heads/main/results/kirana/index.html) · [Watch an Assam tea order](gallery/kirana.mp4) · [All 1,800 shifts and methods](results/kirana) · [Code](worlds/kirana)
+
+[![Nukkad Kirana with five robots and 25 shelf bays](gallery/kirana.png)](results/kirana)
+
 **New experiments** · [Can a scout signal through a pipe during a blackout?](results/blackout) · [Watch the 15-second replay](gallery/blackout.mp4) · [Can a G1 detect loose cargo without disturbing it?](results/fragile_probe)
 
 ## Can a humanoid feel what is inside a box?
