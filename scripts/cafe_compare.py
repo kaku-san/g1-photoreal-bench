@@ -79,13 +79,47 @@ def normalize(r):
     return row
 
 
+def contact_counts(z, meta, row):
+    """Localize failures without changing audit_trial's verdict or thresholds."""
+    c = z["contacts"]
+    names = meta["body_names"]
+    a, b = np.asarray(meta["geom_bodyid"])[c[:, 1:3].astype(int)].T
+    item = names.index("item")
+    n = row["steps"]
+    assert meta["hz"] == 600
+
+    def touches(prefix):
+        group = np.array([x.startswith(prefix) for x in names])
+        hit = ((a == item) & group[b]) | ((b == item) & group[a])
+        return (
+            np.bincount(c[hit, 0].astype(int), weights=c[hit, 9], minlength=n) > 0.001
+        )
+
+    hand = touches(("right_hand_", "right_wrist_yaw_link"))
+    grip = touches("right_hand_thumb") & touches(
+        ("right_hand_middle", "right_hand_index")
+    )
+    high = z["watch_xpos"][:, meta["watch"].index("item"), 2] > 0.825
+    lifted = int((grip & high).sum())
+    assert bool(lifted >= 300) == row["opposing_lift"]
+    return {
+        "seed": row["seed"],
+        "trajectory_sha256": row["sha256"],
+        "hand_ticks": int(hand.sum()),
+        "opposed_ticks": int(grip.sum()),
+        "above_25mm_ticks": int(high.sum()),
+        "opposed_above_25mm_ticks": lifted,
+    }
+
+
 def validated(saved):
     seed = saved["seed"]
     assert 100 <= seed < 200
     folder = ROOT / f"held/{seed:03}"
     r = score(folder)
     assert r["mode"] == "ACT" and r["seed"] == seed
-    stress = json.loads((folder / "meta.json").read_text())["stress"]
+    meta = json.loads((folder / "meta.json").read_text())
+    stress = meta["stress"]
     for key, expected in sample_seed(seed).items():
         np.testing.assert_allclose(stress[key], expected, atol=1e-14, rtol=0)
     for key in r:
@@ -99,7 +133,8 @@ def validated(saved):
             z["watch_xpos"][0, 0], sample_seed(seed)["start"], atol=1e-8
         )
         assert np.isfinite(np.load(folder / "state.npy")).all()
-    return normalize(r)
+        contacts = contact_counts(z, meta, r)
+    return normalize(r), contacts
 
 
 def count(rows):
@@ -131,12 +166,12 @@ def rebuild(n):
     teachers = load("teacher-hashes.json")
     assert [r["seed"] for r in teachers] == list(range(80))
     assert all(
-        sha(Path(".cache/cafe-teacher") / ("%03d.npz" % r["seed"])) == r["sha256"]
+        sha(Path(".cache/cafe-teacher") / f"{r['seed']:03}.npz") == r["sha256"]
         for r in teachers
     )
     logged = load("scores.json")
     assert [r["seed"] for r in logged[:n]] == list(range(100, 100 + n))
-    act = [validated(r) for r in logged[:n]]
+    act, contacts = map(list, zip(*(validated(r) for r in logged[:n]), strict=True))
     with BASE.open() as f:
         original = [
             normalize(r)
@@ -181,22 +216,28 @@ def rebuild(n):
         w = csv.DictWriter(f, fieldnames=panel[0], lineterminator="\n")
         w.writeheader()
         w.writerows(panel)
-    obj = dict(
-        matched=result,
-        training=training,
-        attempts=sum(t["attempts"] for t in teachers),
-        clean_rule="final_stable and tray_placed and spills == collision_steps == 0",
-        strict_rule="original worlds.cafe.audit.audit_trial verified flag with zero unsupported ticks",
-        scores_sha256=sha(out),
-        baseline_sha256=sha(BASE),
-        data_files=load("dataset-hashes.json"),
-        training_index_sha256=sha(ROOT / "teacher-hashes.json"),
-        archives={
+    diag = DEST / "cafe_act_contacts.csv"
+    with diag.open("w") as f:
+        w = csv.DictWriter(f, fieldnames=contacts[0], lineterminator="\n")
+        w.writeheader()
+        w.writerows(contacts)
+    obj = {
+        "contacts_sha256": sha(diag),
+        "matched": result,
+        "training": training,
+        "attempts": sum(t["attempts"] for t in teachers),
+        "clean_rule": "final_stable and tray_placed and spills == collision_steps == 0",
+        "strict_rule": "original worlds.cafe.audit.audit_trial verified flag with zero unsupported ticks",
+        "scores_sha256": sha(out),
+        "baseline_sha256": sha(BASE),
+        "data_files": load("dataset-hashes.json"),
+        "training_index_sha256": sha(ROOT / "teacher-hashes.json"),
+        "archives": {
             p.name: sha(p)
             for p in sorted(ROOT.glob("eval*.zip"))
             if int(p.stem.split("-")[2]) < 100 + n
         },
-    )
+    }
     (DEST / "cafe_neural_summary.json").write_text(json.dumps(obj, indent=2) + "\n")
 
 

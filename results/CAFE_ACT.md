@@ -2,7 +2,22 @@
 
 [Trial rows](cafe_neural_eval.csv) · [Counts and SHA-256 hashes](cafe_neural_summary.json) · [Original baseline leaderboard](worldbench_leaderboard.csv) · [Referee](../worlds/cafe/audit.py)
 
+## Full comparison, seeds 100–199
+
+| Controller | Opposing lift | Stable cup at end | Clean landing | Strict pass | Median peak lift |
+|---|---:|---:|---:|---:|---:|
+| Fine-tuned ACT | 7 | 1 | 0 | 0 | 0.98 mm |
+| Vision heuristic | 100 | 100 | 75 | 75 | 95.26 mm |
+| Reactive heuristic with exact rim position | 100 | 100 | 91 | 84 | 94.06 mm |
+| Plain oracle | 100 | 100 | 73 | 73 | 95.31 mm |
+
+**ACT usually missed the grasp.** The right hand or wrist touched the cup in 69 starts. In 19 the thumb and at least one finger pressed against it at the same time. Nine registered that grip above 25 mm of lift, even for a single tick. Seven accumulated the required 300 ticks (half a second) of opposing grip above that height. One cup ended stable. The model spilled beans on five starts. [Tick counts for every ACT start](cafe_act_contacts.csv) use the original contact threshold of 0.001 N per contact group. A total of 300 ticks can include separate intervals.
+
+The reactive baseline shows why we keep two scores. Seven clean landings had unsupported intervals totaling one to nine ticks per run. Seeds 170 and 197 each failed on just one 1.67 ms sample. No score threshold was relaxed for the learned policy.
+
 ## First 30 starts, seeds 100–129
+
+These starts are part of the 100 above. The [initial report](https://github.com/kaku-san/g1-photoreal-bench/tree/27ad009/results) was published while the other starts were running.
 
 | Controller | Opposing lift | Stable cup at end | Clean landing | Strict pass | Median peak lift |
 |---|---:|---:|---:|---:|---:|
@@ -11,11 +26,11 @@
 | Reactive heuristic with exact rim position | 30 | 30 | 28 | 27 | 93.67 mm |
 | Plain oracle | 30 | 30 | 23 | 23 | 95.30 mm |
 
-On seed 128, ACT lifted the cup 95.4 mm, seated it, released it and retained all 28 beans. The audit found contact with clutter on 388 physics steps. The cup ended stable, but the run missed both clean and strict criteria. On seed 115 it lifted the cup and lost support for 47 physics steps. In most cases the robot never held a lifted cup with opposing fingers for half a second. This explains why low spill counts on their own are a poor measure of handling.
+On seed 128, ACT lifted the cup 95.4 mm, seated it, released it and retained all 28 beans. The audit found contact with clutter on 388 physics steps. The cup ended stable, but the run missed both clean and strict criteria. On seed 115 it lifted the cup and lost support for 47 physics steps. The first 30 runs included 21 touches, three opposed grips and two qualifying lifts. This explains why low spill counts on their own are a poor measure of handling.
 
 ## What gets counted
 
-A **stable cup** remains settled on the tray with the hand clear for the final half-second. For this comparison a **clean landing** also requires the tray to reach its target, no spilled beans and zero clutter-contact steps. This is a descriptive metric computed identically for every row. The original **strict** verdict additionally requires sustained opposing lift, coordinated two-hand support, release without retouch, tilt and height bounds, and no unsupported in-flight tick at 600 Hz. Café scoring differs from the 200 Hz carton test.
+A **stable cup** remains settled on the tray with the hand clear for the final half-second. For this comparison a **clean landing** also requires the tray to reach its target, no spilled beans and zero clutter-contact steps. This is a descriptive metric computed identically for every row. The original **strict** verdict additionally requires at least half a second of opposing lift in total, coordinated two-hand support, release without retouch, tilt and height bounds, and no unsupported in-flight tick at 600 Hz. Café scoring differs from the 200 Hz carton test.
 
 The original [100-start table](worldbench_leaderboard.csv) has three separate entries. The reactive controller (mode `heuristic`) uses the true rim position and force-dependent grip and scores 84/100. The vision controller (`vision`) estimates the rim and scores 75/100. The plain controller (`oracle`) sees the true rim but lacks the reactive route and scores 73/100. Only the ACT starts were newly simulated. We matched the archived baseline rows by seed and used the same physics, motion of the counter, impulse and audit code. Control rates and available observations differ. This compares complete systems.
 
@@ -36,7 +51,18 @@ Use the repository's MuJoCo 3.3.2 Python environment, local robot assets, and a 
 python -m scripts.hf_train_cafe_vla
 # For an existing private job
 python -m scripts.cafe_collect --wait
-.venv/bin/python -m scripts.cafe_compare 30
+.venv/bin/python -m scripts.cafe_compare 100
 ```
 
 See [teacher](../scripts/cafe_teacher.py), [camera and rollout code](../scripts/cafe_runtime.py), [ACT training](../scripts/hf_train_cafe_vla.py) and [private launcher](../scripts/hf_private.py). Archive SHA-256 values identify the exact submitted bundles. Generated ZIP metadata, simulation timing and numerical platform differences can change file hashes on a rerun.
+
+## Check the public release without a GPU
+
+Run these commands from the repository root with Python 3.11 or newer. The verifier checks the recorded case IDs, splits, contact counts and summaries for both experiments. Repeating the physics audit requires the original private trajectories.
+
+```bash
+shasum -a 256 -c results/learning.sha256
+python3 scripts/verify_learning.py
+```
+
+[Submitted source and weight hashes](training_provenance.json) refer to the exact private job archives. [Release hashes](learning.sha256) cover the public files. The shock trainer was reformatted after submission. Its training function has the same Python syntax tree. The shared launcher evolved between jobs, and a later change moved its EGL preflight check into the café branch. For this reason the launcher hashes differ.

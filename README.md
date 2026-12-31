@@ -71,7 +71,9 @@ These are simulated, standing transfers using wrist feedback. The earlier Astra 
 
 On 100 identical café starts, giving the controller the true position of the rim produced **73 passes**. Tracking the marked rim in camera images produced **75**. The largest improvement came from changing the movement. The hand approached from above the clutter, tightened in response to load and slip, and withdrew vertically. That version passed **84** times. It still received the true rim position. The test measures the combined changes and cannot tell us how much each one helped.
 
-[**Can ACT learn this from 80 passing demonstrations?**](results/CAFE_ACT.md) · [Matched café rows](results/cafe_neural_eval.csv) · [Counts and hashes](results/cafe_neural_summary.json)
+After 80 passing demonstrations, ACT touched the cup in 69 of the 100 held-out starts. It met the opposing lift requirement seven times. It recorded **zero clean landings and zero strict passes**. The reactive controller made 91 clean landings, seven with a gap in support.
+
+[**Where did ACT lose the cup?**](results/CAFE_ACT.md) · [Matched café rows](results/cafe_neural_eval.csv) · [Counts and hashes](results/cafe_neural_summary.json) · [Verify both experiments offline](results/CAFE_ACT.md#check-the-public-release-without-a-gpu)
 
 ![One square per seed for the three café controllers](gallery/cafe-stress.svg)
 

@@ -1,0 +1,36 @@
+{
+  "shock": {
+    "timeout": "15m",
+    "device": "NVIDIA L4",
+    "archive_sha256": "74b39a8020f356ae4eb028006bbfc9c55f9ae96bb01c0064849473bbb5e05384",
+    "submitted_python_sha256": {
+      "scripts/hf_private.py": "9fc98430bb9a8f84d1147b93b51c749919577b28bafaa3aea09ca708a4d2f846",
+      "scripts/hf_train_cross_net.py": "32d389dc41763283873354f8388fd5e6233f3838b717263c6164b7b248d48edb"
+    },
+    "weights_sha256": "6934e9babfafd8194b7861c8d3c030de41115807d0affdd9e1edd028aad0132c"
+  },
+  "cafe": {
+    "timeout": "60m",
+    "device": "NVIDIA A10G",
+    "archive_sha256": "d44e55ce7df1367c5ac6afe76530d3a7eeb1b4e82be0befb0cb1d9b52e78a41b",
+    "submitted_python_sha256": {
+      "core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "core/audit.py": "449a565d56071f1fa954b2eca41117cf11bde0dfe0f46acea2fb40abed46b226",
+      "core/record.py": "68205d8f51f5196044d47a73ea6eca891a58090d8aaebddbacb1975e0b79534d",
+      "core/robot.py": "ab263e02d5c1e186ff644af50b4d40f04d163807d44705bf8f9c1babfe8a920f",
+      "core/stress.py": "de4927599b437f11f6d64550aab180e79d6e987212d8d20100fbd78d4b6fb7e9",
+      "fixtures.py": "562d20db020ce8a4e9bbf2ab7089c78c6785192f62102b833b27d5b5ca8a1db5",
+      "policies/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "policies/heuristic_v2.py": "343d0f5d8dab4fe48ad46331517b38a687c170a0ae6724513782be91caf3482a",
+      "scripts/cafe_runtime.py": "af4f5a3a983b4985688bb310770b567f89c58c8da451b9cc0842eb04f795afc3",
+      "scripts/cafe_teacher.py": "96a32a6aaa90c718906db951a26c7ccdcdad73dfe677d4e2c3e5302afb763caf",
+      "scripts/hf_private.py": "9347b64aad1dae2edae99df92638594b30b9d380443bdb1bcd4538d9b2f4385b",
+      "scripts/hf_train_cafe_vla.py": "2e7a6e7a563bd7a3c99c45dc7649dd6bace10d263bab8c0deb2560c6f63e2086",
+      "worlds/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "worlds/cafe/__init__.py": "c71d237e12d0e0d75ba2ba392dfca4bad131cd9d3c9106286ac0982b5bfb6e75",
+      "worlds/cafe/audit.py": "94173dc7204383dd388efa69764bb28a12996a26a83eac1913a42ae4919d7a4c",
+      "worlds/cafe/physics.py": "2ac5289c15f7fa19969c7c83842f81f7f8b4887ade917e4e653b8f8d58cc23a0"
+    },
+    "weights_sha256": "99b470dc74ddf6e1fa69ba10dc7422a329ba72032aa6f72378f8fdbedf203954"
+  }
+}

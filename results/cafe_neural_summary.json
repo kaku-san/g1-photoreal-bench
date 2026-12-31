@@ -1,4 +1,5 @@
 {
+  "contacts_sha256": "592c5bd0f004ffcaa33ffed747e0eb006de70fe76da61c073786875a4e36c7f5",
   "matched": {
     "30": {
       "ACT": {
@@ -44,6 +45,52 @@
         "any_spill": 0,
         "any_unsupported": 0,
         "median_peak_lift_mm": 95.3
+      }
+    },
+    "100": {
+      "ACT": {
+        "n": 100,
+        "opposing_lift": 7,
+        "tray_placed": 15,
+        "final_stable": 1,
+        "clean_landing": 0,
+        "strict": 0,
+        "any_spill": 5,
+        "any_unsupported": 8,
+        "median_peak_lift_mm": 0.98
+      },
+      "vision": {
+        "n": 100,
+        "opposing_lift": 100,
+        "tray_placed": 100,
+        "final_stable": 100,
+        "clean_landing": 75,
+        "strict": 75,
+        "any_spill": 0,
+        "any_unsupported": 0,
+        "median_peak_lift_mm": 95.26
+      },
+      "heuristic": {
+        "n": 100,
+        "opposing_lift": 100,
+        "tray_placed": 100,
+        "final_stable": 100,
+        "clean_landing": 91,
+        "strict": 84,
+        "any_spill": 0,
+        "any_unsupported": 9,
+        "median_peak_lift_mm": 94.06
+      },
+      "oracle": {
+        "n": 100,
+        "opposing_lift": 100,
+        "tray_placed": 100,
+        "final_stable": 100,
+        "clean_landing": 73,
+        "strict": 73,
+        "any_spill": 0,
+        "any_unsupported": 0,
+        "median_peak_lift_mm": 95.31
       }
     }
   },
@@ -203,7 +250,7 @@
   "attempts": 216,
   "clean_rule": "final_stable and tray_placed and spills == collision_steps == 0",
   "strict_rule": "original worlds.cafe.audit.audit_trial verified flag with zero unsupported ticks",
-  "scores_sha256": "5382b187977c3e98829273cfb97e32aaeeac4c94e3a929a857af4ed4860b09be",
+  "scores_sha256": "7afd1e65716bc8dc6fe15847ebc01e36b42463dc0e80d59c27c78b707f8cae55",
   "baseline_sha256": "8ae3ae4eca93755532fb02553c823c47c26315bb30f911d34458f9af75ab265b",
   "data_files": {
     "meta/info.json": "19ce927be4f67a724de5cf1b77bc7f66598501eb7fc9afec66e82bf493df38e3",
@@ -220,6 +267,13 @@
     "eval-101-104.zip": "3d7db5d3a1ec940c3f95db3df8ea0f6b0b5d40b74cc4971600066acce7fde402",
     "eval-105-109.zip": "73e91ac8916a841b22c26d0a943d35a767a806a56cf709bef7569dfd32274eb2",
     "eval-110-119.zip": "88260ead3fdd4f9ca95e3e9344349557647aac6b281c87ee948f845dd5674fbf",
-    "eval-120-129.zip": "9976dd1668538ee9255e4218d45abb552931cf800156053d0cac993ef32760f9"
+    "eval-120-129.zip": "9976dd1668538ee9255e4218d45abb552931cf800156053d0cac993ef32760f9",
+    "eval-130-139.zip": "616efc7de10ad2590fd7a9420228c5cb8a740b571f81d0c856740b386f5d8b3e",
+    "eval-140-149.zip": "d100d07905c0e755872701ee25b6997bb95f8d7877d16824fb8c627e08d49b90",
+    "eval-150-159.zip": "1dd702aa37d2ff743278afbda9ab96f80780a7cd1800552c2d1b3b65845119b3",
+    "eval-160-169.zip": "775b7387a0be385a45c36fa857567142f80239a146c1a326b31efdb0f2cf831a",
+    "eval-170-179.zip": "6d6653c0d1ca08a665e7713fac71052664bfc0379182f87ade2330e6cf2d5830",
+    "eval-180-189.zip": "cfc70b1659a578aa78e6b629e6f364a4be008452766f52a6cda77f7e7ec2b44a",
+    "eval-190-199.zip": "a1015efb4bca3a6ea6795dc917306eac52f0173f4c5cfafd16c1565c5faadd1d"
   }
 }
