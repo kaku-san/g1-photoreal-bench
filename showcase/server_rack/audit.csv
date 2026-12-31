@@ -1,0 +1,2 @@
+verified,depth_mm,angle_deg,min_retention_mm,pull_steps,peak_retention_deg,mean_latch_reaction_n,pull_impulse_ns,peak_force_n,peak_hand_n,peak_socket_n,bimanual_steps,peak_guide_n,collision_steps,unsupported_steps,world,mode,seed,steps,sha256
+True,19.717569139949486,0.6129302953689292,15.552252345211514,300,0.6232641563937743,2.1140486512596333,1.0,10.846591418388593,9.396945627662308,10.846591418388593,90,0.36880933150964557,0,0,server_rack,bimanual,0,2400,cbe1cf8d9fbb8741c661b07e52a6fb35e6f32d0b4958919654057e6b5db1c0de

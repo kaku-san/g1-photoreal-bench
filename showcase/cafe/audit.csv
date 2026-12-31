@@ -1,0 +1,2 @@
+verified,spills,unsupported_steps,collision_steps,opposing_lift,overlap_steps,retouch,final_stable,tray_placed,bimanual,peak_lift_mm,peak_tilt_deg,tray_slide_mm,tray_error_mm,seat_error_mm,world,mode,seed,steps,sha256
+True,0,0,0,True,139,False,True,True,True,93.96782393227254,1.432723395244033,54.874886764636415,12.367579140336671,8.670438366250032,cafe,vision,0,3360,4729ba6a45535bb7d4eb9fa30396ecfc7c8869cb7aa63296c0805970f93908d0

@@ -1,0 +1,31 @@
+{
+  "verified": true,
+  "unassisted": true,
+  "standing": true,
+  "peak_joint_speed_rad_s": 2.4890454431854563,
+  "min_pelvis_m": 0.7772672179325143,
+  "max_foot_slip_mm": 0.18610614911833886,
+  "min_foot_load_N": 86.83393014627968,
+  "unsupported_foot_steps": 0,
+  "min_com_margin_mm": 22.05926211545027,
+  "max_trolley_tilt_deg": 0.0009294109484054802,
+  "mass_kg": 3.8900042740724383,
+  "max_box_tilt_deg": 1.290584698354907,
+  "lift_mm": 169.73857397551805,
+  "opposing_lift_steps": 1877,
+  "unsupported_steps": 0,
+  "shelf_overlap_steps": 202,
+  "peak_shelf_load_N": 155.78476447667828,
+  "final_margin_mm": 78.45014729725547,
+  "start_on_trolley": true,
+  "released_on_shelf": true,
+  "world": "warehouse",
+  "mode": "heuristic",
+  "seed": 10,
+  "steps": 4380,
+  "sha256": "627f160c2a805344ec09e28f85e9fea1c2aa34670c2cb763d8c47054a7831583",
+  "hashes": {
+    "trajectories.npz": "627f160c2a805344ec09e28f85e9fea1c2aa34670c2cb763d8c47054a7831583",
+    "meta.json": "ea3dea2849ed8c8dd9b9e75f6333e02814a4b68b3ed9e9794e3dfc8fce1d6fc3"
+  }
+}

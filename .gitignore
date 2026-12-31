@@ -12,3 +12,6 @@ frames/
 gallery/*1080*.mp4
 .DS_Store
 .ruff_cache/
+MUJOCO_LOG.TXT
+
+gallery/*.partial.mp4

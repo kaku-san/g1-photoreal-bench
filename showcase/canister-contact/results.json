@@ -1,0 +1,28 @@
+{
+  "verified": false,
+  "spills": 0,
+  "unsupported_steps": 0,
+  "collision_steps": 254,
+  "opposing_lift": true,
+  "overlap_steps": 134,
+  "retouch": false,
+  "final_stable": true,
+  "tray_placed": true,
+  "bimanual": true,
+  "peak_lift_mm": 95.27119923681992,
+  "peak_tilt_deg": 1.4521614711627706,
+  "tray_slide_mm": 54.873420247497876,
+  "tray_error_mm": 12.07839180698922,
+  "seat_error_mm": 8.370902756094143,
+  "world": "cafe",
+  "mode": "vision",
+  "seed": 2,
+  "steps": 3360,
+  "sha256": "c2ac2476a266d04664e65950b80265f7ffa07c1b4468d612a6d28208ac43d773",
+  "hashes": {
+    "trajectories.npz": "c2ac2476a266d04664e65950b80265f7ffa07c1b4468d612a6d28208ac43d773",
+    "meta.json": "6ba8ce32076933e113c8db743c23f7c9721baaa172acde3c97b17db3d45fda64",
+    "observations.jsonl": "0e4c148e522c739df5ee4efa4f7c175ec7d2e909bdc2b6d5bf33d88872192d20",
+    "observations.zip": "ec8e8100bb15765d3a798c6f4506a5c7dd4881f1097e03c5dda953dae297c089"
+  }
+}

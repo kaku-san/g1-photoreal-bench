@@ -1,0 +1,27 @@
+{
+  "verified": true,
+  "errors": [],
+  "depth_mm": 19.717569139949486,
+  "angle_deg": 0.6129302953689292,
+  "min_retention_mm": 15.552252345211514,
+  "pull_steps": 300,
+  "peak_retention_deg": 0.6232641563937743,
+  "mean_latch_reaction_n": 2.1140486512596333,
+  "pull_impulse_ns": 1.0,
+  "peak_force_n": 10.846591418388593,
+  "peak_hand_n": 9.396945627662308,
+  "peak_socket_n": 10.846591418388593,
+  "bimanual_steps": 90,
+  "peak_guide_n": 0.36880933150964557,
+  "collision_steps": 0,
+  "unsupported_steps": 0,
+  "world": "server_rack",
+  "mode": "bimanual",
+  "seed": 0,
+  "steps": 2400,
+  "sha256": "cbe1cf8d9fbb8741c661b07e52a6fb35e6f32d0b4958919654057e6b5db1c0de",
+  "hashes": {
+    "trajectories.npz": "cbe1cf8d9fbb8741c661b07e52a6fb35e6f32d0b4958919654057e6b5db1c0de",
+    "meta.json": "18c82f82e4b298744314e91525f0b9ebf89629113d2719c71a4e973937f0ee52"
+  }
+}

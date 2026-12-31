@@ -1,0 +1,33 @@
+seed,mode,verified,land_step,gaps,min_fz_N,seat_mm,peak_tilt_deg,path,sha256
+3,heuristic,False,2389,2737 2749,-25.427,11,18.184,runs/worldbench/cafe/smoke/heuristic/003,22654be11b509304f6be457106d347f0c1a421baceefb4533c18777d23cbd493
+5,heuristic,False,2391,2741 2754,-24.694,11,18.879,runs/worldbench/cafe/smoke/heuristic/005,d5e37ccc7051a8eb4324b13535947519808f40f62594e31aef416bdf6e3f5970
+7,heuristic,False,2375,2596 2597 2604,-28.91,11,7.047,runs/worldbench/cafe/smoke/heuristic/007,6ca76d27c96fdea6cc2306ce6c8b32f33d5358c568d32154a142cc40855e4bd4
+0,heuristic,True,2398,,-24.371,11,1.237,runs/worldbench/cafe/smoke/heuristic/000,0fdc96a332ed5ed9346f3b8a5b2d7df82d294de621c3b88886b1b4c0a3020a4a
+1,heuristic,True,2380,,-27.793,11,22.38,runs/worldbench/cafe/smoke/heuristic/001,975b025a3807c4a493c608a7b057bf51db91f803e418e3f0cdaf053ed9476fee
+2,heuristic,True,2401,,-22.627,11,1.525,runs/worldbench/cafe/smoke/heuristic/002,012d8b26410582806b636689fb1bf51c051a8d3d050d2d04361ecc9784f84486
+0,compliant_release,True,2398,,-15.486,1.677,1.237,runs/worldbench/cafe/discovery/dev/compliant_release/000,62ba2269a508166b5e13e3c0fdf726ae9833e31128962af31eb41737834a0bfe
+1,compliant_release,True,2380,,-17.86,-3.209,8.768,runs/worldbench/cafe/discovery/dev/compliant_release/001,b33a3dfb90453968c89ba0a851e431ac41693991b057e98a66a0f160287e9f63
+2,compliant_release,True,2401,,-13.552,2.801,1.525,runs/worldbench/cafe/discovery/dev/compliant_release/002,6cc965c76c1530c7c8519426d8fc82efc9d5699ca8242250225f372bca33f587
+3,compliant_release,True,2389,,-16.551,-1.557,10.716,runs/worldbench/cafe/discovery/dev/compliant_release/003,949c3a50c34abfe8537e2466e1b3ff41947c96f124f8c7cb08b5ae0886a16883
+5,compliant_release,True,2391,,-16.236,-1.229,12.423,runs/worldbench/cafe/discovery/dev/compliant_release/005,1762d8badcaa42c3bdc93b24ef98740ff352adaca10ea48aac65523c1daa8eaf
+7,compliant_release,False,2375,2554 2572 2574 2578 2581,-19.479,-3.639,7.047,runs/worldbench/cafe/discovery/dev/compliant_release/007,55e147fd03fd3c8fad6f64f808400ee0451d947049ca770f1310556c1673ccc1
+200,compliant_release,True,2398,,-14.717,1.677,1.149,runs/worldbench/cafe/discovery/paired/compliant_release/200,19cea3150b31425e117d963ec8d2d85b64a8225365e1e6950bb9155cc1cf41bd
+201,compliant_release,True,2399,,-15.373,2.669,1.284,runs/worldbench/cafe/discovery/paired/compliant_release/201,585a31d50c274e89aa1be08cb7b357b7cfbc5bb36be2f2785a16d3a8ff697177
+202,compliant_release,True,2395,,-16.68,0.499,1.923,runs/worldbench/cafe/discovery/paired/compliant_release/202,b8dc645193539f16cf46916169b937444a593ec4fecf6e66242d6d75bf275862
+203,compliant_release,True,2391,,-18.682,-0.055,1.832,runs/worldbench/cafe/discovery/paired/compliant_release/203,ce4ab2b9f3b597e48fedf76830bc3737e218acefc4281c9cdbd497311c872911
+204,compliant_release,False,2392,2575 2579 2582 2585,-16.26,-0.692,7.144,runs/worldbench/cafe/discovery/paired/compliant_release/204,fe0c90ec1880fcc0b0aeb2b4dcf8039a3a13a943dbcaf1b0298f9bc47cf3d76c
+205,compliant_release,True,2407,,-12.249,4.251,1.323,runs/worldbench/cafe/discovery/paired/compliant_release/205,374f46e8f990a791eb3493c0f01c3179510f562c38f6b3ffd91ee5da7071439a
+206,compliant_release,True,2409,,-11.912,4.938,1.229,runs/worldbench/cafe/discovery/paired/compliant_release/206,27b13c7b31fc23072dbfb8a5c8354e2b2fb4898d3713533425a5a0a2b71710f3
+207,compliant_release,False,2404,,-14.252,3.313,1.266,runs/worldbench/cafe/discovery/paired/compliant_release/207,caa057fb0e5dc468e6635b4207849b20dea1d5b763ec66572c57414c7e3d434c
+208,compliant_release,True,2397,,-16.177,1.539,1.206,runs/worldbench/cafe/discovery/paired/compliant_release/208,b604efebed761c37ffae8b56150214ab3ecb542ebd4390a7805d6cd14c4b85f1
+209,compliant_release,True,2384,,-17.148,-1.842,16.961,runs/worldbench/cafe/discovery/paired/compliant_release/209,0e6089166ba46fa4137edf7e0b11725ea9d25de50c52099b3f1b5a6e8cbcf178
+200,heuristic,True,2398,,-23.749,11,1.149,runs/worldbench/cafe/discovery/paired/heuristic/200,52fd6cb39d171c2c14fde203e928f1d92a8fb276ef9d54a738b057d2fa06568b
+201,heuristic,True,2399,,-21.257,11,1.284,runs/worldbench/cafe/discovery/paired/heuristic/201,1ebb0254aaa261f550339c27505c27b6b9682013777265f8f930bd57c5a16669
+202,heuristic,True,2395,,-26.723,11,1.923,runs/worldbench/cafe/discovery/paired/heuristic/202,45d02513c9c815eb93dd847df82a0cb1ef4bdb71843d746d8aadfdff9b2e7a16
+203,heuristic,True,2391,,-27.714,11,1.832,runs/worldbench/cafe/discovery/paired/heuristic/203,313e8a7425cbc5cf1a994140192fd9a86829df3c5cd5f4c8fe0234ba5339d235
+204,heuristic,False,2392,2593 2596 2599 2602 2604 2629 2631,-24.526,11,9.181,runs/worldbench/cafe/discovery/paired/heuristic/204,882ed7cfba291deaa226b06a5b52d60201be41e0973d44ef3eaa54b08f5ef887
+205,heuristic,True,2407,,-17.483,11,1.323,runs/worldbench/cafe/discovery/paired/heuristic/205,6a661a7164d640aef91e97be5398faf387fb15d5c252daadf3d39822d866abcb
+206,heuristic,True,2409,,-16.988,11,1.229,runs/worldbench/cafe/discovery/paired/heuristic/206,adf42b0658d4b3108dba02f300d9c32d5acb8e0a73c346ffddda8e0868187e6d
+207,heuristic,False,2404,,-19.891,11,1.266,runs/worldbench/cafe/discovery/paired/heuristic/207,a476e9334e9002596f56fee051802469bc0f65d5d5b47b9b7552a2fd0227dbc3
+208,heuristic,True,2397,,-23.673,11,1.206,runs/worldbench/cafe/discovery/paired/heuristic/208,f7d0fcd19e5e933fc020e8267b02a792cbf9da2ba6256d95bca1e437dea76e44
+209,heuristic,True,2384,,-26.085,11,19.525,runs/worldbench/cafe/discovery/paired/heuristic/209,44da53a3ca860072187e2d1ff3110a62336ccc8b89be962f11d8e1663ccc9118
