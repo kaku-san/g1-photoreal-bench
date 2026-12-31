@@ -1,5 +1,9 @@
 # Cross-Embodiment Loaded
 
+[Both shots · 12.8 seconds](../../gallery/cross-load.mp4) · [Four humanoids](../../gallery/cross-load-lineup.mp4) · [Stock vs v1](../../gallery/cross-load-compare.mp4) · [Film SHA-256](films.sha256) · [v2 and learned follow-up](v2/README.md)
+
+The replays show the original bounded-rail v1 trials. To package the two clips after rendering, run `scripts/cross_release.sh` at the repository root. To refresh the static showcase and its media, run `.cache/cross-env/bin/python -m scripts.showcase`.
+
 **Can a controller that balances four different humanoids also keep a carton between their hands?** The original tracker finished all 30 empty development trials. It dropped all 60 loaded cartons, losing two-sided support within 15–20 ms. The next planner update arrives at 20 ms.
 
 [![Four simulated robots carrying 5% of their respective mass](../../gallery/cross-load-lineup.png)](../../gallery/cross-load-lineup.png)
