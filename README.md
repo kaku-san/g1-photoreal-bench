@@ -27,6 +27,8 @@ The CPU-only v2 patch passed **24/80**, up from 19/80 for v1. Adding a small net
 
 [Methods and limitations](results/cross_load/v2) · [Original starts](results/cross_load/neural_paired.csv) · [Fresh starts](results/cross_load/v2/fresh.csv) · [Frozen network hashes](results/cross_load/net/freeze.json)
 
+[**Fine-tuning log**](results/refinement) · Better early warnings did not improve the carry. See the new 80-start comparison and the camera-aligned café experiment.
+
 ## Three photoreal Cycles worlds
 
 **The box landed on the shelf in all ten supervised trials. Only three passed.** In the other seven, the robot briefly lost the required two-sided grip. The shortest gap lasted one physics step, about 1.7 milliseconds. You can miss it even in slow motion.

@@ -1,0 +1,43 @@
+# Fine-tuning log
+
+The original releases remain available in the [carton](../cross_load/v2) and [café](../CAFE_ACT.md) reports. This log separates development checks from simulation outcomes. All scores come from MuJoCo.
+
+## Round 2 · Earlier grip warnings
+
+**Better prediction did not improve strict carrying.** On 80 new loaded starts the fine-tuned controller passed 16. The first network passed 17 and the non-neural controller passed 16. No controller kept uninterrupted opposing palm contact through a successful sliding-load trial in either panel.
+
+| Controller | Old starts 600–609, strict /80 | New starts 900–909, strict /80 | New, no drop /80 | New T1, strict /20 |
+|---|---:|---:|---:|---:|
+| v2 hand-written feedback | 24 | 16 | 58 | 6 |
+| v2 with original TCN | 21 | 17 | 58 | 6 |
+| v2 with fine-tuned TCN | 21 | 16 | 56 | 6 |
+
+The original network could receive credit for recognizing a gap that had already started. For this round we trimmed each training and validation recording before the first loss, removed the initial incomplete history and kept the same 200 ms input and ten-tick prediction horizon. We continued from the frozen 72,950-byte checkpoint for 3,000 updates on an L4. We used only K1, G1 and H1-2, with seeds 0–17 for training and 18–19 for selection. The T1 never entered the optimizer or selection.
+
+On 6,575 validation windows the original network caught 9 of the 63 positive windows with 26 false alarms. The highest validation F1 occurred at update 2,700, with 26 true alarms, 26 false alarms and 37 misses. F1 rose from 0.184 to 0.452. These overlapping windows can describe the same incident. The selection metric favors the candidate on this validation set. It cannot establish a benefit for the whole robot.
+
+We froze the weights in [88ed119](https://github.com/kaku-san/g1-photoreal-bench/commit/88ed119) before the paired simulations. All motor feedback, action blending, travel stops, and 200 Hz scoring rules stayed fixed. Each panel contains four robots × ten seeds × two loads per controller. The old v2 and original network rows for seeds 600–609 come from the original release. The other 320 trials were newly simulated. T1 is held out of fitting throughout, including when the test results are disappointing.
+
+[Training curve and hashes](shock-r2.json) · [Matched rows](carry-r2.csv) · [Counts](carry-r2-summary.json) · [Trainer](../../scripts/refine_shock.py) · [Audit wrapper](../../scripts/round_carry.py)
+
+## Round 2 · Camera-aligned café transfers
+
+The original ACT policy qualified for just seven lifts in 100 trials. Can it learn a small correction to a simpler predictor of where the hands should go?
+
+The second fit selects 55 of the original 80 successful episodes that used the same approach. For each moment in the sequence, a quadratic regression estimates joint commands from the horizontal cup position. Training uses the recorded positions as labels for alignment. During simulation, the robot estimates the position from a marked rim in calibrated RGB and depth images. After 1.4 seconds it retains the last position. ACT receives two RGB images, wrist signals, joint positions and a clock to predict corrections to these commands. This approach has extra sensing and a fixed schedule. It does not isolate the effect of additional gradient updates alone.
+
+The comparison includes the fitted map with the correction disabled. Seeds 80–89 select the strength of the ACT correction using strict passes, then stable cups, then qualifying lifts. The historical test set starts at seed 100. Only complete pairs enter the comparison.
+
+[ACT trainer and rollout](../../scripts/refine_cafe.py) · [Private job launcher](../../scripts/round_job.py) · [Score reconstruction](../../scripts/report_round.py)
+
+## Reproduction and privacy
+
+The follow-up consumes the original owner's private archives in `.cache/learning`. Private weights, images, raw trajectories and account details stay out of Git. The source archives and checkpoints have SHA-256 fingerprints. Launching a paid job requires the explicit launch flag, a positive prepaid balance, no concurrent jobs, and enough remaining credit to cover the full timeout plus one minute. Original training scripts and published results are preserved. Use the original Python environments and run from the repository root.
+
+```bash
+# Existing jobs only. No new training.
+.cache/launch/bin/python -m scripts.round_job shock-r2 --download
+scripts/round_carry.sh
+.venv/bin/python -m scripts.report_round carry-r2
+shasum -a 256 -c results/refinement/SHA256SUMS
+```

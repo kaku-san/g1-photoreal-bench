@@ -1,0 +1,55 @@
+{
+  "600": {
+    "v2": {
+      "n": 80,
+      "strict": 24,
+      "rigid": 24,
+      "sliding": 0,
+      "t1": 7,
+      "no_drop": 59
+    },
+    "learned": {
+      "n": 80,
+      "strict": 21,
+      "rigid": 21,
+      "sliding": 0,
+      "t1": 6,
+      "no_drop": 55
+    },
+    "shock-r2": {
+      "n": 80,
+      "strict": 21,
+      "rigid": 21,
+      "sliding": 0,
+      "t1": 6,
+      "no_drop": 56
+    }
+  },
+  "900": {
+    "v2": {
+      "n": 80,
+      "strict": 16,
+      "rigid": 16,
+      "sliding": 0,
+      "t1": 6,
+      "no_drop": 58
+    },
+    "learned": {
+      "n": 80,
+      "strict": 17,
+      "rigid": 17,
+      "sliding": 0,
+      "t1": 6,
+      "no_drop": 58
+    },
+    "shock-r2": {
+      "n": 80,
+      "strict": 16,
+      "rigid": 16,
+      "sliding": 0,
+      "t1": 6,
+      "no_drop": 56
+    }
+  },
+  "csv_sha256": "9b86d92d8a494ee64eb382e82a05769f1ea42dbb312e8b111266bf17932556da"
+}
