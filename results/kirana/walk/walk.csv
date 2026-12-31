@@ -1,0 +1,6 @@
+robot,steps,left,right,alternating,forward_m,stop_error_cm,min_hip_m,last_second_drift_bound_mm,both_feet_loaded_last_second,scene_collision_free,passed
+1,14,7,7,True,3.0604,5.11,0.7233,4.05,True,True,True
+2,16,8,8,True,3.0835,2.08,0.7341,10.48,True,True,True
+3,14,7,7,True,3.0987,4.28,0.7167,1.14,True,True,True
+4,15,8,7,True,3.0592,5.06,0.731,15.63,True,True,True
+5,14,7,7,True,3.0921,2.78,0.7306,1.89,True,True,True

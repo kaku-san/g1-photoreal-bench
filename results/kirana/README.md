@@ -1,6 +1,6 @@
 # नुक्कड़ किराना स्टोर · Nukkad Kirana
 
-[**Unitree G1 physics experiment**](g1) · [Five-robot video](../../gallery/kirana-g1-audit.mp4) · [Close-ups](../../gallery/kirana-g1.mp4)
+[**Five G1s walk to pickup**](walk) · [Watch the walk](../../gallery/kirana-walk.mp4) · [Standing transfers](g1) · [Five-robot video](../../gallery/kirana-g1-audit.mp4) · [Close-ups](../../gallery/kirana-g1.mp4)
 
 ## Separate grid scheduling study
 

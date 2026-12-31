@@ -1,6 +1,14 @@
 # G1-WorldBench
 
-## [Five Unitree G1s at Nukkad Kirana](results/kirana/g1)
+## [Five Unitree G1s walk to pickup at Nukkad Kirana](results/kirana/walk)
+
+[**Watch the walk**](gallery/kirana-walk.mp4) · [One continuous shot with step counts and foot forces](gallery/kirana-walk-contacts.mp4) · [Run the simulation and inspect the scores](results/kirana/walk)
+
+[![Unitree G1s walking to the pickup stations](gallery/kirana-walk.png)](gallery/kirana-walk.mp4)
+
+All five robots walked over three meters and stopped within 5.2 cm of their targets. With different starting positions and headings, **48 of 50** passed every check. Two moved too much in the final second. The robots follow known lanes and stop empty-handed at the pads.
+
+## [Standing carton transfers](results/kirana/g1)
 
 [**Watch the five G1s with live force readings**](gallery/kirana-g1-audit.mp4) · [Blender close-ups](gallery/kirana-g1.mp4) · [45 transfer scores and controller code](results/kirana/g1)
 
@@ -136,4 +144,4 @@ See [the reproduction guide](REPRODUCE.md) for the full sweep, controls, hardwar
 
 The model comes from [Lucky Robots](https://github.com/luckyrobots/g1-manipulation-challenge) and [Unitree](https://www.unitree.com/opensource). Setup fetches those files separately under their upstream terms. We used [MuJoCo](https://github.com/google-deepmind/mujoco), NumPy, SciPy, OpenCV, Pillow, [Blender](https://www.blender.org/), [Poly Haven CC0 materials](https://polyhaven.com/license), [FFmpeg](https://ffmpeg.org/) and [Hugging Face Jobs](https://huggingface.co/docs/hub/jobs). The release builds on [our earlier manipulation benchmark](https://github.com/kaku-san/robot-manipulation-bench) and [learning guide](https://github.com/kaku-san/robot-manipulation-bench-guide).
 
-[Argon Robotics](https://argonrobotics.ai/simreal) inspired the rack presentation. [Kratik Lodha](https://x.com/kratikl_/status/2132503533442482439) and the [EgoViz-120 box task](https://data.humaid.co/open-source/egoviz-120/clips/unloading-and-placing-box-on-shelf-7115c084e3af17ba6cef28ed54e2f564) inspired the warehouse design. [Frank Dou](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/PlayGround_Reconstruction) and [Jiayi Weng](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) inspired the replay and controller experiments. These are independent simulations, with no head-to-head results against those projects, π0.5 or GR00T. Dream-1 was skipped because we could not verify access. Dishwashing, Dex5-S, scanned rooms, walking and hardware validation remain future work.
+[Argon Robotics](https://argonrobotics.ai/simreal) inspired the rack presentation. [Kratik Lodha](https://x.com/kratikl_/status/2132503533442482439) and the [EgoViz-120 box task](https://data.humaid.co/open-source/egoviz-120/clips/unloading-and-placing-box-on-shelf-7115c084e3af17ba6cef28ed54e2f564) inspired the warehouse design. [Frank Dou](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/PlayGround_Reconstruction) and [Jiayi Weng](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) inspired the replay and controller experiments. These are independent simulations, with no head-to-head results against those projects, π0.5 or GR00T. Dream-1 was skipped because we could not verify access. Dishwashing, Dex5-S, scanned rooms, walking with cargo and hardware validation remain future work.

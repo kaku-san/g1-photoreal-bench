@@ -214,3 +214,82 @@ def kirana_camera(frame):
     if frame < 289:
         return (2.10, 2.37 + 0.55 * (frame - 197) / 92, 1.56), (0.18, 2.78, 0.92), 40
     return (1.61, -0.55 + 0.22 * (frame - 289) / 131, 1.23), (0.23, 0.13, 1.01), 39
+
+
+if meta.get("walking"):
+    sc.render.fps = 50
+    cube((4.94, 2.78, 1.95), (0.12, 11, 4.0), green)
+    cube((-1.47, 2.78, 2.0), (0.12, 14, 5.0), teak)
+    poster((4.87, 2.78, 2.02), 6.4, 0.756, printed("sign")).rotation_euler[2] = pi
+    for side in (-1.65, 7.21):
+        cube((1.3, side, 2), (7.5, 0.15, 4.3), teak)
+        for level in range(6):
+            z = 0.1 + level * 0.31
+            cube((1.5, side, z), (5.85, 0.35, 0.045), green, 0)
+            for j in range(27):
+                x = -1.0 + j * 0.205
+                cube(
+                    (x, side, z + 0.15),
+                    (0.17, 0.31, 0.25),
+                    palette[(j // 3 + level) % 8],
+                    0,
+                )
+                poster(
+                    (x, side + (0.161 if side < 0 else -0.161), z + 0.15),
+                    0.16,
+                    0.243,
+                    prints[(j // 3 + level) % 8],
+                ).rotation_euler[2] = pi / 2 if side < 0 else -pi / 2
+    for j in range(36):
+        cube(
+            (4.75, -1.23 + j * 0.23, 1.547),
+            (0.36, 0.231, 0.135),
+            cream if j % 2 else red,
+            0.01,
+        )
+    for i in range(5):
+        cube((4.82, i * 1.39, 0.74), (0.2, 1.33, 1.45), oak, 0.012)
+        for k in range(4):
+            cube((4.7, i * 1.39, k * 0.33 + 0.22), (0.23, 1.15, 0.27), green, 0.008)
+            for j in range(9):
+                poster(
+                    (4.58, i * 1.39 - 0.50 + j * 0.125, k * 0.33 + 0.22),
+                    0.117,
+                    0.24,
+                    prints[(j // 2 + k) % 8],
+                ).rotation_euler[2] = pi
+
+    # Lane markings, thin painted targets and numbered pickup pads.
+    for i in range(5):
+        y = i * 1.39
+        for j in range(9):
+            for side in [-1, 1]:
+                cube(
+                    (0.075 + 0.36 * j, y + side * 0.55, 0.001),
+                    (0.19, 0.019, 0.001),
+                    turmeric,
+                    0,
+                )
+        x = meta["destination"]
+        cube((x, y, 0.001), (0.59, 0.89, 0.001), green, 0.0)
+        for sign in [-1, 1]:
+            cube((x + 0.285 * sign, y, 0.0018), (0.015, 0.89, 0.001), cream, 0)
+            cube((x, y + 0.435 * sign, 0.0018), (0.575, 0.016, 0.001), cream, 0)
+        label((x - 0.18, y, 0.0026), "0" + str(i + 1), 0.14, cream, (0, 0, -pi / 2))
+        for j in [-1, 1]:
+            cube(
+                (1.2, y + 0.05 * j, 0.001), (0.165, 0.034, 0.0006), cream, 0
+            ).rotation_euler[2] = -j * 0.68
+    for y in [0.1, 2.76, 5.52]:
+        light((4.35, y, 2.85), (2.6, y, 0.91), 110, 1.9, (1, 0.91, 0.78))
+
+    def kirana_camera(frame):
+        t = frame / 50
+        if t < 1.46:
+            return (3.59 - 0.09 * t, 2.74, 1.66), (0.1 + 0.47 * t, 2.78, 1.04), 14
+        if t < 3.6:
+            x = float(pos[frame, names.index("pelvis"), 0])
+            return (x + 1.09 - 0.32 * (t - 1.46), -1.36, 0.73), (x + 0.03, 0, 0.666), 18
+        if t < 5.04:
+            return (1.73, -1.36, 1.39), (2.90, 0.02, 0.68), 21
+        return (0.13 + 0.24 * (t - 5), -1.33, 2.78), (3.18, 1.84, 0.74), 21
