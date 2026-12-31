@@ -1,0 +1,127 @@
+{
+  "stations": [
+    {
+      "mass": 2.25,
+      "offset": [
+        0.006371603790063034,
+        0.009884289538622179,
+        -0.003553727482460207
+      ],
+      "half": [
+        0.051276223614828816,
+        0.13353403052822357,
+        0.08500037074113322
+      ]
+    },
+    {
+      "mass": 2.7,
+      "offset": [
+        0.0025121971605753133,
+        -0.005514027593998092,
+        0.0023734739982893905
+      ],
+      "half": [
+        0.054029232787038875,
+        0.13783463991341804,
+        0.08117261892301827
+      ]
+    },
+    {
+      "mass": 2.7,
+      "offset": [
+        -0.0021963852387553596,
+        0.021410127206462924,
+        -0.0013601440324538228
+      ],
+      "half": [
+        0.05148608714453857,
+        0.11467327564101232,
+        0.0916652738095377
+      ]
+    },
+    {
+      "mass": 2.25,
+      "offset": [
+        -0.004542925596498368,
+        0.013965166201425943,
+        0.0005793689068589814
+      ],
+      "half": [
+        0.054308379397919763,
+        0.11678981981050475,
+        0.09320074755071445
+      ]
+    },
+    {
+      "mass": 1.8,
+      "offset": [
+        -0.00856872135101432,
+        0.0063787538737753394,
+        0.00863947307892206
+      ],
+      "half": [
+        0.05433306935086409,
+        0.1369230792708149,
+        0.09386957769824675
+      ]
+    }
+  ],
+  "tickets": [
+    {
+      "station": 1,
+      "order": 56,
+      "items": [
+        "Toor dal \u00b7 Regular",
+        "Ghee \u00b7 Regular",
+        "Salt \u00b7 Family",
+        "Coconut water \u00b7 Value"
+      ],
+      "label": "Dal & roti"
+    },
+    {
+      "station": 2,
+      "order": 47,
+      "items": [
+        "Maida \u00b7 Regular",
+        "Moong dal \u00b7 Regular",
+        "Sugar \u00b7 Bulk",
+        "Moong dal \u00b7 Family",
+        "Instant coffee \u00b7 Regular"
+      ],
+      "label": "Lunch"
+    },
+    {
+      "station": 3,
+      "order": 42,
+      "items": [
+        "Suji \u00b7 Mini",
+        "Jaljeera \u00b7 Regular",
+        "Peanuts \u00b7 Value",
+        "Masala tea \u00b7 Mini",
+        "Masala chips \u00b7 Family"
+      ],
+      "label": "Snacks"
+    },
+    {
+      "station": 4,
+      "order": 48,
+      "items": [
+        "Sambar mix \u00b7 Regular",
+        "Dosa mix \u00b7 Regular",
+        "Poha \u00b7 Regular",
+        "Saffron \u00b7 Mini"
+      ],
+      "label": "Dosa"
+    },
+    {
+      "station": 5,
+      "order": 55,
+      "items": [
+        "Sugar \u00b7 Regular",
+        "Floor cleaner \u00b7 Bulk",
+        "UHT milk \u00b7 Regular"
+      ],
+      "label": "Chai break"
+    }
+  ]
+}

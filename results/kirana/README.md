@@ -1,5 +1,9 @@
 # नुक्कड़ किराना स्टोर · Nukkad Kirana
 
+[**Unitree G1 physics experiment**](g1) · [Five-robot video](../../gallery/kirana-g1-audit.mp4) · [Close-ups](../../gallery/kirana-g1.mp4)
+
+## Separate grid scheduling study
+
 **A customer asks for Assam tea. Five robots share narrow aisles. Should a free robot take the oldest order or whichever basket is closest?**
 
 [Watch the 13-second tea run](../../gallery/kirana.mp4) · [Download the offline simulator](https://github.com/kaku-san/g1-photoreal-bench/raw/refs/heads/main/results/kirana/index.html) · [Study protocol](PROTOCOL.md) · [Source](../../worlds/kirana)

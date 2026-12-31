@@ -1,12 +1,14 @@
 # G1-WorldBench
 
-## [Nukkad Kirana · five robots in an Indian grocery store](results/kirana)
+## [Five Unitree G1s at Nukkad Kirana](results/kirana/g1)
 
-Which order should a free robot take? In a simulated shop with **500 products**, favoring nearby orders got more customers served quickly. Giving orders priority after three minutes cut the number waiting over five minutes from **21.35 to 10.19 per shift** under regular demand. The two-minute delivery rate fell from 71.8% to 63.7%. These are grid-based logistics experiments with synthetic orders.
+[**Watch the five G1s with live force readings**](gallery/kirana-g1-audit.mp4) · [Blender close-ups](gallery/kirana-g1.mp4) · [45 transfer scores and controller code](results/kirana/g1)
 
-[**Play the offline store**](https://github.com/kaku-san/g1-photoreal-bench/raw/refs/heads/main/results/kirana/index.html) · [Watch an Assam tea order](gallery/kirana.mp4) · [All 1,800 shifts and methods](results/kirana) · [Code](worlds/kirana)
+[![A simulated G1 lifting a packed snack order](gallery/kirana-g1.png)](gallery/kirana-g1.mp4)
 
-[![Nukkad Kirana with five robots and 25 shelf bays](gallery/kirana.png)](results/kirana)
+Five humanoids share one MuJoCo scene. Each takes a packed grocery order from a trolley and sets it on a pickup shelf. Keeping the palms 8 mm lower through placement raised strict passes from **6/10 to 8/10** on ten fresh cartons. Both controllers delivered all ten. The difference was continuous two-hand support. This is a standing transfer test.
+
+[Separate grid scheduling experiment](results/kirana) · [Play the offline order simulator](https://github.com/kaku-san/g1-photoreal-bench/raw/refs/heads/main/results/kirana/index.html)
 
 **New experiments** · [Can a scout signal through a pipe during a blackout?](results/blackout) · [Watch the 15-second replay](gallery/blackout.mp4) · [Can a G1 detect loose cargo without disturbing it?](results/fragile_probe)
 

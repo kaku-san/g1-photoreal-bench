@@ -200,7 +200,7 @@ def recorded(select):
 random.seed(86)
 exec(compile(Path("worlds", world, "stage_blender.py").read_text(), world, "exec"))
 cams = {}
-eye, target, lens = EXTERNAL[world]
+eye, target, lens = EXTERNAL[world] if world != "kirana" else kirana_camera(0)
 for n, loc, dst, fl, par in [
     ("main", eye, target, lens, None),
     (
@@ -249,6 +249,8 @@ for n, loc, dst, fl, par in [
 # Key every recorded pose, with quaternion hemisphere continuity. Blender
 # samples either side of the shutter for velocity. Never drive an unrecorded pose.
 for j, p in enumerate(parts):
+    if world == "kirana":
+        break  # no shutter interpolation, load measured poses directly at render time
     q = quat[:, j].copy()
     signs = np.sign((q[1:] * q[:-1]).sum(axis=1))
     signs[signs == 0] = 1
@@ -278,6 +280,15 @@ for cam in a.cams.split(","):
         if path.exists():
             continue
         sc.frame_set(i)
+        if world == "kirana":
+            for j, body in enumerate(parts):
+                body.location = pos[i, j]
+                body.rotation_quaternion = quat[i, j]
+        if world == "kirana" and cam == "main":
+            eye, look_at, lens = kirana_camera(i)
+            aim(sc.camera, eye, look_at)
+            sc.camera.data.lens = lens
+            sc.camera.data.dof.focus_distance = (Vector(eye) - Vector(look_at)).length
         sc.render.filepath = str(path.resolve())
         print(path, flush=True)
         bpy.ops.render.render(write_still=True)
