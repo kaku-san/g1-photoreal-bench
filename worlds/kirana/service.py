@@ -93,7 +93,7 @@ def px(i):
     return f"s{i}_" if i else ""
 
 
-def model(tickets, bagging=False):
+def model(tickets, bagging=False, *, shelf=None):
     root = ET.fromstring(build_mjcf(sample_seed(0)))
     walk = ET.parse("upstream/g1.xml")
     opts = root.find("option")
@@ -119,6 +119,7 @@ def model(tickets, bagging=False):
         n = a.get("joint")
         if any(k in n for k in ("hip", "ankle", "knee")):
             a.attrib.update(kp=original[n].get("kp"), kv=original[n].get("kv"))
+    spacing = shelf.SPACING if shelf else SEP
     templates = {
         tag: list(root.find(tag))
         for tag in ("worldbody", "actuator", "contact", "sensor")
@@ -132,7 +133,7 @@ def model(tickets, bagging=False):
                     continue
                 b = copy.deepcopy(n)
                 if tag == "worldbody":
-                    b.set("pos", vec([0, i * SEP, 0.78]))
+                    b.set("pos", vec([0, i * spacing, 0.78]))
                 for e in b.iter():
                     for k in ("name", "joint", "site", "body1", "body2"):
                         if e.get(k):
@@ -143,7 +144,7 @@ def model(tickets, bagging=False):
 
         def body(name, x, y, z, p=p, i=i):
             return ET.SubElement(
-                world, "body", name=p + name, pos=vec((x, y + SEP * i, z))
+                world, "body", name=p + name, pos=vec((x, y + spacing * i, z))
             )
 
         def slide(b, name, axis, p=p):
@@ -175,13 +176,15 @@ def model(tickets, bagging=False):
         red = ".85 .08 .04 1"
         green = ".04 .42 .25 1"
         yellow = ".98 .61 .04 1"
-        start_y = 0 if bagging else -OFFSET
+        start_y = 0 if bagging or shelf else -OFFSET
         feed = body("feed", X, start_y, Z)
-        slide(feed, "supply", "0 1 0")
+        if not shelf:
+            slide(feed, "supply", "0 1 0")
         box(feed, "deck", (0, 0, -0.017), (0.114, 0.159, 0.017), 2, red)
         box(feed, "stem", (0, 0, -0.40), (0.059, 0.06, 0.366), 1, red)
-        guest = body("guest", o["dest"] + 0.385, 0, 0.808)
-        slide(guest, "collect", "1 0 0")
+        guest = body("guest", o["dest"] + 0.385, shelf.AISLE if shelf else 0, 0.808)
+        if not shelf:
+            slide(guest, "collect", "1 0 0")
         box(guest, "tray", (0, 0, -0.018), (0.216, 0.286, 0.018), 2, green)
         b = body("basket", X, start_y, Z + H + 0.0001)
         ET.SubElement(b, "freejoint", name=p + "cargo")
@@ -211,6 +214,9 @@ def model(tickets, bagging=False):
                 0.015,
                 yellow,
             )
+        if shelf:
+            shelf.install(root, body, box, b, o, p)
+            continue
         if bagging:
             from .thaila import workstation
 

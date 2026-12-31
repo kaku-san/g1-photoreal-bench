@@ -1,0 +1,399 @@
+{
+  "seed": 42,
+  "seconds": 28.0,
+  "mujoco": "3.3.2",
+  "tickets": [
+    {
+      "items": [
+        {
+          "id": 68,
+          "name": "Ghee",
+          "size": "Value",
+          "kg": 0.057
+        },
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.105
+        }
+      ],
+      "label": "Chai break",
+      "guest": "Ravi",
+      "order": 424,
+      "arrival": 1.29,
+      "slots": [
+        {
+          "id": 68,
+          "name": "Ghee",
+          "size": "Value",
+          "kg": 0.057
+        },
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.105
+        },
+        {
+          "id": 38,
+          "name": "Salt",
+          "size": "Value",
+          "kg": 0.094
+        }
+      ],
+      "speed": 0.59,
+      "lane": 1,
+      "dest": 2.6,
+      "total": 75
+    },
+    {
+      "items": [
+        {
+          "id": 241,
+          "name": "Masala chips",
+          "size": "Regular",
+          "kg": 0.087
+        },
+        {
+          "id": 165,
+          "name": "Masala tea",
+          "size": "Mini",
+          "kg": 0.096
+        }
+      ],
+      "label": "Snacks",
+      "guest": "Dev",
+      "order": 421,
+      "arrival": 0.2,
+      "slots": [
+        {
+          "id": 335,
+          "kg": 0.078,
+          "name": "Idli mix",
+          "size": "Mini"
+        },
+        {
+          "id": 241,
+          "name": "Masala chips",
+          "size": "Regular",
+          "kg": 0.087
+        },
+        {
+          "id": 165,
+          "name": "Masala tea",
+          "size": "Mini",
+          "kg": 0.096
+        }
+      ],
+      "speed": 0.59,
+      "lane": 2,
+      "dest": 2.71,
+      "total": 84
+    },
+    {
+      "items": [
+        {
+          "id": 265,
+          "name": "Bhel mix",
+          "size": "Mini",
+          "kg": 0.097
+        },
+        {
+          "id": 86,
+          "name": "Chilli powder",
+          "size": "Regular",
+          "kg": 0.086
+        }
+      ],
+      "label": "Mithai",
+      "guest": "Kabir",
+      "order": 422,
+      "arrival": 0.65,
+      "slots": [
+        {
+          "id": 86,
+          "name": "Chilli powder",
+          "size": "Regular",
+          "kg": 0.086
+        },
+        {
+          "id": 265,
+          "name": "Bhel mix",
+          "size": "Mini",
+          "kg": 0.097
+        },
+        {
+          "id": 48,
+          "kg": 0.078,
+          "name": "Mustard oil",
+          "size": "Value"
+        }
+      ],
+      "speed": 0.59,
+      "lane": 3,
+      "dest": 2.59,
+      "total": 86
+    },
+    {
+      "items": [
+        {
+          "id": 106,
+          "name": "Filter coffee",
+          "size": "Regular",
+          "kg": 0.1
+        },
+        {
+          "id": 301,
+          "name": "Bread",
+          "size": "Regular",
+          "kg": 0.094
+        }
+      ],
+      "label": "Quick bite",
+      "guest": "Meera",
+      "order": 423,
+      "arrival": 0.94,
+      "slots": [
+        {
+          "id": 106,
+          "name": "Filter coffee",
+          "size": "Regular",
+          "kg": 0.1
+        },
+        {
+          "id": 301,
+          "name": "Bread",
+          "size": "Regular",
+          "kg": 0.094
+        },
+        {
+          "id": 144,
+          "kg": 0.078,
+          "name": "Coconut water",
+          "size": "Bulk"
+        }
+      ],
+      "speed": 0.59,
+      "lane": 4,
+      "dest": 2.42,
+      "total": 85
+    },
+    {
+      "items": [
+        {
+          "id": 281,
+          "name": "Jeera cookies",
+          "size": "Regular",
+          "kg": 0.089
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.092
+        }
+      ],
+      "label": "Rainy chai",
+      "guest": "Asha",
+      "order": 425,
+      "arrival": 1.64,
+      "slots": [
+        {
+          "id": 281,
+          "name": "Jeera cookies",
+          "size": "Regular",
+          "kg": 0.089
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.092
+        },
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.104
+        }
+      ],
+      "speed": 0.59,
+      "lane": 5,
+      "dest": 2.5,
+      "total": 75
+    }
+  ],
+  "results": [
+    {
+      "guest": "Ravi",
+      "order": 424,
+      "lane": 1,
+      "picks": [
+        {
+          "sku": 68,
+          "product": "Ghee",
+          "pinch": 6.265,
+          "lift": 6.7425,
+          "in_bag": 8.09
+        },
+        {
+          "sku": 101,
+          "product": "Assam tea",
+          "pinch": 10.2725,
+          "lift": 10.7475,
+          "in_bag": 12.085
+        }
+      ],
+      "bag_lift": 14.915,
+      "carry_x_m": 2.685,
+      "checks": {
+        "approach": true,
+        "shelf_picks": true,
+        "correct_items": true,
+        "spare_left": true,
+        "two_hand_carry": true,
+        "standing": true,
+        "released_at_guest": true
+      },
+      "delivered": true,
+      "simulated_rupees": 75
+    },
+    {
+      "guest": "Dev",
+      "order": 421,
+      "lane": 2,
+      "picks": [
+        {
+          "sku": 241,
+          "product": "Masala chips",
+          "pinch": 5.2275,
+          "lift": 5.7075,
+          "in_bag": 7.0475
+        },
+        {
+          "sku": 165,
+          "product": "Masala tea",
+          "pinch": 9.2075,
+          "lift": 9.7075,
+          "in_bag": 11.035
+        }
+      ],
+      "bag_lift": 13.8825,
+      "carry_x_m": 2.794,
+      "checks": {
+        "approach": true,
+        "shelf_picks": true,
+        "correct_items": true,
+        "spare_left": true,
+        "two_hand_carry": true,
+        "standing": true,
+        "released_at_guest": true
+      },
+      "delivered": true,
+      "simulated_rupees": 84
+    },
+    {
+      "guest": "Kabir",
+      "order": 422,
+      "lane": 3,
+      "picks": [
+        {
+          "sku": 86,
+          "product": "Chilli powder",
+          "pinch": 9.6325,
+          "lift": 10.125,
+          "in_bag": 11.4675
+        },
+        {
+          "sku": 265,
+          "product": "Bhel mix",
+          "pinch": 5.64,
+          "lift": 6.1275,
+          "in_bag": 7.5525
+        }
+      ],
+      "bag_lift": 14.27,
+      "carry_x_m": 2.614,
+      "checks": {
+        "approach": true,
+        "shelf_picks": true,
+        "correct_items": true,
+        "spare_left": true,
+        "two_hand_carry": true,
+        "standing": true,
+        "released_at_guest": true
+      },
+      "delivered": true,
+      "simulated_rupees": 86
+    },
+    {
+      "guest": "Meera",
+      "order": 423,
+      "lane": 4,
+      "picks": [
+        {
+          "sku": 106,
+          "product": "Filter coffee",
+          "pinch": 5.925,
+          "lift": 6.405,
+          "in_bag": 7.7475
+        },
+        {
+          "sku": 301,
+          "product": "Bread",
+          "pinch": 9.9325,
+          "lift": 10.4075,
+          "in_bag": 11.7525
+        }
+      ],
+      "bag_lift": 14.575,
+      "carry_x_m": 2.51,
+      "checks": {
+        "approach": true,
+        "shelf_picks": true,
+        "correct_items": true,
+        "spare_left": true,
+        "two_hand_carry": true,
+        "standing": true,
+        "released_at_guest": true
+      },
+      "delivered": true,
+      "simulated_rupees": 85
+    },
+    {
+      "guest": "Asha",
+      "order": 425,
+      "lane": 5,
+      "picks": [
+        {
+          "sku": 281,
+          "product": "Jeera cookies",
+          "pinch": 6.6275,
+          "lift": 7.1075,
+          "in_bag": 8.445
+        },
+        {
+          "sku": 116,
+          "product": "Sugar",
+          "pinch": 10.625,
+          "lift": 11.1025,
+          "in_bag": 12.475
+        }
+      ],
+      "bag_lift": 15.27,
+      "carry_x_m": 2.582,
+      "checks": {
+        "approach": true,
+        "shelf_picks": true,
+        "correct_items": true,
+        "spare_left": true,
+        "two_hand_carry": true,
+        "standing": true,
+        "released_at_guest": true
+      },
+      "delivered": true,
+      "simulated_rupees": 75
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "seed": 9068,
+  "seconds": 28.0,
+  "mujoco": "3.3.2",
+  "tickets": [
+    {
+      "items": [
+        {
+          "id": 156,
+          "name": "Instant coffee",
+          "size": "Regular",
+          "kg": 0.059
+        },
+        {
+          "id": 223,
+          "name": "Banana chips",
+          "size": "Value",
+          "kg": 0.097
+        }
+      ],
+      "label": "Late shift",
+      "guest": "Ravi",
+      "order": 90683,
+      "arrival": 1.0,
+      "slots": [
+        {
+          "id": 36,
+          "name": "Salt",
+          "size": "Regular",
+          "kg": 0.068
+        },
+        {
+          "id": 223,
+          "name": "Banana chips",
+          "size": "Value",
+          "kg": 0.097
+        },
+        {
+          "id": 156,
+          "name": "Instant coffee",
+          "size": "Regular",
+          "kg": 0.059
+        }
+      ],
+      "speed": 0.59,
+      "lane": 1,
+      "dest": 2.82,
+      "total": 114
+    },
+    {
+      "items": [
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.053
+        },
+        {
+          "id": 121,
+          "name": "Cardamom",
+          "size": "Regular",
+          "kg": 0.067
+        }
+      ],
+      "label": "Rainy chai",
+      "guest": "Meera",
+      "order": 90681,
+      "arrival": 0.16,
+      "slots": [
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.053
+        },
+        {
+          "id": 97,
+          "kg": 0.078,
+          "name": "Maida",
+          "size": "Family"
+        },
+        {
+          "id": 121,
+          "name": "Cardamom",
+          "size": "Regular",
+          "kg": 0.067
+        }
+      ],
+      "speed": 0.59,
+      "lane": 2,
+      "dest": 2.64,
+      "total": 57
+    },
+    {
+      "items": [
+        {
+          "id": 241,
+          "name": "Masala chips",
+          "size": "Regular",
+          "kg": 0.079
+        },
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.099
+        }
+      ],
+      "label": "Snacks",
+      "guest": "Asha",
+      "order": 90685,
+      "arrival": 1.55,
+      "slots": [
+        {
+          "id": 241,
+          "name": "Masala chips",
+          "size": "Regular",
+          "kg": 0.079
+        },
+        {
+          "id": 440,
+          "name": "Toothbrush",
+          "size": "Mini",
+          "kg": 0.101
+        },
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.099
+        }
+      ],
+      "speed": 0.59,
+      "lane": 3,
+      "dest": 2.78,
+      "total": 63
+    },
+    {
+      "items": [
+        {
+          "id": 296,
+          "name": "Cashews",
+          "size": "Regular",
+          "kg": 0.084
+        },
+        {
+          "id": 162,
+          "name": "Drinking water",
+          "size": "Family",
+          "kg": 0.064
+        }
+      ],
+      "label": "Mithai",
+      "guest": "Kabir",
+      "order": 90684,
+      "arrival": 1.32,
+      "slots": [
+        {
+          "id": 296,
+          "name": "Cashews",
+          "size": "Regular",
+          "kg": 0.084
+        },
+        {
+          "id": 162,
+          "name": "Drinking water",
+          "size": "Family",
+          "kg": 0.064
+        },
+        {
+          "id": 86,
+          "kg": 0.078,
+          "name": "Chilli powder",
+          "size": "Regular"
+        }
+      ],
+      "speed": 0.59,
+      "lane": 4,
+      "dest": 2.9,
+      "total": 79
+    },
+    {
+      "items": [
+        {
+          "id": 353,
+          "name": "Muesli",
+          "size": "Value",
+          "kg": 0.092
+        },
+        {
+          "id": 424,
+          "name": "Shampoo",
+          "size": "Bulk",
+          "kg": 0.089
+        }
+      ],
+      "label": "Quick bite",
+      "guest": "Dev",
+      "order": 90682,
+      "arrival": 0.53,
+      "slots": [
+        {
+          "id": 353,
+          "name": "Muesli",
+          "size": "Value",
+          "kg": 0.092
+        },
+        {
+          "id": 424,
+          "name": "Shampoo",
+          "size": "Bulk",
+          "kg": 0.089
+        },
+        {
+          "id": 301,
+          "name": "Bread",
+          "size": "Regular",
+          "kg": 0.084
+        }
+      ],
+      "speed": 0.59,
+      "lane": 5,
+      "dest": 2.78,
+      "total": 56
+    }
+  ],
+  "results": [
+    {
+      "guest": "Ravi",
+      "order": 90683,
+      "lane": 1,
+      "picks": [
+        {
+          "sku": 223,
+          "product": "Banana chips",
+          "pinch": null,
+          "lift": null,
+          "in_bag": null
+        },
+        {
+          "sku": 156,
+          "product": "Instant coffee",
+          "pinch": 5.9625,
+          "lift": 6.47,
+          "in_bag": null
+        }
+      ],
+      "bag_lift": null,
+      "carry_x_m": 0.0,
+      "checks": {
+        "approach": true,
+        "shelf_picks": false,
+        "correct_items": false,
+        "spare_left": false,
+        "two_hand_carry": false,
+        "standing": true,
+        "released_at_guest": false
+      },
+      "delivered": false,
+      "simulated_rupees": 0
+    },
+    {
+      "guest": "Meera",
+      "order": 90681,
+      "lane": 2,
+      "picks": [
+        {
+          "sku": 201,
+          "product": "Glucose biscuits",
+          "pinch": 5.1675,
+          "lift": 5.6425,
+          "in_bag": 6.9925
+        },
+        {
+          "sku": 121,
+          "product": "Cardamom",
+          "pinch": 9.1475,
+          "lift": 9.6475,
+          "in_bag": 10.9825
+        }
+      ],
+      "bag_lift": 13.815,
+      "carry_x_m": 2.722,
+      "checks": {
+        "approach": true,
+        "shelf_picks": true,
+        "correct_items": true,
+        "spare_left": true,
+        "two_hand_carry": true,
+        "standing": true,
+        "released_at_guest": true
+      },
+      "delivered": true,
+      "simulated_rupees": 57
+    },
+    {
+      "guest": "Asha",
+      "order": 90685,
+      "lane": 3,
+      "picks": [
+        {
+          "sku": 241,
+          "product": "Masala chips",
+          "pinch": 6.545,
+          "lift": 7.0225,
+          "in_bag": 8.3775
+        },
+        {
+          "sku": 201,
+          "product": "Glucose biscuits",
+          "pinch": 10.5275,
+          "lift": 11.0275,
+          "in_bag": 12.3575
+        }
+      ],
+      "bag_lift": 15.2025,
+      "carry_x_m": 2.839,
+      "checks": {
+        "approach": true,
+        "shelf_picks": true,
+        "correct_items": true,
+        "spare_left": true,
+        "two_hand_carry": true,
+        "standing": true,
+        "released_at_guest": true
+      },
+      "delivered": true,
+      "simulated_rupees": 63
+    },
+    {
+      "guest": "Kabir",
+      "order": 90684,
+      "lane": 4,
+      "picks": [
+        {
+          "sku": 296,
+          "product": "Cashews",
+          "pinch": 6.305,
+          "lift": 6.7825,
+          "in_bag": 8.13
+        },
+        {
+          "sku": 162,
+          "product": "Drinking water",
+          "pinch": 10.3125,
+          "lift": 10.7875,
+          "in_bag": 12.1325
+        }
+      ],
+      "bag_lift": 14.9525,
+      "carry_x_m": 2.984,
+      "checks": {
+        "approach": true,
+        "shelf_picks": true,
+        "correct_items": true,
+        "spare_left": true,
+        "two_hand_carry": true,
+        "standing": true,
+        "released_at_guest": true
+      },
+      "delivered": true,
+      "simulated_rupees": 79
+    },
+    {
+      "guest": "Dev",
+      "order": 90682,
+      "lane": 5,
+      "picks": [
+        {
+          "sku": 353,
+          "product": "Muesli",
+          "pinch": 5.5275,
+          "lift": 6.015,
+          "in_bag": 7.6075
+        },
+        {
+          "sku": 424,
+          "product": "Shampoo",
+          "pinch": 9.525,
+          "lift": 10.0025,
+          "in_bag": 11.385
+        }
+      ],
+      "bag_lift": 14.175,
+      "carry_x_m": 2.828,
+      "checks": {
+        "approach": true,
+        "shelf_picks": true,
+        "correct_items": true,
+        "spare_left": true,
+        "two_hand_carry": true,
+        "standing": true,
+        "released_at_guest": true
+      },
+      "delivered": true,
+      "simulated_rupees": 56
+    }
+  ]
+}

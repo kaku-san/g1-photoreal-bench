@@ -1,6 +1,14 @@
 # G1-WorldBench
 
-## [Five Unitree G1s pack shopping bags at Nukkad Kirana](results/kirana/thaila)
+## [Live kirana simulation · Five G1s pick from fixed shelves](results/kirana/shelf)
+
+Run **`./Shelf.command`** on a [configured Mac](results/kirana/shelf#run-the-shop). Follow one robot as it walks to the rack, grips each requested packet, packs a thaila and carries it to the customer’s counter. Press **N** for new orders, **R** to repeat or **0** to see all five G1s.
+
+[![G1 carrying two packets away from the shelf at Nukkad Kirana](results/kirana/shelf/carry.png)](results/kirana/shelf)
+
+**9 of 10 orders** passed on two development runs. The shelves, bag stands and counters stay still. Each G1 uses a simulated wrist gripper and known product slots. [See the failed pickup, checks and recorded positions](results/kirana/shelf#what-happened).
+
+## [Earlier experiment · G1s sweep groceries from feed trays](results/kirana/thaila)
 
 [**Watch the shop film**](gallery/kirana-thaila.mp4) · [Hand sweep on and off](gallery/kirana-thaila-compare.mp4) · [All five orders, uncut](gallery/kirana-thaila-uncut.mp4) · [Try a new shift](results/kirana/thaila#try-a-new-shift)
 
