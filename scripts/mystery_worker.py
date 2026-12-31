@@ -1,12 +1,13 @@
 """Run sealed seed blocks. Upload an archive and its cumulative index atomically."""
 
+import json
 import multiprocessing as mp
 import os
 import time
 import zipfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
-from core.record import sha
+from core.record import sha, encode
 from scripts.stress_worker import upload
 from worlds.mystery.run import ROOT, block
 from worlds.mystery.scene import MODES
@@ -22,7 +23,7 @@ def archive(groups, rows):
     digest = sha(name)
     for group in groups:
         rows[str(group[0]["seed"])] = dict(
-            runs=group,
+            runs=json.loads(json.dumps(group, default=encode, allow_nan=False)),
             file=name,
             sha256=digest,
             source=os.environ["DIGEST"],

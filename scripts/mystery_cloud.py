@@ -69,7 +69,7 @@ def main():
     assert hf.dataset_info(repo).private
     assert not hf.file_exists(repo, prefix + "/scores.json", repo_type="dataset")
     hardware = next(x for x in hf.list_jobs_hardware() if x.name == "cpu-performance")
-    assert hardware.unit_label == "minute" and hardware.unit_cost_usd * 29 <= 0.95
+    assert hardware.unit_label == "minute" and hardware.unit_cost_usd * 26 <= 0.83
     remote = "sources/" + digest + ".zip"
     if not hf.file_exists(repo, remote, repo_type="dataset"):
         hf.upload_file(
@@ -101,7 +101,7 @@ def main():
         secrets={"HF_TOKEN": hf.get_token()},
         env=env,
         flavor=hardware.name,
-        timeout="29m",
+        timeout="26m",
         name="g1-" + prefix,
         attempts=1,
     )
