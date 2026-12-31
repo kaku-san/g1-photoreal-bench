@@ -14,9 +14,7 @@ HERE = Path(__file__).resolve().parent
 
 def stamp():
     sources = [
-        *map(
-            lambda name: HERE / name, ["scene.py", "audit.py", "run.py", "residual.py"]
-        ),
+        *(HERE / name for name in ["scene.py", "audit.py", "run.py", "residual.py"]),
         BASE / "scripts/cross_compile.py",
         BASE / "scripts/cross_sweep.sh",
         OUT / "baseline.csv",

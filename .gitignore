@@ -15,3 +15,7 @@ gallery/*1080*.mp4
 MUJOCO_LOG.TXT
 
 gallery/*.partial.mp4
+# Local per-worker reports are collected into the published CSV files.
+results/cross_load/baseline/*.json
+results/cross_load/paired/*.json
+results/cross_load/stops/*/*.json

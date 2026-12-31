@@ -1,0 +1,1339 @@
+{
+  "frozen": {
+    "cbwbt": "064905b23bf6bed5b646fec45d0df22d769df7ab",
+    "gmr": "25f56db79ac411258b377b6d4ccba0c8ff3372ac",
+    "stock": {
+      "source_bytes": 93788,
+      "source_sha256": "3122e5d1d81cd5682e5d55f8ee0b749c5d671f9e2e02a5692bdb465f4c1c7395"
+    },
+    "residual": {
+      "source_bytes": 99388,
+      "source_sha256": "a6026daba3fc4a64330186ad417e4e1faab43202f9a8704ed9a6cfb3f877b953"
+    },
+    "sha256": {
+      "worlds/cross_load/scene.py": "a6f874330b93efd31ffb2749a0246bb16c9be081a3973dda51185e9f3bd50df1",
+      "worlds/cross_load/audit.py": "75771b912cb1ceaea9c601ec0949d44086457a0ebea1b3753c627e57b724472c",
+      "worlds/cross_load/run.py": "e95c586a0b5cbfaf4124cc883d9694013b1b80b68018b4c0e3590f57f0c64cf6",
+      "worlds/cross_load/residual.py": "a9a29b92de5d8cb38ce060832ce2645bff993488243cac433e8355f3600d1d24",
+      "scripts/cross_compile.py": "754e30923027fd2c93c50d6320afe2beaffc9dccdc16fe9532d40fcdec9ec6fa",
+      "scripts/cross_sweep.sh": "b07095bee2ece784038191d4c195e9b1893d2cbcbef16a582f8b8e457461897a",
+      "results/cross_load/baseline.csv": "440e046c56321e932a34b7a1f409d533fe1ebe90149c409a4a7bc6afd043fc83"
+    },
+    "dev": [
+      "booster_k1",
+      "unitree_g1",
+      "unitree_h1_2"
+    ],
+    "unseen_for_loaded_trials": "booster_t1",
+    "development_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "evaluation_seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309
+    ],
+    "protocol": "Three dev robots with rigid and sliding loads. T1 adds empty. Stock and residual on each. No retuning.",
+    "strict": "Complete all 1280 ticks, upright, squat, swing, support shift, final double support, yaw within 15 deg of 90. Loaded also requires uninterrupted opposing support, no other body contact, no drop and <=25 deg tilt."
+  },
+  "trajectories": 270,
+  "development_baseline": {
+    "empty": {
+      "trials": 30,
+      "strict": 30,
+      "motion": 30,
+      "standing": 30,
+      "drops": 0,
+      "any_gap": 0,
+      "nonpad": 0,
+      "over_tilt": 0,
+      "median_min_margin_mm": -81.85,
+      "median_slip_mm": 94.08,
+      "median_peak_tilt_deg": 0.0,
+      "median_max_gap_ms": 0.0
+    },
+    "rigid_load": {
+      "trials": 30,
+      "strict": 0,
+      "motion": 30,
+      "standing": 30,
+      "drops": 30,
+      "any_gap": 30,
+      "nonpad": 30,
+      "over_tilt": 20,
+      "median_min_margin_mm": -96.55,
+      "median_slip_mm": 91.15,
+      "median_peak_tilt_deg": 33.33,
+      "median_max_gap_ms": 6380.0
+    },
+    "sliding_load": {
+      "trials": 30,
+      "strict": 0,
+      "motion": 30,
+      "standing": 30,
+      "drops": 30,
+      "any_gap": 30,
+      "nonpad": 28,
+      "over_tilt": 26,
+      "median_min_margin_mm": -99.46,
+      "median_slip_mm": 94.35,
+      "median_peak_tilt_deg": 31.24,
+      "median_max_gap_ms": 6380.0
+    }
+  },
+  "fresh_loaded": {
+    "stock": {
+      "trials": 80,
+      "strict": 0,
+      "motion": 80,
+      "standing": 80,
+      "drops": 80,
+      "any_gap": 80,
+      "nonpad": 78,
+      "over_tilt": 67,
+      "median_min_margin_mm": -96.98,
+      "median_slip_mm": 109.69,
+      "median_peak_tilt_deg": 36.62,
+      "median_max_gap_ms": 6380.0
+    },
+    "residual": {
+      "trials": 80,
+      "strict": 33,
+      "motion": 67,
+      "standing": 71,
+      "drops": 22,
+      "any_gap": 43,
+      "nonpad": 31,
+      "over_tilt": 26,
+      "median_min_margin_mm": -92.38,
+      "median_slip_mm": 160.74,
+      "median_peak_tilt_deg": 14.53,
+      "median_max_gap_ms": 5.0
+    }
+  },
+  "gap_sensitivity": {
+    "n": 40,
+    "strict": 15,
+    "max_5ms": 20,
+    "no_drop": 28
+  },
+  "by_robot": {
+    "booster_k1": {
+      "kg": 18.714238,
+      "rigid_load": {
+        "stock": {
+          "trials": 10,
+          "strict": 0,
+          "motion": 10,
+          "standing": 10,
+          "drops": 10,
+          "any_gap": 10,
+          "nonpad": 9,
+          "over_tilt": 9,
+          "median_min_margin_mm": -81.19,
+          "median_slip_mm": 82.78,
+          "median_peak_tilt_deg": 34.89,
+          "median_max_gap_ms": 6385.0,
+          "pass_by_seed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "residual": {
+          "trials": 10,
+          "strict": 2,
+          "motion": 4,
+          "standing": 7,
+          "drops": 5,
+          "any_gap": 8,
+          "nonpad": 5,
+          "over_tilt": 7,
+          "median_min_margin_mm": -179.73,
+          "median_slip_mm": 114.89,
+          "median_peak_tilt_deg": 79.6,
+          "median_max_gap_ms": 35.0,
+          "pass_by_seed": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "sliding_load": {
+        "stock": {
+          "trials": 10,
+          "strict": 0,
+          "motion": 10,
+          "standing": 10,
+          "drops": 10,
+          "any_gap": 10,
+          "nonpad": 9,
+          "over_tilt": 10,
+          "median_min_margin_mm": -69.5,
+          "median_slip_mm": 84.88,
+          "median_peak_tilt_deg": 33.99,
+          "median_max_gap_ms": 6385.0,
+          "pass_by_seed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "residual": {
+          "trials": 10,
+          "strict": 1,
+          "motion": 4,
+          "standing": 4,
+          "drops": 6,
+          "any_gap": 9,
+          "nonpad": 6,
+          "over_tilt": 7,
+          "median_min_margin_mm": -202.03,
+          "median_slip_mm": 114.92,
+          "median_peak_tilt_deg": 73.03,
+          "median_max_gap_ms": 30.0,
+          "pass_by_seed": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    "unitree_g1": {
+      "kg": 34.377142,
+      "rigid_load": {
+        "stock": {
+          "trials": 10,
+          "strict": 0,
+          "motion": 10,
+          "standing": 10,
+          "drops": 10,
+          "any_gap": 10,
+          "nonpad": 10,
+          "over_tilt": 7,
+          "median_min_margin_mm": -96.4,
+          "median_slip_mm": 83.7,
+          "median_peak_tilt_deg": 29.81,
+          "median_max_gap_ms": 6380.0,
+          "pass_by_seed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "residual": {
+          "trials": 10,
+          "strict": 7,
+          "motion": 9,
+          "standing": 10,
+          "drops": 2,
+          "any_gap": 3,
+          "nonpad": 2,
+          "over_tilt": 3,
+          "median_min_margin_mm": -90.18,
+          "median_slip_mm": 122.45,
+          "median_peak_tilt_deg": 13.9,
+          "median_max_gap_ms": 0.0,
+          "pass_by_seed": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true
+          ]
+        }
+      },
+      "sliding_load": {
+        "stock": {
+          "trials": 10,
+          "strict": 0,
+          "motion": 10,
+          "standing": 10,
+          "drops": 10,
+          "any_gap": 10,
+          "nonpad": 10,
+          "over_tilt": 6,
+          "median_min_margin_mm": -99.81,
+          "median_slip_mm": 74.68,
+          "median_peak_tilt_deg": 27.7,
+          "median_max_gap_ms": 6380.0,
+          "pass_by_seed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "residual": {
+          "trials": 10,
+          "strict": 6,
+          "motion": 10,
+          "standing": 10,
+          "drops": 3,
+          "any_gap": 4,
+          "nonpad": 3,
+          "over_tilt": 3,
+          "median_min_margin_mm": -91.66,
+          "median_slip_mm": 117.43,
+          "median_peak_tilt_deg": 14.84,
+          "median_max_gap_ms": 0.0,
+          "pass_by_seed": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    "unitree_h1_2": {
+      "kg": 66.984,
+      "rigid_load": {
+        "stock": {
+          "trials": 10,
+          "strict": 0,
+          "motion": 10,
+          "standing": 10,
+          "drops": 10,
+          "any_gap": 10,
+          "nonpad": 10,
+          "over_tilt": 9,
+          "median_min_margin_mm": -170.67,
+          "median_slip_mm": 161.55,
+          "median_peak_tilt_deg": 29.74,
+          "median_max_gap_ms": 6380.0,
+          "pass_by_seed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "residual": {
+          "trials": 10,
+          "strict": 5,
+          "motion": 10,
+          "standing": 10,
+          "drops": 3,
+          "any_gap": 5,
+          "nonpad": 2,
+          "over_tilt": 3,
+          "median_min_margin_mm": -157.56,
+          "median_slip_mm": 297.49,
+          "median_peak_tilt_deg": 17.44,
+          "median_max_gap_ms": 2.5,
+          "pass_by_seed": [
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ]
+        }
+      },
+      "sliding_load": {
+        "stock": {
+          "trials": 10,
+          "strict": 0,
+          "motion": 10,
+          "standing": 10,
+          "drops": 10,
+          "any_gap": 10,
+          "nonpad": 10,
+          "over_tilt": 6,
+          "median_min_margin_mm": -170.1,
+          "median_slip_mm": 171.79,
+          "median_peak_tilt_deg": 26.86,
+          "median_max_gap_ms": 6380.0,
+          "pass_by_seed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "residual": {
+          "trials": 10,
+          "strict": 5,
+          "motion": 10,
+          "standing": 10,
+          "drops": 3,
+          "any_gap": 5,
+          "nonpad": 1,
+          "over_tilt": 3,
+          "median_min_margin_mm": -153.89,
+          "median_slip_mm": 269.6,
+          "median_peak_tilt_deg": 12.95,
+          "median_max_gap_ms": 2.5,
+          "pass_by_seed": [
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    "booster_t1": {
+      "kg": 35.182497,
+      "rigid_load": {
+        "stock": {
+          "trials": 10,
+          "strict": 0,
+          "motion": 10,
+          "standing": 10,
+          "drops": 10,
+          "any_gap": 10,
+          "nonpad": 10,
+          "over_tilt": 10,
+          "median_min_margin_mm": -78.6,
+          "median_slip_mm": 166.44,
+          "median_peak_tilt_deg": 175.75,
+          "median_max_gap_ms": 6380.0,
+          "pass_by_seed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "residual": {
+          "trials": 10,
+          "strict": 4,
+          "motion": 10,
+          "standing": 10,
+          "drops": 0,
+          "any_gap": 3,
+          "nonpad": 6,
+          "over_tilt": 0,
+          "median_min_margin_mm": -76.88,
+          "median_slip_mm": 164.07,
+          "median_peak_tilt_deg": 12.83,
+          "median_max_gap_ms": 0.0,
+          "pass_by_seed": [
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true
+          ]
+        }
+      },
+      "sliding_load": {
+        "stock": {
+          "trials": 10,
+          "strict": 0,
+          "motion": 10,
+          "standing": 10,
+          "drops": 10,
+          "any_gap": 10,
+          "nonpad": 10,
+          "over_tilt": 10,
+          "median_min_margin_mm": -89.34,
+          "median_slip_mm": 165.7,
+          "median_peak_tilt_deg": 169.91,
+          "median_max_gap_ms": 6380.0,
+          "pass_by_seed": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "residual": {
+          "trials": 10,
+          "strict": 3,
+          "motion": 10,
+          "standing": 10,
+          "drops": 0,
+          "any_gap": 6,
+          "nonpad": 6,
+          "over_tilt": 0,
+          "median_min_margin_mm": -76.88,
+          "median_slip_mm": 167.85,
+          "median_peak_tilt_deg": 12.26,
+          "median_max_gap_ms": 5.0,
+          "pass_by_seed": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true
+          ]
+        }
+      }
+    }
+  },
+  "empty_T1": {
+    "stock": {
+      "trials": 10,
+      "strict": 10,
+      "motion": 10,
+      "standing": 10,
+      "drops": 0,
+      "any_gap": 0,
+      "nonpad": 0,
+      "over_tilt": 0,
+      "median_min_margin_mm": -57.62,
+      "median_slip_mm": 165.86,
+      "median_peak_tilt_deg": 0.0,
+      "median_max_gap_ms": 0.0
+    },
+    "residual": {
+      "trials": 10,
+      "strict": 10,
+      "motion": 10,
+      "standing": 10,
+      "drops": 0,
+      "any_gap": 0,
+      "nonpad": 0,
+      "over_tilt": 0,
+      "median_min_margin_mm": -88.84,
+      "median_slip_mm": 164.88,
+      "median_peak_tilt_deg": 0.0,
+      "median_max_gap_ms": 0.0
+    }
+  },
+  "by_payload_percent": {
+    "5": {
+      "stock": {
+        "trials": 32,
+        "strict": 0,
+        "motion": 32,
+        "standing": 32,
+        "drops": 32,
+        "any_gap": 32,
+        "nonpad": 30,
+        "over_tilt": 29,
+        "median_min_margin_mm": -81.01,
+        "median_slip_mm": 134.69,
+        "median_peak_tilt_deg": 37.02,
+        "median_max_gap_ms": 6380.0
+      },
+      "residual": {
+        "trials": 32,
+        "strict": 26,
+        "motion": 32,
+        "standing": 32,
+        "drops": 0,
+        "any_gap": 6,
+        "nonpad": 2,
+        "over_tilt": 2,
+        "median_min_margin_mm": -83.51,
+        "median_slip_mm": 137.28,
+        "median_peak_tilt_deg": 6.5,
+        "median_max_gap_ms": 0.0
+      }
+    },
+    "8": {
+      "stock": {
+        "trials": 24,
+        "strict": 0,
+        "motion": 24,
+        "standing": 24,
+        "drops": 24,
+        "any_gap": 24,
+        "nonpad": 24,
+        "over_tilt": 20,
+        "median_min_margin_mm": -96.06,
+        "median_slip_mm": 96.91,
+        "median_peak_tilt_deg": 30.1,
+        "median_max_gap_ms": 6382.5
+      },
+      "residual": {
+        "trials": 24,
+        "strict": 7,
+        "motion": 18,
+        "standing": 21,
+        "drops": 6,
+        "any_gap": 13,
+        "nonpad": 11,
+        "over_tilt": 6,
+        "median_min_margin_mm": -125.02,
+        "median_slip_mm": 166.46,
+        "median_peak_tilt_deg": 15.47,
+        "median_max_gap_ms": 5.0
+      }
+    },
+    "12": {
+      "stock": {
+        "trials": 24,
+        "strict": 0,
+        "motion": 24,
+        "standing": 24,
+        "drops": 24,
+        "any_gap": 24,
+        "nonpad": 24,
+        "over_tilt": 18,
+        "median_min_margin_mm": -106.34,
+        "median_slip_mm": 106.67,
+        "median_peak_tilt_deg": 36.94,
+        "median_max_gap_ms": 6380.0
+      },
+      "residual": {
+        "trials": 24,
+        "strict": 0,
+        "motion": 17,
+        "standing": 18,
+        "drops": 16,
+        "any_gap": 24,
+        "nonpad": 18,
+        "over_tilt": 18,
+        "median_min_margin_mm": -179.32,
+        "median_slip_mm": 150.22,
+        "median_peak_tilt_deg": 92.36,
+        "median_max_gap_ms": 135.0
+      }
+    }
+  },
+  "observer": {
+    "post_500ms_before_first_gap_n": 60,
+    "median_per_trial_mass_mae_kg": 0.1848
+  },
+  "peak_slider_mm": 86.0795754146175,
+  "simulator": "MuJoCo 3.11.0, 200 Hz",
+  "controller": "CBWBT 50 Hz. Residual adds an ideal 200 Hz drive loop.",
+  "bounded_rail": {
+    "note": "Sensitivity analysis after detecting rail overtravel. Only sliding runs repeated. Rigid results are shared with the original study.",
+    "stop_code_sha256": "e16d01ce3815e08c5e490c540b1bb387b86a7f37456156aef9421bb03c62f0a5",
+    "extra_trajectories": 110,
+    "baseline_sliding": {
+      "trials": 30,
+      "strict": 0,
+      "motion": 30,
+      "standing": 30,
+      "drops": 30,
+      "any_gap": 30,
+      "nonpad": 28,
+      "over_tilt": 26,
+      "median_min_margin_mm": -99.23,
+      "median_slip_mm": 93.76,
+      "median_peak_tilt_deg": 31.24,
+      "median_max_gap_ms": 6380.0
+    },
+    "paired_sliding": {
+      "stock": {
+        "trials": 40,
+        "strict": 0,
+        "motion": 40,
+        "standing": 40,
+        "drops": 40,
+        "any_gap": 40,
+        "nonpad": 39,
+        "over_tilt": 32,
+        "median_min_margin_mm": -96.87,
+        "median_slip_mm": 132.92,
+        "median_peak_tilt_deg": 34.44,
+        "median_max_gap_ms": 6380.0
+      },
+      "residual": {
+        "trials": 40,
+        "strict": 1,
+        "motion": 34,
+        "standing": 34,
+        "drops": 12,
+        "any_gap": 39,
+        "nonpad": 15,
+        "over_tilt": 13,
+        "median_min_margin_mm": -93.36,
+        "median_slip_mm": 159.18,
+        "median_peak_tilt_deg": 16.38,
+        "median_max_gap_ms": 5.0
+      }
+    },
+    "fresh_loaded": {
+      "stock": {
+        "trials": 80,
+        "strict": 0,
+        "motion": 80,
+        "standing": 80,
+        "drops": 80,
+        "any_gap": 80,
+        "nonpad": 78,
+        "over_tilt": 67,
+        "median_min_margin_mm": -96.4,
+        "median_slip_mm": 122.32,
+        "median_peak_tilt_deg": 36.62,
+        "median_max_gap_ms": 6380.0
+      },
+      "residual": {
+        "trials": 80,
+        "strict": 19,
+        "motion": 67,
+        "standing": 71,
+        "drops": 22,
+        "any_gap": 58,
+        "nonpad": 30,
+        "over_tilt": 26,
+        "median_min_margin_mm": -91.87,
+        "median_slip_mm": 159.18,
+        "median_peak_tilt_deg": 15.73,
+        "median_max_gap_ms": 5.0
+      }
+    },
+    "gap_sensitivity": {
+      "n": 40,
+      "strict": 1,
+      "max_5ms": 20,
+      "no_drop": 28
+    },
+    "by_robot": {
+      "booster_k1": {
+        "kg": 18.714238,
+        "rigid_load": {
+          "stock": {
+            "trials": 10,
+            "strict": 0,
+            "motion": 10,
+            "standing": 10,
+            "drops": 10,
+            "any_gap": 10,
+            "nonpad": 9,
+            "over_tilt": 9,
+            "median_min_margin_mm": -81.19,
+            "median_slip_mm": 82.78,
+            "median_peak_tilt_deg": 34.89,
+            "median_max_gap_ms": 6385.0,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "residual": {
+            "trials": 10,
+            "strict": 2,
+            "motion": 4,
+            "standing": 7,
+            "drops": 5,
+            "any_gap": 8,
+            "nonpad": 5,
+            "over_tilt": 7,
+            "median_min_margin_mm": -179.73,
+            "median_slip_mm": 114.89,
+            "median_peak_tilt_deg": 79.6,
+            "median_max_gap_ms": 35.0,
+            "pass_by_seed": [
+              true,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        "sliding_load": {
+          "stock": {
+            "trials": 10,
+            "strict": 0,
+            "motion": 10,
+            "standing": 10,
+            "drops": 10,
+            "any_gap": 10,
+            "nonpad": 9,
+            "over_tilt": 10,
+            "median_min_margin_mm": -69.52,
+            "median_slip_mm": 86.43,
+            "median_peak_tilt_deg": 33.99,
+            "median_max_gap_ms": 6385.0,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "residual": {
+            "trials": 10,
+            "strict": 0,
+            "motion": 4,
+            "standing": 4,
+            "drops": 6,
+            "any_gap": 10,
+            "nonpad": 5,
+            "over_tilt": 7,
+            "median_min_margin_mm": -202.09,
+            "median_slip_mm": 109.47,
+            "median_peak_tilt_deg": 73.03,
+            "median_max_gap_ms": 27.5,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        }
+      },
+      "unitree_g1": {
+        "kg": 34.377142,
+        "rigid_load": {
+          "stock": {
+            "trials": 10,
+            "strict": 0,
+            "motion": 10,
+            "standing": 10,
+            "drops": 10,
+            "any_gap": 10,
+            "nonpad": 10,
+            "over_tilt": 7,
+            "median_min_margin_mm": -96.4,
+            "median_slip_mm": 83.7,
+            "median_peak_tilt_deg": 29.81,
+            "median_max_gap_ms": 6380.0,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "residual": {
+            "trials": 10,
+            "strict": 7,
+            "motion": 9,
+            "standing": 10,
+            "drops": 2,
+            "any_gap": 3,
+            "nonpad": 2,
+            "over_tilt": 3,
+            "median_min_margin_mm": -90.18,
+            "median_slip_mm": 122.45,
+            "median_peak_tilt_deg": 13.9,
+            "median_max_gap_ms": 0.0,
+            "pass_by_seed": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              false,
+              true,
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        "sliding_load": {
+          "stock": {
+            "trials": 10,
+            "strict": 0,
+            "motion": 10,
+            "standing": 10,
+            "drops": 10,
+            "any_gap": 10,
+            "nonpad": 10,
+            "over_tilt": 6,
+            "median_min_margin_mm": -98.22,
+            "median_slip_mm": 75.19,
+            "median_peak_tilt_deg": 29.7,
+            "median_max_gap_ms": 6380.0,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "residual": {
+            "trials": 10,
+            "strict": 0,
+            "motion": 10,
+            "standing": 10,
+            "drops": 3,
+            "any_gap": 10,
+            "nonpad": 3,
+            "over_tilt": 3,
+            "median_min_margin_mm": -91.04,
+            "median_slip_mm": 121.81,
+            "median_peak_tilt_deg": 18.35,
+            "median_max_gap_ms": 5.0,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        }
+      },
+      "unitree_h1_2": {
+        "kg": 66.984,
+        "rigid_load": {
+          "stock": {
+            "trials": 10,
+            "strict": 0,
+            "motion": 10,
+            "standing": 10,
+            "drops": 10,
+            "any_gap": 10,
+            "nonpad": 10,
+            "over_tilt": 9,
+            "median_min_margin_mm": -170.67,
+            "median_slip_mm": 161.55,
+            "median_peak_tilt_deg": 29.74,
+            "median_max_gap_ms": 6380.0,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "residual": {
+            "trials": 10,
+            "strict": 5,
+            "motion": 10,
+            "standing": 10,
+            "drops": 3,
+            "any_gap": 5,
+            "nonpad": 2,
+            "over_tilt": 3,
+            "median_min_margin_mm": -157.56,
+            "median_slip_mm": 297.49,
+            "median_peak_tilt_deg": 17.44,
+            "median_max_gap_ms": 2.5,
+            "pass_by_seed": [
+              true,
+              false,
+              false,
+              true,
+              false,
+              false,
+              true,
+              true,
+              false,
+              true
+            ]
+          }
+        },
+        "sliding_load": {
+          "stock": {
+            "trials": 10,
+            "strict": 0,
+            "motion": 10,
+            "standing": 10,
+            "drops": 10,
+            "any_gap": 10,
+            "nonpad": 10,
+            "over_tilt": 6,
+            "median_min_margin_mm": -166.95,
+            "median_slip_mm": 164.7,
+            "median_peak_tilt_deg": 26.86,
+            "median_max_gap_ms": 6380.0,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "residual": {
+            "trials": 10,
+            "strict": 1,
+            "motion": 10,
+            "standing": 10,
+            "drops": 3,
+            "any_gap": 9,
+            "nonpad": 1,
+            "over_tilt": 3,
+            "median_min_margin_mm": -147.46,
+            "median_slip_mm": 285.27,
+            "median_peak_tilt_deg": 15.96,
+            "median_max_gap_ms": 5.0,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false
+            ]
+          }
+        }
+      },
+      "booster_t1": {
+        "kg": 35.182497,
+        "rigid_load": {
+          "stock": {
+            "trials": 10,
+            "strict": 0,
+            "motion": 10,
+            "standing": 10,
+            "drops": 10,
+            "any_gap": 10,
+            "nonpad": 10,
+            "over_tilt": 10,
+            "median_min_margin_mm": -78.6,
+            "median_slip_mm": 166.44,
+            "median_peak_tilt_deg": 175.75,
+            "median_max_gap_ms": 6380.0,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "residual": {
+            "trials": 10,
+            "strict": 4,
+            "motion": 10,
+            "standing": 10,
+            "drops": 0,
+            "any_gap": 3,
+            "nonpad": 6,
+            "over_tilt": 0,
+            "median_min_margin_mm": -76.88,
+            "median_slip_mm": 164.07,
+            "median_peak_tilt_deg": 12.83,
+            "median_max_gap_ms": 0.0,
+            "pass_by_seed": [
+              true,
+              false,
+              false,
+              true,
+              false,
+              false,
+              true,
+              false,
+              false,
+              true
+            ]
+          }
+        },
+        "sliding_load": {
+          "stock": {
+            "trials": 10,
+            "strict": 0,
+            "motion": 10,
+            "standing": 10,
+            "drops": 10,
+            "any_gap": 10,
+            "nonpad": 10,
+            "over_tilt": 10,
+            "median_min_margin_mm": -89.29,
+            "median_slip_mm": 166.75,
+            "median_peak_tilt_deg": 169.91,
+            "median_max_gap_ms": 6380.0,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          },
+          "residual": {
+            "trials": 10,
+            "strict": 0,
+            "motion": 10,
+            "standing": 10,
+            "drops": 0,
+            "any_gap": 10,
+            "nonpad": 6,
+            "over_tilt": 0,
+            "median_min_margin_mm": -76.88,
+            "median_slip_mm": 166.55,
+            "median_peak_tilt_deg": 12.15,
+            "median_max_gap_ms": 5.0,
+            "pass_by_seed": [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        }
+      }
+    },
+    "by_payload_percent": {
+      "5": {
+        "stock": {
+          "trials": 32,
+          "strict": 0,
+          "motion": 32,
+          "standing": 32,
+          "drops": 32,
+          "any_gap": 32,
+          "nonpad": 30,
+          "over_tilt": 29,
+          "median_min_margin_mm": -83.43,
+          "median_slip_mm": 132.92,
+          "median_peak_tilt_deg": 37.02,
+          "median_max_gap_ms": 6380.0
+        },
+        "residual": {
+          "trials": 32,
+          "strict": 15,
+          "motion": 32,
+          "standing": 32,
+          "drops": 0,
+          "any_gap": 17,
+          "nonpad": 1,
+          "over_tilt": 2,
+          "median_min_margin_mm": -83.54,
+          "median_slip_mm": 138.18,
+          "median_peak_tilt_deg": 6.5,
+          "median_max_gap_ms": 5.0
+        }
+      },
+      "8": {
+        "stock": {
+          "trials": 24,
+          "strict": 0,
+          "motion": 24,
+          "standing": 24,
+          "drops": 24,
+          "any_gap": 24,
+          "nonpad": 24,
+          "over_tilt": 20,
+          "median_min_margin_mm": -95.88,
+          "median_slip_mm": 99.52,
+          "median_peak_tilt_deg": 30.1,
+          "median_max_gap_ms": 6382.5
+        },
+        "residual": {
+          "trials": 24,
+          "strict": 4,
+          "motion": 18,
+          "standing": 21,
+          "drops": 6,
+          "any_gap": 17,
+          "nonpad": 11,
+          "over_tilt": 6,
+          "median_min_margin_mm": -124.78,
+          "median_slip_mm": 166.46,
+          "median_peak_tilt_deg": 17.44,
+          "median_max_gap_ms": 5.0
+        }
+      },
+      "12": {
+        "stock": {
+          "trials": 24,
+          "strict": 0,
+          "motion": 24,
+          "standing": 24,
+          "drops": 24,
+          "any_gap": 24,
+          "nonpad": 24,
+          "over_tilt": 18,
+          "median_min_margin_mm": -103.57,
+          "median_slip_mm": 128.53,
+          "median_peak_tilt_deg": 36.94,
+          "median_max_gap_ms": 6380.0
+        },
+        "residual": {
+          "trials": 24,
+          "strict": 0,
+          "motion": 17,
+          "standing": 18,
+          "drops": 16,
+          "any_gap": 24,
+          "nonpad": 18,
+          "over_tilt": 18,
+          "median_min_margin_mm": -164.47,
+          "median_slip_mm": 147.73,
+          "median_peak_tilt_deg": 99.87,
+          "median_max_gap_ms": 160.0
+        }
+      }
+    },
+    "max_travel_mm": 70.0,
+    "observer_sliding": {
+      "post_500ms_before_first_gap_n": 29,
+      "median_per_trial_mass_mae_kg": 0.1995
+    }
+  }
+}

@@ -1,8 +1,19 @@
 # G1-WorldBench
 
-## Cross-Embodiment Loaded
+## [Cross-Embodiment Loaded · Can four humanoids keep hold of a shifting load?](results/cross_load)
 
-Can one controller keep a free carton between both palms as its contents shift? This study tests a squat, a turn and a weight shift on different humanoids. Evaluation in progress.
+[![Booster K1, Unitree G1, Booster T1 and Unitree H1-2 carrying free cartons in four recorded simulations](gallery/cross-load-lineup.png)](results/cross_load)
+
+**All four kept their cartons. All four failed this trial.** On seed 300, each lost opposing palm force for at least one 5 ms physics step. A 30 fps film can hide that gap.
+
+A 5,600-byte feedback patch took a CPU-only controller from **0 to 19 strict passes in 80 matched loaded starts** with a bounded rail. The robots avoided a drop in **58 of 80** trials. The held-out Booster T1 dropped none and passed just **4 of 20**. Nine K1 runs failed the upright check. The original controller tracked the motion empty-handed and had no dedicated grip feedback.
+
+[![Same H1-2, seed 306 and sliding payload. The stock tracker dropped it and the patched controller completed the turn.](gallery/cross-load-compare.png)](gallery/cross-load-wire.png)
+
+This is the **only** strict sliding pass with the bounded rail. The H1-2 carried 3.35 kg. The internal block traveled 57.4 mm, short of the end stop. Across all 40 sliding starts, replacing the simulator’s soft stops with an enforced 70 mm travel limit changed strict passes from **15 to 1**. Both versions of the rail yielded 28 carries without drops. That difference matters when interpreting a single replay.
+
+[**Results and limitations**](results/cross_load) · [Matched chart](gallery/cross-load-bounded.svg) · [Physics overlay](gallery/cross-load-wire.png) · [Frozen patch](worlds/cross_load/residual.py) · [380 recordings and scores](results/cross_load#data) · [Render the film](batch_cross_load.sh)
+
 
 ## Three photoreal Cycles worlds
 

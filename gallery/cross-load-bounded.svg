@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="664" viewBox="0 0 1280 664" role="img"><title>Cross-embodiment carry results, ten paired trials per group</title>
+<rect x="0" y="0" width="1280" height="664" rx="0" fill="#f6f7f5"/>
+<text x="45" y="47" font-size="17" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#4b6171">G1–WORLDBENCH     /     FREE-CONTACT CARRY                              70 mm end stops   /   200 Hz</text>
+<text x="45" y="108" font-size="45" font-family="Helvetica,Arial,sans-serif" font-weight="700" fill="#112535">Who held the carton through the turn?</text>
+<text x="45" y="151" font-size="22" font-family="Helvetica,Arial,sans-serif" font-weight="400" fill="#112535">Each square is one matched start. Filled squares passed every check, including continuous grip.</text>
+<text x="46" y="201" font-size="16" font-family="Helvetica,Arial,sans-serif" font-weight="700" fill="#4b6171">ROBOT</text>
+<text x="330" y="201" font-size="16" font-family="Helvetica,Arial,sans-serif" font-weight="700" fill="#4b6171">CONTROLLER</text>
+<text x="575" y="201" font-size="16" font-family="Helvetica,Arial,sans-serif" font-weight="700" fill="#4b6171">RIGID CORE</text>
+<text x="919" y="201" font-size="16" font-family="Helvetica,Arial,sans-serif" font-weight="700" fill="#4b6171">SLIDING CORE</text>
+<rect x="31" y="220" width="1213" height="85" rx="6" fill="#fff"/>
+<text x="46" y="255" font-size="24" font-family="Helvetica,Arial,sans-serif" font-weight="700" fill="#112535">Booster K1</text>
+<text x="46" y="284" font-size="17" font-family="Helvetica,Arial,sans-serif" font-weight="400" fill="#4b6171">Development  ·  18.7 kg</text>
+<text x="330" y="251" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="500" fill="#112535">Original</text>
+<rect x="575" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="598" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="621" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="644" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="667" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="690" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="713" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="736" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="759" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="782" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="816" y="251" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">0/10</text>
+<rect x="919" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="942" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="965" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="988" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1011" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1034" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1057" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1080" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1103" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1126" y="234" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="1160" y="251" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">0/10</text>
+<text x="330" y="286" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="500" fill="#112535">With grip feedback</text>
+<rect x="575" y="269" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="598" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="621" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="644" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="667" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="690" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="713" y="269" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="736" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="759" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="782" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="816" y="286" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">2/10</text>
+<rect x="919" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="942" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="965" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="988" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1011" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1034" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1057" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1080" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1103" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1126" y="269" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="1160" y="286" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">0/10</text>
+<rect x="31" y="311" width="1213" height="85" rx="6" fill="#fff"/>
+<text x="46" y="346" font-size="24" font-family="Helvetica,Arial,sans-serif" font-weight="700" fill="#112535">Unitree G1</text>
+<text x="46" y="375" font-size="17" font-family="Helvetica,Arial,sans-serif" font-weight="400" fill="#4b6171">Development  ·  34.4 kg</text>
+<text x="330" y="342" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="500" fill="#112535">Original</text>
+<rect x="575" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="598" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="621" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="644" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="667" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="690" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="713" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="736" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="759" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="782" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="816" y="342" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">0/10</text>
+<rect x="919" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="942" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="965" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="988" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1011" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1034" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1057" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1080" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1103" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1126" y="325" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="1160" y="342" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">0/10</text>
+<text x="330" y="377" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="500" fill="#112535">With grip feedback</text>
+<rect x="575" y="360" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="598" y="360" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="621" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="644" y="360" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="667" y="360" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="690" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="713" y="360" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="736" y="360" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="759" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="782" y="360" width="19" height="19" rx="3" fill="#13786c"/>
+<text x="816" y="377" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">7/10</text>
+<rect x="919" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="942" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="965" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="988" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1011" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1034" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1057" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1080" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1103" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1126" y="360" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="1160" y="377" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">0/10</text>
+<rect x="31" y="402" width="1213" height="85" rx="6" fill="#fff"/>
+<text x="46" y="437" font-size="24" font-family="Helvetica,Arial,sans-serif" font-weight="700" fill="#112535">Unitree H1-2</text>
+<text x="46" y="466" font-size="17" font-family="Helvetica,Arial,sans-serif" font-weight="400" fill="#4b6171">Development  ·  67.0 kg</text>
+<text x="330" y="433" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="500" fill="#112535">Original</text>
+<rect x="575" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="598" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="621" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="644" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="667" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="690" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="713" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="736" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="759" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="782" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="816" y="433" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">0/10</text>
+<rect x="919" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="942" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="965" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="988" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1011" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1034" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1057" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1080" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1103" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1126" y="416" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="1160" y="433" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">0/10</text>
+<text x="330" y="468" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="500" fill="#112535">With grip feedback</text>
+<rect x="575" y="451" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="598" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="621" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="644" y="451" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="667" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="690" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="713" y="451" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="736" y="451" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="759" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="782" y="451" width="19" height="19" rx="3" fill="#13786c"/>
+<text x="816" y="468" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">5/10</text>
+<rect x="919" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="942" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="965" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="988" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1011" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1034" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1057" y="451" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="1080" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1103" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1126" y="451" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="1160" y="468" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">1/10</text>
+<rect x="31" y="493" width="1213" height="85" rx="6" fill="#e2edf5"/>
+<text x="46" y="528" font-size="24" font-family="Helvetica,Arial,sans-serif" font-weight="700" fill="#112535">Booster T1</text>
+<text x="46" y="557" font-size="17" font-family="Helvetica,Arial,sans-serif" font-weight="400" fill="#4b6171">Held out  ·  35.2 kg</text>
+<text x="330" y="524" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="500" fill="#112535">Original</text>
+<rect x="575" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="598" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="621" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="644" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="667" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="690" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="713" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="736" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="759" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="782" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="816" y="524" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">0/10</text>
+<rect x="919" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="942" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="965" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="988" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1011" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1034" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1057" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1080" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1103" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1126" y="507" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="1160" y="524" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">0/10</text>
+<text x="330" y="559" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="500" fill="#112535">With grip feedback</text>
+<rect x="575" y="542" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="598" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="621" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="644" y="542" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="667" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="690" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="713" y="542" width="19" height="19" rx="3" fill="#13786c"/>
+<rect x="736" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="759" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="782" y="542" width="19" height="19" rx="3" fill="#13786c"/>
+<text x="816" y="559" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">4/10</text>
+<rect x="919" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="942" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="965" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="988" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1011" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1034" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1057" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1080" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1103" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<rect x="1126" y="542" width="19" height="19" rx="3" fill="#d8e0e5"/>
+<text x="1160" y="559" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="600" fill="#112535">0/10</text>
+<text x="46" y="616" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="400" fill="#4b6171">Seeds 300–309 in order. Payloads repeat 5%, 8% and 12% of robot mass. Both versions use the same starts.</text>
+<text x="46" y="646" font-size="19" font-family="Helvetica,Arial,sans-serif" font-weight="400" fill="#4b6171">Simulated squat, 90° pivot and weight shift. The T1 was excluded from loaded development.</text>
+</svg>
