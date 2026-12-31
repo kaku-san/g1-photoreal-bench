@@ -1,0 +1,750 @@
+{
+  "tickets": [
+    {
+      "items": [
+        {
+          "id": 3,
+          "name": "Atta",
+          "size": "Value",
+          "kg": 0.077
+        },
+        {
+          "id": 46,
+          "name": "Mustard oil",
+          "size": "Regular",
+          "kg": 0.064
+        },
+        {
+          "id": 1,
+          "name": "Atta",
+          "size": "Regular",
+          "kg": 0.07
+        }
+      ],
+      "label": "Dal & roti",
+      "guest": "Asha",
+      "order": 12083,
+      "arrival": 0.85,
+      "slots": [
+        {
+          "id": 212,
+          "kg": 0.078,
+          "name": "Peanuts",
+          "size": "Family"
+        },
+        {
+          "id": 3,
+          "name": "Atta",
+          "size": "Value",
+          "kg": 0.077
+        },
+        {
+          "id": 82,
+          "kg": 0.078,
+          "name": "Jaggery",
+          "size": "Family"
+        },
+        {
+          "id": 46,
+          "name": "Mustard oil",
+          "size": "Regular",
+          "kg": 0.064
+        },
+        {
+          "id": 1,
+          "name": "Atta",
+          "size": "Regular",
+          "kg": 0.07
+        }
+      ],
+      "speed": 0.72,
+      "lane": 1,
+      "dest": 2.6,
+      "total": 80,
+      "events": {
+        "packed": 1.76,
+        "lifted": 4.82,
+        "arrived": 9.44,
+        "collect": 12.22
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 371,
+          "name": "Tomato ketchup",
+          "size": "Regular",
+          "kg": 0.096
+        },
+        {
+          "id": 221,
+          "name": "Banana chips",
+          "size": "Regular",
+          "kg": 0.103
+        },
+        {
+          "id": 155,
+          "name": "Instant coffee",
+          "size": "Mini",
+          "kg": 0.067
+        },
+        {
+          "id": 156,
+          "name": "Instant coffee",
+          "size": "Regular",
+          "kg": 0.096
+        },
+        {
+          "id": 159,
+          "name": "Instant coffee",
+          "size": "Bulk",
+          "kg": 0.099
+        }
+      ],
+      "label": "Late shift",
+      "guest": "Dev",
+      "order": 12081,
+      "arrival": 0.24,
+      "slots": [
+        {
+          "id": 159,
+          "name": "Instant coffee",
+          "size": "Bulk",
+          "kg": 0.099
+        },
+        {
+          "id": 155,
+          "name": "Instant coffee",
+          "size": "Mini",
+          "kg": 0.067
+        },
+        {
+          "id": 156,
+          "name": "Instant coffee",
+          "size": "Regular",
+          "kg": 0.096
+        },
+        {
+          "id": 221,
+          "name": "Banana chips",
+          "size": "Regular",
+          "kg": 0.103
+        },
+        {
+          "id": 371,
+          "name": "Tomato ketchup",
+          "size": "Regular",
+          "kg": 0.096
+        }
+      ],
+      "speed": 0.69,
+      "lane": 2,
+      "dest": 2.69,
+      "total": 257,
+      "events": {
+        "packed": 1.16,
+        "lifted": 4.24,
+        "arrived": 9.12,
+        "collect": 11.9
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 301,
+          "name": "Bread",
+          "size": "Regular",
+          "kg": 0.103
+        },
+        {
+          "id": 326,
+          "name": "Instant noodles",
+          "size": "Regular",
+          "kg": 0.094
+        },
+        {
+          "id": 106,
+          "name": "Filter coffee",
+          "size": "Regular",
+          "kg": 0.089
+        },
+        {
+          "id": 444,
+          "name": "Toothbrush",
+          "size": "Bulk",
+          "kg": 0.097
+        },
+        {
+          "id": 96,
+          "name": "Maida",
+          "size": "Regular",
+          "kg": 0.054
+        }
+      ],
+      "label": "Quick bite",
+      "guest": "Ravi",
+      "order": 12085,
+      "arrival": 1.57,
+      "slots": [
+        {
+          "id": 96,
+          "name": "Maida",
+          "size": "Regular",
+          "kg": 0.054
+        },
+        {
+          "id": 301,
+          "name": "Bread",
+          "size": "Regular",
+          "kg": 0.103
+        },
+        {
+          "id": 444,
+          "name": "Toothbrush",
+          "size": "Bulk",
+          "kg": 0.097
+        },
+        {
+          "id": 106,
+          "name": "Filter coffee",
+          "size": "Regular",
+          "kg": 0.089
+        },
+        {
+          "id": 326,
+          "name": "Instant noodles",
+          "size": "Regular",
+          "kg": 0.094
+        }
+      ],
+      "speed": 0.75,
+      "lane": 3,
+      "dest": 2.56,
+      "total": 240,
+      "events": {
+        "packed": 2.48,
+        "lifted": 5.54,
+        "arrived": 9.98,
+        "collect": 12.78
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 16,
+          "name": "Moong dal",
+          "size": "Regular",
+          "kg": 0.099
+        },
+        {
+          "id": 124,
+          "name": "Cardamom",
+          "size": "Bulk",
+          "kg": 0.096
+        },
+        {
+          "id": 81,
+          "name": "Jaggery",
+          "size": "Regular",
+          "kg": 0.055
+        },
+        {
+          "id": 36,
+          "name": "Salt",
+          "size": "Regular",
+          "kg": 0.062
+        },
+        {
+          "id": 449,
+          "name": "Hair oil",
+          "size": "Bulk",
+          "kg": 0.061
+        }
+      ],
+      "label": "Lunch",
+      "guest": "Meera",
+      "order": 12082,
+      "arrival": 0.53,
+      "slots": [
+        {
+          "id": 81,
+          "name": "Jaggery",
+          "size": "Regular",
+          "kg": 0.055
+        },
+        {
+          "id": 36,
+          "name": "Salt",
+          "size": "Regular",
+          "kg": 0.062
+        },
+        {
+          "id": 124,
+          "name": "Cardamom",
+          "size": "Bulk",
+          "kg": 0.096
+        },
+        {
+          "id": 16,
+          "name": "Moong dal",
+          "size": "Regular",
+          "kg": 0.099
+        },
+        {
+          "id": 449,
+          "name": "Hair oil",
+          "size": "Bulk",
+          "kg": 0.061
+        }
+      ],
+      "speed": 0.64,
+      "lane": 4,
+      "dest": 2.41,
+      "total": 186,
+      "events": {
+        "packed": 1.44,
+        "lifted": 4.5,
+        "arrived": 9.32,
+        "collect": 12.12
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 96,
+          "name": "Maida",
+          "size": "Regular",
+          "kg": 0.062
+        },
+        {
+          "id": 84,
+          "name": "Jaggery",
+          "size": "Bulk",
+          "kg": 0.055
+        }
+      ],
+      "label": "Lunch",
+      "guest": "Kabir",
+      "order": 12084,
+      "arrival": 1.34,
+      "slots": [
+        {
+          "id": 21,
+          "kg": 0.078,
+          "name": "Poha",
+          "size": "Regular"
+        },
+        {
+          "id": 368,
+          "kg": 0.078,
+          "name": "Honey",
+          "size": "Value"
+        },
+        {
+          "id": 96,
+          "name": "Maida",
+          "size": "Regular",
+          "kg": 0.062
+        },
+        {
+          "id": 84,
+          "name": "Jaggery",
+          "size": "Bulk",
+          "kg": 0.055
+        },
+        {
+          "id": 431,
+          "kg": 0.078,
+          "name": "Tissues",
+          "size": "Regular"
+        }
+      ],
+      "speed": 0.71,
+      "lane": 5,
+      "dest": 2.92,
+      "total": 86,
+      "events": {
+        "packed": 2.26,
+        "lifted": 5.32,
+        "arrived": 10.46,
+        "collect": 13.26
+      }
+    }
+  ],
+  "results": [
+    {
+      "order": 12083,
+      "guest": "Asha",
+      "lane": 1,
+      "requested": [
+        1,
+        3,
+        46
+      ],
+      "received": [
+        1,
+        3,
+        46
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.66,
+      "lift_cm": 11.74,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 6.86,
+      "release_at": 11.3,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.538,
+      "lowest_at": 6.2775,
+      "final_basket_deg": 0.001,
+      "passed": true
+    },
+    {
+      "order": 12081,
+      "guest": "Dev",
+      "lane": 2,
+      "requested": [
+        155,
+        156,
+        159,
+        221,
+        371
+      ],
+      "received": [
+        155,
+        156,
+        159,
+        221,
+        371
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 16,
+      "carry_m": 2.762,
+      "lift_cm": 9.94,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 5.29,
+      "release_at": 11.0925,
+      "retouch_at": null,
+      "min_pelvis_cm": 69.675,
+      "lowest_at": 5.7325,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12085,
+      "guest": "Ravi",
+      "lane": 3,
+      "requested": [
+        96,
+        106,
+        301,
+        326,
+        444
+      ],
+      "received": [
+        96,
+        106,
+        301,
+        326,
+        444
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 14,
+      "carry_m": 2.646,
+      "lift_cm": 10.03,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 4.09,
+      "release_at": 11.9725,
+      "retouch_at": null,
+      "min_pelvis_cm": 69.111,
+      "lowest_at": 7.0,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12082,
+      "guest": "Meera",
+      "lane": 4,
+      "requested": [
+        16,
+        36,
+        81,
+        124,
+        449
+      ],
+      "received": [
+        16,
+        36,
+        81,
+        124,
+        449
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.458,
+      "lift_cm": 10.75,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 4.61,
+      "release_at": 11.2725,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.728,
+      "lowest_at": 5.98,
+      "final_basket_deg": 0.001,
+      "passed": true
+    },
+    {
+      "order": 12084,
+      "guest": "Kabir",
+      "lane": 5,
+      "requested": [
+        84,
+        96
+      ],
+      "received": [
+        84,
+        96
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 17,
+      "carry_m": 2.983,
+      "lift_cm": 12.28,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 8.07,
+      "release_at": 12.315,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.676,
+      "lowest_at": 6.7825,
+      "final_basket_deg": 0.0,
+      "passed": true
+    }
+  ],
+  "receipts": [
+    {
+      "guest": "Dev",
+      "lane": 2,
+      "order": 12081,
+      "items": [
+        {
+          "sku": 371,
+          "name": "Tomato ketchup",
+          "variant": "Regular",
+          "rupees": 39
+        },
+        {
+          "sku": 221,
+          "name": "Banana chips",
+          "variant": "Regular",
+          "rupees": 60
+        },
+        {
+          "sku": 155,
+          "name": "Instant coffee",
+          "variant": "Mini",
+          "rupees": 51
+        },
+        {
+          "sku": 156,
+          "name": "Instant coffee",
+          "variant": "Regular",
+          "rupees": 52
+        },
+        {
+          "sku": 159,
+          "name": "Instant coffee",
+          "variant": "Bulk",
+          "rupees": 55
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 257,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Meera",
+      "lane": 4,
+      "order": 12082,
+      "items": [
+        {
+          "sku": 16,
+          "name": "Moong dal",
+          "variant": "Regular",
+          "rupees": 26
+        },
+        {
+          "sku": 124,
+          "name": "Cardamom",
+          "variant": "Bulk",
+          "rupees": 20
+        },
+        {
+          "sku": 81,
+          "name": "Jaggery",
+          "variant": "Regular",
+          "rupees": 34
+        },
+        {
+          "sku": 36,
+          "name": "Salt",
+          "variant": "Regular",
+          "rupees": 46
+        },
+        {
+          "sku": 449,
+          "name": "Hair oil",
+          "variant": "Bulk",
+          "rupees": 60
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 186,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Asha",
+      "lane": 1,
+      "order": 12083,
+      "items": [
+        {
+          "sku": 3,
+          "name": "Atta",
+          "variant": "Value",
+          "rupees": 13
+        },
+        {
+          "sku": 46,
+          "name": "Mustard oil",
+          "variant": "Regular",
+          "rupees": 56
+        },
+        {
+          "sku": 1,
+          "name": "Atta",
+          "variant": "Regular",
+          "rupees": 11
+        }
+      ],
+      "remaining_slots": [
+        212,
+        82
+      ],
+      "simulation_rupees": 80,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Kabir",
+      "lane": 5,
+      "order": 12084,
+      "items": [
+        {
+          "sku": 96,
+          "name": "Maida",
+          "variant": "Regular",
+          "rupees": 49
+        },
+        {
+          "sku": 84,
+          "name": "Jaggery",
+          "variant": "Bulk",
+          "rupees": 37
+        }
+      ],
+      "remaining_slots": [
+        21,
+        368,
+        431
+      ],
+      "simulation_rupees": 86,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Ravi",
+      "lane": 3,
+      "order": 12085,
+      "items": [
+        {
+          "sku": 301,
+          "name": "Bread",
+          "variant": "Regular",
+          "rupees": 26
+        },
+        {
+          "sku": 326,
+          "name": "Instant noodles",
+          "variant": "Regular",
+          "rupees": 51
+        },
+        {
+          "sku": 106,
+          "name": "Filter coffee",
+          "variant": "Regular",
+          "rupees": 59
+        },
+        {
+          "sku": 444,
+          "name": "Toothbrush",
+          "variant": "Bulk",
+          "rupees": 55
+        },
+        {
+          "sku": 96,
+          "name": "Maida",
+          "variant": "Regular",
+          "rupees": 49
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 240,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    }
+  ]
+}

@@ -1,0 +1,713 @@
+{
+  "tickets": [
+    {
+      "items": [
+        {
+          "id": 171,
+          "name": "Iced tea",
+          "size": "Regular",
+          "kg": 0.056
+        },
+        {
+          "id": 141,
+          "name": "Coconut water",
+          "size": "Regular",
+          "kg": 0.096
+        },
+        {
+          "id": 221,
+          "name": "Banana chips",
+          "size": "Regular",
+          "kg": 0.095
+        }
+      ],
+      "label": "Late shift",
+      "guest": "Kabir",
+      "order": 11031,
+      "arrival": 0.26,
+      "slots": [
+        {
+          "id": 262,
+          "kg": 0.078,
+          "name": "Rusk",
+          "size": "Family"
+        },
+        {
+          "id": 435,
+          "kg": 0.078,
+          "name": "Floor cleaner",
+          "size": "Mini"
+        },
+        {
+          "id": 221,
+          "name": "Banana chips",
+          "size": "Regular",
+          "kg": 0.095
+        },
+        {
+          "id": 141,
+          "name": "Coconut water",
+          "size": "Regular",
+          "kg": 0.096
+        },
+        {
+          "id": 171,
+          "name": "Iced tea",
+          "size": "Regular",
+          "kg": 0.056
+        }
+      ],
+      "speed": 0.69,
+      "lane": 1,
+      "dest": 2.58,
+      "total": 107,
+      "events": {
+        "packed": 1.18,
+        "lifted": 4.24,
+        "arrived": 9.0,
+        "collect": 11.32
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.093
+        },
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.1
+        },
+        {
+          "id": 121,
+          "name": "Cardamom",
+          "size": "Regular",
+          "kg": 0.067
+        }
+      ],
+      "label": "Rainy chai",
+      "guest": "Meera",
+      "order": 11033,
+      "arrival": 0.98,
+      "slots": [
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.093
+        },
+        {
+          "id": 132,
+          "kg": 0.078,
+          "name": "Rose syrup",
+          "size": "Family"
+        },
+        {
+          "id": 121,
+          "name": "Cardamom",
+          "size": "Regular",
+          "kg": 0.067
+        },
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.1
+        },
+        {
+          "id": 292,
+          "kg": 0.078,
+          "name": "Chakli",
+          "size": "Family"
+        }
+      ],
+      "speed": 0.67,
+      "lane": 2,
+      "dest": 2.88,
+      "total": 111,
+      "events": {
+        "packed": 1.9,
+        "lifted": 4.96,
+        "arrived": 10.26,
+        "collect": 12.58
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 412,
+          "name": "Dish bar",
+          "size": "Family",
+          "kg": 0.083
+        },
+        {
+          "id": 405,
+          "name": "Detergent",
+          "size": "Mini",
+          "kg": 0.089
+        },
+        {
+          "id": 401,
+          "name": "Soap",
+          "size": "Regular",
+          "kg": 0.083
+        },
+        {
+          "id": 411,
+          "name": "Dish bar",
+          "size": "Regular",
+          "kg": 0.056
+        },
+        {
+          "id": 415,
+          "name": "Toothpaste",
+          "size": "Mini",
+          "kg": 0.075
+        }
+      ],
+      "label": "Home care",
+      "guest": "Asha",
+      "order": 11032,
+      "arrival": 0.68,
+      "slots": [
+        {
+          "id": 411,
+          "name": "Dish bar",
+          "size": "Regular",
+          "kg": 0.056
+        },
+        {
+          "id": 415,
+          "name": "Toothpaste",
+          "size": "Mini",
+          "kg": 0.075
+        },
+        {
+          "id": 401,
+          "name": "Soap",
+          "size": "Regular",
+          "kg": 0.083
+        },
+        {
+          "id": 405,
+          "name": "Detergent",
+          "size": "Mini",
+          "kg": 0.089
+        },
+        {
+          "id": 412,
+          "name": "Dish bar",
+          "size": "Family",
+          "kg": 0.083
+        }
+      ],
+      "speed": 0.7,
+      "lane": 3,
+      "dest": 2.6,
+      "total": 99,
+      "events": {
+        "packed": 1.6,
+        "lifted": 4.66,
+        "arrived": 9.38,
+        "collect": 11.72
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 166,
+          "name": "Masala tea",
+          "size": "Regular",
+          "kg": 0.089
+        },
+        {
+          "id": 169,
+          "name": "Masala tea",
+          "size": "Bulk",
+          "kg": 0.064
+        }
+      ],
+      "label": "Snacks",
+      "guest": "Dev",
+      "order": 11035,
+      "arrival": 1.73,
+      "slots": [
+        {
+          "id": 58,
+          "kg": 0.078,
+          "name": "Jeera rice",
+          "size": "Value"
+        },
+        {
+          "id": 169,
+          "name": "Masala tea",
+          "size": "Bulk",
+          "kg": 0.064
+        },
+        {
+          "id": 403,
+          "kg": 0.078,
+          "name": "Soap",
+          "size": "Value"
+        },
+        {
+          "id": 173,
+          "kg": 0.078,
+          "name": "Iced tea",
+          "size": "Value"
+        },
+        {
+          "id": 166,
+          "name": "Masala tea",
+          "size": "Regular",
+          "kg": 0.089
+        }
+      ],
+      "speed": 0.66,
+      "lane": 4,
+      "dest": 2.85,
+      "total": 127,
+      "events": {
+        "packed": 2.64,
+        "lifted": 5.7,
+        "arrived": 11.02,
+        "collect": 13.34
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 325,
+          "name": "Instant noodles",
+          "size": "Mini",
+          "kg": 0.054
+        },
+        {
+          "id": 223,
+          "name": "Banana chips",
+          "size": "Value",
+          "kg": 0.064
+        },
+        {
+          "id": 221,
+          "name": "Banana chips",
+          "size": "Regular",
+          "kg": 0.092
+        },
+        {
+          "id": 157,
+          "name": "Instant coffee",
+          "size": "Family",
+          "kg": 0.089
+        }
+      ],
+      "label": "Late shift",
+      "guest": "Ravi",
+      "order": 11034,
+      "arrival": 1.25,
+      "slots": [
+        {
+          "id": 476,
+          "kg": 0.078,
+          "name": "Bath sponge",
+          "size": "Regular"
+        },
+        {
+          "id": 223,
+          "name": "Banana chips",
+          "size": "Value",
+          "kg": 0.064
+        },
+        {
+          "id": 221,
+          "name": "Banana chips",
+          "size": "Regular",
+          "kg": 0.092
+        },
+        {
+          "id": 157,
+          "name": "Instant coffee",
+          "size": "Family",
+          "kg": 0.089
+        },
+        {
+          "id": 325,
+          "name": "Instant noodles",
+          "size": "Mini",
+          "kg": 0.054
+        }
+      ],
+      "speed": 0.68,
+      "lane": 5,
+      "dest": 2.73,
+      "total": 225,
+      "events": {
+        "packed": 2.16,
+        "lifted": 5.24,
+        "arrived": 10.26,
+        "collect": 12.58
+      }
+    }
+  ],
+  "results": [
+    {
+      "order": 11031,
+      "guest": "Kabir",
+      "lane": 1,
+      "requested": [
+        141,
+        171,
+        221
+      ],
+      "received": [
+        141,
+        171,
+        221
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.632,
+      "lift_cm": 11.49,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 7.39,
+      "release_at": 10.945,
+      "retouch_at": 11.4525,
+      "min_pelvis_cm": 70.572,
+      "lowest_at": 5.7275,
+      "final_basket_deg": 0.001,
+      "passed": true
+    },
+    {
+      "order": 11033,
+      "guest": "Meera",
+      "lane": 2,
+      "requested": [
+        101,
+        121,
+        201
+      ],
+      "received": [
+        101,
+        121,
+        201
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 17,
+      "carry_m": 2.929,
+      "lift_cm": 11.84,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 4.07,
+      "release_at": 12.11,
+      "retouch_at": 12.7275,
+      "min_pelvis_cm": 70.805,
+      "lowest_at": 6.455,
+      "final_basket_deg": 0.001,
+      "passed": true
+    },
+    {
+      "order": 11032,
+      "guest": "Asha",
+      "lane": 3,
+      "requested": [
+        401,
+        405,
+        411,
+        412,
+        415
+      ],
+      "received": [
+        401,
+        405,
+        411,
+        412,
+        415
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.662,
+      "lift_cm": 10.43,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 5.3,
+      "release_at": 11.3775,
+      "retouch_at": 11.7725,
+      "min_pelvis_cm": 70.048,
+      "lowest_at": 6.145,
+      "final_basket_deg": 0.001,
+      "passed": true
+    },
+    {
+      "order": 11035,
+      "guest": "Dev",
+      "lane": 4,
+      "requested": [
+        166,
+        169
+      ],
+      "received": [
+        166,
+        169
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 17,
+      "carry_m": 2.889,
+      "lift_cm": 13.02,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 3.76,
+      "release_at": 12.9675,
+      "retouch_at": 13.4925,
+      "min_pelvis_cm": 71.135,
+      "lowest_at": 7.19,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 11034,
+      "guest": "Ravi",
+      "lane": 5,
+      "requested": [
+        157,
+        221,
+        223,
+        325
+      ],
+      "received": [
+        157,
+        221,
+        223,
+        325
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 16,
+      "carry_m": 2.814,
+      "lift_cm": 11.21,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 7.73,
+      "release_at": 12.21,
+      "retouch_at": 12.73,
+      "min_pelvis_cm": 70.388,
+      "lowest_at": 6.73,
+      "final_basket_deg": 0.001,
+      "passed": true
+    }
+  ],
+  "receipts": [
+    {
+      "guest": "Kabir",
+      "lane": 1,
+      "order": 11031,
+      "items": [
+        {
+          "sku": 171,
+          "name": "Iced tea",
+          "variant": "Regular",
+          "rupees": 10
+        },
+        {
+          "sku": 141,
+          "name": "Coconut water",
+          "variant": "Regular",
+          "rupees": 37
+        },
+        {
+          "sku": 221,
+          "name": "Banana chips",
+          "variant": "Regular",
+          "rupees": 60
+        }
+      ],
+      "remaining_slots": [
+        262,
+        435
+      ],
+      "simulation_rupees": 107,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Asha",
+      "lane": 3,
+      "order": 11032,
+      "items": [
+        {
+          "sku": 412,
+          "name": "Dish bar",
+          "variant": "Family",
+          "rupees": 23
+        },
+        {
+          "sku": 405,
+          "name": "Detergent",
+          "variant": "Mini",
+          "rupees": 16
+        },
+        {
+          "sku": 401,
+          "name": "Soap",
+          "variant": "Regular",
+          "rupees": 12
+        },
+        {
+          "sku": 411,
+          "name": "Dish bar",
+          "variant": "Regular",
+          "rupees": 22
+        },
+        {
+          "sku": 415,
+          "name": "Toothpaste",
+          "variant": "Mini",
+          "rupees": 26
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 99,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Meera",
+      "lane": 2,
+      "order": 11033,
+      "items": [
+        {
+          "sku": 201,
+          "name": "Glucose biscuits",
+          "variant": "Regular",
+          "rupees": 40
+        },
+        {
+          "sku": 101,
+          "name": "Assam tea",
+          "variant": "Regular",
+          "rupees": 54
+        },
+        {
+          "sku": 121,
+          "name": "Cardamom",
+          "variant": "Regular",
+          "rupees": 17
+        }
+      ],
+      "remaining_slots": [
+        132,
+        292
+      ],
+      "simulation_rupees": 111,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Ravi",
+      "lane": 5,
+      "order": 11034,
+      "items": [
+        {
+          "sku": 325,
+          "name": "Instant noodles",
+          "variant": "Mini",
+          "rupees": 50
+        },
+        {
+          "sku": 223,
+          "name": "Banana chips",
+          "variant": "Value",
+          "rupees": 62
+        },
+        {
+          "sku": 221,
+          "name": "Banana chips",
+          "variant": "Regular",
+          "rupees": 60
+        },
+        {
+          "sku": 157,
+          "name": "Instant coffee",
+          "variant": "Family",
+          "rupees": 53
+        }
+      ],
+      "remaining_slots": [
+        476
+      ],
+      "simulation_rupees": 225,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Dev",
+      "lane": 4,
+      "order": 11035,
+      "items": [
+        {
+          "sku": 166,
+          "name": "Masala tea",
+          "variant": "Regular",
+          "rupees": 62
+        },
+        {
+          "sku": 169,
+          "name": "Masala tea",
+          "variant": "Bulk",
+          "rupees": 65
+        }
+      ],
+      "remaining_slots": [
+        58,
+        403,
+        173
+      ],
+      "simulation_rupees": 127,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    }
+  ]
+}

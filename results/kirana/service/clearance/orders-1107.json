@@ -1,0 +1,726 @@
+{
+  "tickets": [
+    {
+      "items": [
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.09
+        },
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.097
+        },
+        {
+          "id": 365,
+          "name": "Honey",
+          "size": "Mini",
+          "kg": 0.102
+        }
+      ],
+      "label": "Mithai",
+      "guest": "Asha",
+      "order": 11071,
+      "arrival": 0.22,
+      "slots": [
+        {
+          "id": 258,
+          "kg": 0.078,
+          "name": "Melon seeds",
+          "size": "Value"
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.09
+        },
+        {
+          "id": 365,
+          "name": "Honey",
+          "size": "Mini",
+          "kg": 0.102
+        },
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.097
+        },
+        {
+          "id": 430,
+          "kg": 0.078,
+          "name": "Tissues",
+          "size": "Mini"
+        }
+      ],
+      "speed": 0.75,
+      "lane": 1,
+      "dest": 2.66,
+      "total": 109,
+      "events": {
+        "packed": 1.14,
+        "lifted": 4.2,
+        "arrived": 8.78,
+        "collect": 11.56
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 379,
+          "name": "Pasta",
+          "size": "Bulk",
+          "kg": 0.076
+        },
+        {
+          "id": 6,
+          "name": "Basmati rice",
+          "size": "Regular",
+          "kg": 0.091
+        },
+        {
+          "id": 67,
+          "name": "Ghee",
+          "size": "Family",
+          "kg": 0.079
+        },
+        {
+          "id": 66,
+          "name": "Ghee",
+          "size": "Regular",
+          "kg": 0.058
+        },
+        {
+          "id": 57,
+          "name": "Jeera rice",
+          "size": "Family",
+          "kg": 0.065
+        }
+      ],
+      "label": "Dal & roti",
+      "guest": "Dev",
+      "order": 11073,
+      "arrival": 0.89,
+      "slots": [
+        {
+          "id": 67,
+          "name": "Ghee",
+          "size": "Family",
+          "kg": 0.079
+        },
+        {
+          "id": 57,
+          "name": "Jeera rice",
+          "size": "Family",
+          "kg": 0.065
+        },
+        {
+          "id": 6,
+          "name": "Basmati rice",
+          "size": "Regular",
+          "kg": 0.091
+        },
+        {
+          "id": 379,
+          "name": "Pasta",
+          "size": "Bulk",
+          "kg": 0.076
+        },
+        {
+          "id": 66,
+          "name": "Ghee",
+          "size": "Regular",
+          "kg": 0.058
+        }
+      ],
+      "speed": 0.71,
+      "lane": 2,
+      "dest": 2.88,
+      "total": 112,
+      "events": {
+        "packed": 1.8,
+        "lifted": 4.86,
+        "arrived": 9.9,
+        "collect": 12.7
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 135,
+          "name": "Lime soda",
+          "size": "Mini",
+          "kg": 0.066
+        },
+        {
+          "id": 326,
+          "name": "Instant noodles",
+          "size": "Regular",
+          "kg": 0.076
+        },
+        {
+          "id": 64,
+          "name": "Ragi",
+          "size": "Bulk",
+          "kg": 0.102
+        },
+        {
+          "id": 156,
+          "name": "Instant coffee",
+          "size": "Regular",
+          "kg": 0.071
+        }
+      ],
+      "label": "Late shift",
+      "guest": "Ravi",
+      "order": 11072,
+      "arrival": 0.55,
+      "slots": [
+        {
+          "id": 326,
+          "name": "Instant noodles",
+          "size": "Regular",
+          "kg": 0.076
+        },
+        {
+          "id": 64,
+          "name": "Ragi",
+          "size": "Bulk",
+          "kg": 0.102
+        },
+        {
+          "id": 135,
+          "name": "Lime soda",
+          "size": "Mini",
+          "kg": 0.066
+        },
+        {
+          "id": 156,
+          "name": "Instant coffee",
+          "size": "Regular",
+          "kg": 0.071
+        },
+        {
+          "id": 317,
+          "kg": 0.078,
+          "name": "Jam",
+          "size": "Family"
+        }
+      ],
+      "speed": 0.73,
+      "lane": 3,
+      "dest": 2.85,
+      "total": 151,
+      "events": {
+        "packed": 1.46,
+        "lifted": 4.54,
+        "arrived": 9.44,
+        "collect": 12.22
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 221,
+          "name": "Banana chips",
+          "size": "Regular",
+          "kg": 0.094
+        },
+        {
+          "id": 156,
+          "name": "Instant coffee",
+          "size": "Regular",
+          "kg": 0.092
+        }
+      ],
+      "label": "Late shift",
+      "guest": "Meera",
+      "order": 11074,
+      "arrival": 1.28,
+      "slots": [
+        {
+          "id": 221,
+          "name": "Banana chips",
+          "size": "Regular",
+          "kg": 0.094
+        },
+        {
+          "id": 450,
+          "kg": 0.078,
+          "name": "Laundry bar",
+          "size": "Mini"
+        },
+        {
+          "id": 245,
+          "kg": 0.078,
+          "name": "Cream crackers",
+          "size": "Mini"
+        },
+        {
+          "id": 61,
+          "kg": 0.078,
+          "name": "Ragi",
+          "size": "Regular"
+        },
+        {
+          "id": 156,
+          "name": "Instant coffee",
+          "size": "Regular",
+          "kg": 0.092
+        }
+      ],
+      "speed": 0.74,
+      "lane": 4,
+      "dest": 2.59,
+      "total": 112,
+      "events": {
+        "packed": 2.2,
+        "lifted": 5.28,
+        "arrived": 9.82,
+        "collect": 12.62
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.09
+        },
+        {
+          "id": 120,
+          "name": "Cardamom",
+          "size": "Mini",
+          "kg": 0.059
+        },
+        {
+          "id": 154,
+          "name": "Green tea",
+          "size": "Bulk",
+          "kg": 0.104
+        },
+        {
+          "id": 81,
+          "name": "Jaggery",
+          "size": "Regular",
+          "kg": 0.076
+        }
+      ],
+      "label": "Rainy chai",
+      "guest": "Kabir",
+      "order": 11075,
+      "arrival": 1.72,
+      "slots": [
+        {
+          "id": 81,
+          "name": "Jaggery",
+          "size": "Regular",
+          "kg": 0.076
+        },
+        {
+          "id": 120,
+          "name": "Cardamom",
+          "size": "Mini",
+          "kg": 0.059
+        },
+        {
+          "id": 154,
+          "name": "Green tea",
+          "size": "Bulk",
+          "kg": 0.104
+        },
+        {
+          "id": 424,
+          "kg": 0.078,
+          "name": "Shampoo",
+          "size": "Bulk"
+        },
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.09
+        }
+      ],
+      "speed": 0.68,
+      "lane": 5,
+      "dest": 2.67,
+      "total": 140,
+      "events": {
+        "packed": 2.64,
+        "lifted": 5.7,
+        "arrived": 10.62,
+        "collect": 13.4
+      }
+    }
+  ],
+  "results": [
+    {
+      "order": 11071,
+      "guest": "Asha",
+      "lane": 1,
+      "requested": [
+        111,
+        116,
+        365
+      ],
+      "received": [
+        111,
+        116,
+        365
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.758,
+      "lift_cm": 10.97,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 8.51,
+      "release_at": 10.73,
+      "retouch_at": null,
+      "min_pelvis_cm": 69.504,
+      "lowest_at": 5.6625,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 11073,
+      "guest": "Dev",
+      "lane": 2,
+      "requested": [
+        6,
+        57,
+        66,
+        67,
+        379
+      ],
+      "received": [
+        6,
+        57,
+        66,
+        67,
+        379
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 16,
+      "carry_m": 2.971,
+      "lift_cm": 10.42,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 6.36,
+      "release_at": 11.88,
+      "retouch_at": null,
+      "min_pelvis_cm": 69.996,
+      "lowest_at": 6.3275,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 11072,
+      "guest": "Ravi",
+      "lane": 3,
+      "requested": [
+        64,
+        135,
+        156,
+        326
+      ],
+      "received": [
+        64,
+        135,
+        156,
+        326
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 16,
+      "carry_m": 2.928,
+      "lift_cm": 11.1,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 4.17,
+      "release_at": 11.2875,
+      "retouch_at": null,
+      "min_pelvis_cm": 69.879,
+      "lowest_at": 5.9975,
+      "final_basket_deg": 0.001,
+      "passed": true
+    },
+    {
+      "order": 11074,
+      "guest": "Meera",
+      "lane": 4,
+      "requested": [
+        156,
+        221
+      ],
+      "received": [
+        156,
+        221
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.684,
+      "lift_cm": 12.3,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 4.51,
+      "release_at": 11.68,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.047,
+      "lowest_at": 6.745,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 11075,
+      "guest": "Kabir",
+      "lane": 5,
+      "requested": [
+        81,
+        120,
+        154,
+        201
+      ],
+      "received": [
+        81,
+        120,
+        154,
+        201
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 16,
+      "carry_m": 2.753,
+      "lift_cm": 10.99,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 7.16,
+      "release_at": 12.5475,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.268,
+      "lowest_at": 7.1925,
+      "final_basket_deg": 0.0,
+      "passed": true
+    }
+  ],
+  "receipts": [
+    {
+      "guest": "Asha",
+      "lane": 1,
+      "order": 11071,
+      "items": [
+        {
+          "sku": 116,
+          "name": "Sugar",
+          "variant": "Regular",
+          "rupees": 12
+        },
+        {
+          "sku": 111,
+          "name": "UHT milk",
+          "variant": "Regular",
+          "rupees": 64
+        },
+        {
+          "sku": 365,
+          "name": "Honey",
+          "variant": "Mini",
+          "rupees": 33
+        }
+      ],
+      "remaining_slots": [
+        258,
+        430
+      ],
+      "simulation_rupees": 109,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Ravi",
+      "lane": 3,
+      "order": 11072,
+      "items": [
+        {
+          "sku": 135,
+          "name": "Lime soda",
+          "variant": "Mini",
+          "rupees": 31
+        },
+        {
+          "sku": 326,
+          "name": "Instant noodles",
+          "variant": "Regular",
+          "rupees": 51
+        },
+        {
+          "sku": 64,
+          "name": "Ragi",
+          "variant": "Bulk",
+          "rupees": 17
+        },
+        {
+          "sku": 156,
+          "name": "Instant coffee",
+          "variant": "Regular",
+          "rupees": 52
+        }
+      ],
+      "remaining_slots": [
+        317
+      ],
+      "simulation_rupees": 151,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Dev",
+      "lane": 2,
+      "order": 11073,
+      "items": [
+        {
+          "sku": 379,
+          "name": "Pasta",
+          "variant": "Bulk",
+          "rupees": 47
+        },
+        {
+          "sku": 6,
+          "name": "Basmati rice",
+          "variant": "Regular",
+          "rupees": 16
+        },
+        {
+          "sku": 67,
+          "name": "Ghee",
+          "variant": "Family",
+          "rupees": 20
+        },
+        {
+          "sku": 66,
+          "name": "Ghee",
+          "variant": "Regular",
+          "rupees": 19
+        },
+        {
+          "sku": 57,
+          "name": "Jeera rice",
+          "variant": "Family",
+          "rupees": 10
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 112,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Meera",
+      "lane": 4,
+      "order": 11074,
+      "items": [
+        {
+          "sku": 221,
+          "name": "Banana chips",
+          "variant": "Regular",
+          "rupees": 60
+        },
+        {
+          "sku": 156,
+          "name": "Instant coffee",
+          "variant": "Regular",
+          "rupees": 52
+        }
+      ],
+      "remaining_slots": [
+        450,
+        245,
+        61
+      ],
+      "simulation_rupees": 112,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Kabir",
+      "lane": 5,
+      "order": 11075,
+      "items": [
+        {
+          "sku": 201,
+          "name": "Glucose biscuits",
+          "variant": "Regular",
+          "rupees": 40
+        },
+        {
+          "sku": 120,
+          "name": "Cardamom",
+          "variant": "Mini",
+          "rupees": 16
+        },
+        {
+          "sku": 154,
+          "name": "Green tea",
+          "variant": "Bulk",
+          "rupees": 50
+        },
+        {
+          "sku": 81,
+          "name": "Jaggery",
+          "variant": "Regular",
+          "rupees": 34
+        }
+      ],
+      "remaining_slots": [
+        424
+      ],
+      "simulation_rupees": 140,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    }
+  ]
+}

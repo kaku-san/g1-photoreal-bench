@@ -1,0 +1,751 @@
+{
+  "tickets": [
+    {
+      "items": [
+        {
+          "id": 203,
+          "name": "Glucose biscuits",
+          "size": "Value",
+          "kg": 0.054
+        },
+        {
+          "id": 2,
+          "name": "Atta",
+          "size": "Family",
+          "kg": 0.087
+        }
+      ],
+      "label": "Quick bite",
+      "guest": "Meera",
+      "order": 12071,
+      "arrival": 0.22,
+      "slots": [
+        {
+          "id": 16,
+          "kg": 0.078,
+          "name": "Moong dal",
+          "size": "Regular"
+        },
+        {
+          "id": 203,
+          "name": "Glucose biscuits",
+          "size": "Value",
+          "kg": 0.054
+        },
+        {
+          "id": 2,
+          "name": "Atta",
+          "size": "Family",
+          "kg": 0.087
+        },
+        {
+          "id": 474,
+          "kg": 0.078,
+          "name": "Dish gel",
+          "size": "Bulk"
+        },
+        {
+          "id": 75,
+          "kg": 0.078,
+          "name": "Suji",
+          "size": "Mini"
+        }
+      ],
+      "speed": 0.75,
+      "lane": 1,
+      "dest": 2.59,
+      "total": 54,
+      "events": {
+        "packed": 1.14,
+        "lifted": 4.2,
+        "arrived": 8.66,
+        "collect": 11.46
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 99,
+          "name": "Maida",
+          "size": "Bulk",
+          "kg": 0.098
+        },
+        {
+          "id": 482,
+          "name": "Notebook",
+          "size": "Family",
+          "kg": 0.088
+        },
+        {
+          "id": 261,
+          "name": "Rusk",
+          "size": "Regular",
+          "kg": 0.094
+        },
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.075
+        }
+      ],
+      "label": "Chai break",
+      "guest": "Asha",
+      "order": 12073,
+      "arrival": 1.0,
+      "slots": [
+        {
+          "id": 482,
+          "name": "Notebook",
+          "size": "Family",
+          "kg": 0.088
+        },
+        {
+          "id": 99,
+          "name": "Maida",
+          "size": "Bulk",
+          "kg": 0.098
+        },
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.075
+        },
+        {
+          "id": 412,
+          "kg": 0.078,
+          "name": "Dish bar",
+          "size": "Family"
+        },
+        {
+          "id": 261,
+          "name": "Rusk",
+          "size": "Regular",
+          "kg": 0.094
+        }
+      ],
+      "speed": 0.67,
+      "lane": 2,
+      "dest": 2.77,
+      "total": 195,
+      "events": {
+        "packed": 1.92,
+        "lifted": 4.98,
+        "arrived": 10.12,
+        "collect": 12.9
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 460,
+          "name": "Handwash",
+          "size": "Mini",
+          "kg": 0.074
+        },
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.093
+        },
+        {
+          "id": 211,
+          "name": "Peanuts",
+          "size": "Regular",
+          "kg": 0.095
+        },
+        {
+          "id": 146,
+          "name": "Mango juice",
+          "size": "Regular",
+          "kg": 0.056
+        },
+        {
+          "id": 145,
+          "name": "Mango juice",
+          "size": "Mini",
+          "kg": 0.054
+        }
+      ],
+      "label": "Snacks",
+      "guest": "Ravi",
+      "order": 12074,
+      "arrival": 1.22,
+      "slots": [
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.093
+        },
+        {
+          "id": 145,
+          "name": "Mango juice",
+          "size": "Mini",
+          "kg": 0.054
+        },
+        {
+          "id": 460,
+          "name": "Handwash",
+          "size": "Mini",
+          "kg": 0.074
+        },
+        {
+          "id": 146,
+          "name": "Mango juice",
+          "size": "Regular",
+          "kg": 0.056
+        },
+        {
+          "id": 211,
+          "name": "Peanuts",
+          "size": "Regular",
+          "kg": 0.095
+        }
+      ],
+      "speed": 0.65,
+      "lane": 3,
+      "dest": 2.78,
+      "total": 187,
+      "events": {
+        "packed": 2.14,
+        "lifted": 5.2,
+        "arrived": 10.52,
+        "collect": 13.3
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 153,
+          "name": "Green tea",
+          "size": "Value",
+          "kg": 0.055
+        },
+        {
+          "id": 141,
+          "name": "Coconut water",
+          "size": "Regular",
+          "kg": 0.082
+        },
+        {
+          "id": 264,
+          "name": "Rusk",
+          "size": "Bulk",
+          "kg": 0.081
+        },
+        {
+          "id": 179,
+          "name": "Cocoa",
+          "size": "Bulk",
+          "kg": 0.087
+        }
+      ],
+      "label": "Late shift",
+      "guest": "Dev",
+      "order": 12075,
+      "arrival": 1.57,
+      "slots": [
+        {
+          "id": 179,
+          "name": "Cocoa",
+          "size": "Bulk",
+          "kg": 0.087
+        },
+        {
+          "id": 280,
+          "kg": 0.078,
+          "name": "Jeera cookies",
+          "size": "Mini"
+        },
+        {
+          "id": 264,
+          "name": "Rusk",
+          "size": "Bulk",
+          "kg": 0.081
+        },
+        {
+          "id": 141,
+          "name": "Coconut water",
+          "size": "Regular",
+          "kg": 0.082
+        },
+        {
+          "id": 153,
+          "name": "Green tea",
+          "size": "Value",
+          "kg": 0.055
+        }
+      ],
+      "speed": 0.75,
+      "lane": 4,
+      "dest": 2.47,
+      "total": 150,
+      "events": {
+        "packed": 2.48,
+        "lifted": 5.54,
+        "arrived": 9.84,
+        "collect": 12.64
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.079
+        },
+        {
+          "id": 126,
+          "name": "Ginger tea",
+          "size": "Regular",
+          "kg": 0.064
+        },
+        {
+          "id": 121,
+          "name": "Cardamom",
+          "size": "Regular",
+          "kg": 0.053
+        },
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.063
+        },
+        {
+          "id": 119,
+          "name": "Sugar",
+          "size": "Bulk",
+          "kg": 0.102
+        }
+      ],
+      "label": "Rainy chai",
+      "guest": "Kabir",
+      "order": 12072,
+      "arrival": 0.54,
+      "slots": [
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.079
+        },
+        {
+          "id": 121,
+          "name": "Cardamom",
+          "size": "Regular",
+          "kg": 0.053
+        },
+        {
+          "id": 119,
+          "name": "Sugar",
+          "size": "Bulk",
+          "kg": 0.102
+        },
+        {
+          "id": 126,
+          "name": "Ginger tea",
+          "size": "Regular",
+          "kg": 0.064
+        },
+        {
+          "id": 201,
+          "name": "Glucose biscuits",
+          "size": "Regular",
+          "kg": 0.063
+        }
+      ],
+      "speed": 0.68,
+      "lane": 5,
+      "dest": 2.61,
+      "total": 148,
+      "events": {
+        "packed": 1.46,
+        "lifted": 4.54,
+        "arrived": 9.4,
+        "collect": 12.2
+      }
+    }
+  ],
+  "results": [
+    {
+      "order": 12071,
+      "guest": "Meera",
+      "lane": 1,
+      "requested": [
+        2,
+        203
+      ],
+      "received": [
+        2,
+        203
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 14,
+      "carry_m": 2.682,
+      "lift_cm": 11.92,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 9.96,
+      "release_at": 10.52,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.065,
+      "lowest_at": 5.665,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12073,
+      "guest": "Asha",
+      "lane": 2,
+      "requested": [
+        99,
+        111,
+        261,
+        482
+      ],
+      "received": [
+        99,
+        111,
+        261,
+        482
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 17,
+      "carry_m": 2.843,
+      "lift_cm": 10.9,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 8.4,
+      "release_at": 11.98,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.402,
+      "lowest_at": 6.49,
+      "final_basket_deg": 0.001,
+      "passed": true
+    },
+    {
+      "order": 12074,
+      "guest": "Ravi",
+      "lane": 3,
+      "requested": [
+        145,
+        146,
+        201,
+        211,
+        460
+      ],
+      "received": [
+        145,
+        146,
+        201,
+        211,
+        460
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 17,
+      "carry_m": 2.826,
+      "lift_cm": 10.59,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 6.56,
+      "release_at": 12.4475,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.61,
+      "lowest_at": 6.675,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12075,
+      "guest": "Dev",
+      "lane": 4,
+      "requested": [
+        141,
+        153,
+        179,
+        264
+      ],
+      "received": [
+        141,
+        153,
+        179,
+        264
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 13,
+      "carry_m": 2.537,
+      "lift_cm": 10.99,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 8.14,
+      "release_at": 11.77,
+      "retouch_at": null,
+      "min_pelvis_cm": 69.459,
+      "lowest_at": 7.0125,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12072,
+      "guest": "Kabir",
+      "lane": 5,
+      "requested": [
+        101,
+        119,
+        121,
+        126,
+        201
+      ],
+      "received": [
+        101,
+        119,
+        121,
+        126,
+        201
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.663,
+      "lift_cm": 10.79,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 5.19,
+      "release_at": 11.34,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.111,
+      "lowest_at": 6.0325,
+      "final_basket_deg": 0.0,
+      "passed": true
+    }
+  ],
+  "receipts": [
+    {
+      "guest": "Meera",
+      "lane": 1,
+      "order": 12071,
+      "items": [
+        {
+          "sku": 203,
+          "name": "Glucose biscuits",
+          "variant": "Value",
+          "rupees": 42
+        },
+        {
+          "sku": 2,
+          "name": "Atta",
+          "variant": "Family",
+          "rupees": 12
+        }
+      ],
+      "remaining_slots": [
+        16,
+        474,
+        75
+      ],
+      "simulation_rupees": 54,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Kabir",
+      "lane": 5,
+      "order": 12072,
+      "items": [
+        {
+          "sku": 101,
+          "name": "Assam tea",
+          "variant": "Regular",
+          "rupees": 54
+        },
+        {
+          "sku": 126,
+          "name": "Ginger tea",
+          "variant": "Regular",
+          "rupees": 22
+        },
+        {
+          "sku": 121,
+          "name": "Cardamom",
+          "variant": "Regular",
+          "rupees": 17
+        },
+        {
+          "sku": 201,
+          "name": "Glucose biscuits",
+          "variant": "Regular",
+          "rupees": 40
+        },
+        {
+          "sku": 119,
+          "name": "Sugar",
+          "variant": "Bulk",
+          "rupees": 15
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 148,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Asha",
+      "lane": 2,
+      "order": 12073,
+      "items": [
+        {
+          "sku": 99,
+          "name": "Maida",
+          "variant": "Bulk",
+          "rupees": 52
+        },
+        {
+          "sku": 482,
+          "name": "Notebook",
+          "variant": "Family",
+          "rupees": 36
+        },
+        {
+          "sku": 261,
+          "name": "Rusk",
+          "variant": "Regular",
+          "rupees": 43
+        },
+        {
+          "sku": 111,
+          "name": "UHT milk",
+          "variant": "Regular",
+          "rupees": 64
+        }
+      ],
+      "remaining_slots": [
+        412
+      ],
+      "simulation_rupees": 195,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Ravi",
+      "lane": 3,
+      "order": 12074,
+      "items": [
+        {
+          "sku": 460,
+          "name": "Handwash",
+          "variant": "Mini",
+          "rupees": 14
+        },
+        {
+          "sku": 201,
+          "name": "Glucose biscuits",
+          "variant": "Regular",
+          "rupees": 40
+        },
+        {
+          "sku": 211,
+          "name": "Peanuts",
+          "variant": "Regular",
+          "rupees": 50
+        },
+        {
+          "sku": 146,
+          "name": "Mango juice",
+          "variant": "Regular",
+          "rupees": 42
+        },
+        {
+          "sku": 145,
+          "name": "Mango juice",
+          "variant": "Mini",
+          "rupees": 41
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 187,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Dev",
+      "lane": 4,
+      "order": 12075,
+      "items": [
+        {
+          "sku": 153,
+          "name": "Green tea",
+          "variant": "Value",
+          "rupees": 49
+        },
+        {
+          "sku": 141,
+          "name": "Coconut water",
+          "variant": "Regular",
+          "rupees": 37
+        },
+        {
+          "sku": 264,
+          "name": "Rusk",
+          "variant": "Bulk",
+          "rupees": 46
+        },
+        {
+          "sku": 179,
+          "name": "Cocoa",
+          "variant": "Bulk",
+          "rupees": 18
+        }
+      ],
+      "remaining_slots": [
+        280
+      ],
+      "simulation_rupees": 150,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    }
+  ]
+}

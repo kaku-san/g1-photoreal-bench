@@ -1,0 +1,700 @@
+{
+  "tickets": [
+    {
+      "items": [
+        {
+          "id": 46,
+          "name": "Mustard oil",
+          "size": "Regular",
+          "kg": 0.092
+        },
+        {
+          "id": 392,
+          "name": "Puffed rice",
+          "size": "Family",
+          "kg": 0.081
+        },
+        {
+          "id": 211,
+          "name": "Peanuts",
+          "size": "Regular",
+          "kg": 0.061
+        },
+        {
+          "id": 106,
+          "name": "Filter coffee",
+          "size": "Regular",
+          "kg": 0.086
+        },
+        {
+          "id": 23,
+          "name": "Poha",
+          "size": "Value",
+          "kg": 0.06
+        }
+      ],
+      "label": "Poha",
+      "guest": "Dev",
+      "order": 11084,
+      "arrival": 1.37,
+      "slots": [
+        {
+          "id": 392,
+          "name": "Puffed rice",
+          "size": "Family",
+          "kg": 0.081
+        },
+        {
+          "id": 46,
+          "name": "Mustard oil",
+          "size": "Regular",
+          "kg": 0.092
+        },
+        {
+          "id": 23,
+          "name": "Poha",
+          "size": "Value",
+          "kg": 0.06
+        },
+        {
+          "id": 106,
+          "name": "Filter coffee",
+          "size": "Regular",
+          "kg": 0.086
+        },
+        {
+          "id": 211,
+          "name": "Peanuts",
+          "size": "Regular",
+          "kg": 0.061
+        }
+      ],
+      "speed": 0.66,
+      "lane": 1,
+      "dest": 2.54,
+      "total": 258,
+      "events": {
+        "packed": 2.3,
+        "lifted": 5.36,
+        "arrived": 10.22,
+        "collect": 12.56
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 217,
+          "name": "Khakhra",
+          "size": "Family",
+          "kg": 0.101
+        },
+        {
+          "id": 159,
+          "name": "Instant coffee",
+          "size": "Bulk",
+          "kg": 0.085
+        },
+        {
+          "id": 156,
+          "name": "Instant coffee",
+          "size": "Regular",
+          "kg": 0.079
+        }
+      ],
+      "label": "Breakfast",
+      "guest": "Meera",
+      "order": 11082,
+      "arrival": 0.7,
+      "slots": [
+        {
+          "id": 396,
+          "kg": 0.078,
+          "name": "Dry dates",
+          "size": "Regular"
+        },
+        {
+          "id": 330,
+          "kg": 0.078,
+          "name": "Dosa mix",
+          "size": "Mini"
+        },
+        {
+          "id": 217,
+          "name": "Khakhra",
+          "size": "Family",
+          "kg": 0.101
+        },
+        {
+          "id": 156,
+          "name": "Instant coffee",
+          "size": "Regular",
+          "kg": 0.079
+        },
+        {
+          "id": 159,
+          "name": "Instant coffee",
+          "size": "Bulk",
+          "kg": 0.085
+        }
+      ],
+      "speed": 0.74,
+      "lane": 2,
+      "dest": 2.47,
+      "total": 163,
+      "events": {
+        "packed": 1.62,
+        "lifted": 4.7,
+        "arrived": 9.02,
+        "collect": 11.34
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 296,
+          "name": "Cashews",
+          "size": "Regular",
+          "kg": 0.072
+        },
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.08
+        }
+      ],
+      "label": "Mithai",
+      "guest": "Asha",
+      "order": 11085,
+      "arrival": 1.72,
+      "slots": [
+        {
+          "id": 468,
+          "kg": 0.078,
+          "name": "Trash bags",
+          "size": "Value"
+        },
+        {
+          "id": 490,
+          "kg": 0.078,
+          "name": "Candles",
+          "size": "Mini"
+        },
+        {
+          "id": 296,
+          "name": "Cashews",
+          "size": "Regular",
+          "kg": 0.072
+        },
+        {
+          "id": 47,
+          "kg": 0.078,
+          "name": "Mustard oil",
+          "size": "Family"
+        },
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.08
+        }
+      ],
+      "speed": 0.64,
+      "lane": 3,
+      "dest": 2.65,
+      "total": 85,
+      "events": {
+        "packed": 2.64,
+        "lifted": 5.7,
+        "arrived": 10.94,
+        "collect": 13.26
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 29,
+          "name": "Chana dal",
+          "size": "Bulk",
+          "kg": 0.064
+        },
+        {
+          "id": 426,
+          "name": "Scrub pad",
+          "size": "Regular",
+          "kg": 0.063
+        },
+        {
+          "id": 411,
+          "name": "Dish bar",
+          "size": "Regular",
+          "kg": 0.052
+        },
+        {
+          "id": 401,
+          "name": "Soap",
+          "size": "Regular",
+          "kg": 0.088
+        }
+      ],
+      "label": "Home care",
+      "guest": "Kabir",
+      "order": 11083,
+      "arrival": 0.97,
+      "slots": [
+        {
+          "id": 29,
+          "name": "Chana dal",
+          "size": "Bulk",
+          "kg": 0.064
+        },
+        {
+          "id": 426,
+          "name": "Scrub pad",
+          "size": "Regular",
+          "kg": 0.063
+        },
+        {
+          "id": 401,
+          "name": "Soap",
+          "size": "Regular",
+          "kg": 0.088
+        },
+        {
+          "id": 411,
+          "name": "Dish bar",
+          "size": "Regular",
+          "kg": 0.052
+        },
+        {
+          "id": 442,
+          "kg": 0.078,
+          "name": "Toothbrush",
+          "size": "Family"
+        }
+      ],
+      "speed": 0.75,
+      "lane": 4,
+      "dest": 2.85,
+      "total": 110,
+      "events": {
+        "packed": 1.88,
+        "lifted": 4.94,
+        "arrived": 9.76,
+        "collect": 12.08
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 128,
+          "name": "Ginger tea",
+          "size": "Value",
+          "kg": 0.102
+        },
+        {
+          "id": 126,
+          "name": "Ginger tea",
+          "size": "Regular",
+          "kg": 0.085
+        }
+      ],
+      "label": "Rainy chai",
+      "guest": "Ravi",
+      "order": 11081,
+      "arrival": 0.34,
+      "slots": [
+        {
+          "id": 128,
+          "name": "Ginger tea",
+          "size": "Value",
+          "kg": 0.102
+        },
+        {
+          "id": 126,
+          "name": "Ginger tea",
+          "size": "Regular",
+          "kg": 0.085
+        },
+        {
+          "id": 496,
+          "kg": 0.078,
+          "name": "Matchbox",
+          "size": "Regular"
+        },
+        {
+          "id": 404,
+          "kg": 0.078,
+          "name": "Soap",
+          "size": "Bulk"
+        },
+        {
+          "id": 337,
+          "kg": 0.078,
+          "name": "Idli mix",
+          "size": "Family"
+        }
+      ],
+      "speed": 0.73,
+      "lane": 5,
+      "dest": 2.56,
+      "total": 46,
+      "events": {
+        "packed": 1.26,
+        "lifted": 4.32,
+        "arrived": 8.86,
+        "collect": 11.18
+      }
+    }
+  ],
+  "results": [
+    {
+      "order": 11084,
+      "guest": "Dev",
+      "lane": 1,
+      "requested": [
+        23,
+        46,
+        106,
+        211,
+        392
+      ],
+      "received": [
+        23,
+        46,
+        106,
+        211,
+        392
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.598,
+      "lift_cm": 10.48,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 6.36,
+      "release_at": 12.065,
+      "retouch_at": 12.695,
+      "min_pelvis_cm": 70.56,
+      "lowest_at": 6.8325,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 11082,
+      "guest": "Meera",
+      "lane": 2,
+      "requested": [
+        156,
+        159,
+        217
+      ],
+      "received": [
+        156,
+        159,
+        217
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 13,
+      "carry_m": 2.542,
+      "lift_cm": 11.2,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 7.57,
+      "release_at": 10.96,
+      "retouch_at": 11.49,
+      "min_pelvis_cm": 69.82,
+      "lowest_at": 6.175,
+      "final_basket_deg": 0.001,
+      "passed": true
+    },
+    {
+      "order": 11085,
+      "guest": "Asha",
+      "lane": 3,
+      "requested": [
+        111,
+        296
+      ],
+      "received": [
+        111,
+        296
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 17,
+      "carry_m": 2.691,
+      "lift_cm": 12.43,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 6.59,
+      "release_at": 12.7975,
+      "retouch_at": 13.3875,
+      "min_pelvis_cm": 71.456,
+      "lowest_at": 7.1725,
+      "final_basket_deg": 0.001,
+      "passed": true
+    },
+    {
+      "order": 11083,
+      "guest": "Kabir",
+      "lane": 4,
+      "requested": [
+        29,
+        401,
+        411,
+        426
+      ],
+      "received": [
+        29,
+        401,
+        411,
+        426
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.911,
+      "lift_cm": 11.56,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 4.72,
+      "release_at": 11.605,
+      "retouch_at": 12.245,
+      "min_pelvis_cm": 69.56,
+      "lowest_at": 6.4225,
+      "final_basket_deg": 0.001,
+      "passed": true
+    },
+    {
+      "order": 11081,
+      "guest": "Ravi",
+      "lane": 5,
+      "requested": [
+        126,
+        128
+      ],
+      "received": [
+        126,
+        128
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.651,
+      "lift_cm": 11.69,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 9.29,
+      "release_at": 10.8125,
+      "retouch_at": 11.31,
+      "min_pelvis_cm": 70.315,
+      "lowest_at": 5.7775,
+      "final_basket_deg": 0.001,
+      "passed": true
+    }
+  ],
+  "receipts": [
+    {
+      "guest": "Ravi",
+      "lane": 5,
+      "order": 11081,
+      "items": [
+        {
+          "sku": 128,
+          "name": "Ginger tea",
+          "variant": "Value",
+          "rupees": 24
+        },
+        {
+          "sku": 126,
+          "name": "Ginger tea",
+          "variant": "Regular",
+          "rupees": 22
+        }
+      ],
+      "remaining_slots": [
+        496,
+        404,
+        337
+      ],
+      "simulation_rupees": 46,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Meera",
+      "lane": 2,
+      "order": 11082,
+      "items": [
+        {
+          "sku": 217,
+          "name": "Khakhra",
+          "variant": "Family",
+          "rupees": 56
+        },
+        {
+          "sku": 159,
+          "name": "Instant coffee",
+          "variant": "Bulk",
+          "rupees": 55
+        },
+        {
+          "sku": 156,
+          "name": "Instant coffee",
+          "variant": "Regular",
+          "rupees": 52
+        }
+      ],
+      "remaining_slots": [
+        396,
+        330
+      ],
+      "simulation_rupees": 163,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Kabir",
+      "lane": 4,
+      "order": 11083,
+      "items": [
+        {
+          "sku": 29,
+          "name": "Chana dal",
+          "variant": "Bulk",
+          "rupees": 39
+        },
+        {
+          "sku": 426,
+          "name": "Scrub pad",
+          "variant": "Regular",
+          "rupees": 37
+        },
+        {
+          "sku": 411,
+          "name": "Dish bar",
+          "variant": "Regular",
+          "rupees": 22
+        },
+        {
+          "sku": 401,
+          "name": "Soap",
+          "variant": "Regular",
+          "rupees": 12
+        }
+      ],
+      "remaining_slots": [
+        442
+      ],
+      "simulation_rupees": 110,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Dev",
+      "lane": 1,
+      "order": 11084,
+      "items": [
+        {
+          "sku": 46,
+          "name": "Mustard oil",
+          "variant": "Regular",
+          "rupees": 56
+        },
+        {
+          "sku": 392,
+          "name": "Puffed rice",
+          "variant": "Family",
+          "rupees": 60
+        },
+        {
+          "sku": 211,
+          "name": "Peanuts",
+          "variant": "Regular",
+          "rupees": 50
+        },
+        {
+          "sku": 106,
+          "name": "Filter coffee",
+          "variant": "Regular",
+          "rupees": 59
+        },
+        {
+          "sku": 23,
+          "name": "Poha",
+          "variant": "Value",
+          "rupees": 33
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 258,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Asha",
+      "lane": 3,
+      "order": 11085,
+      "items": [
+        {
+          "sku": 296,
+          "name": "Cashews",
+          "variant": "Regular",
+          "rupees": 21
+        },
+        {
+          "sku": 111,
+          "name": "UHT milk",
+          "variant": "Regular",
+          "rupees": 64
+        }
+      ],
+      "remaining_slots": [
+        468,
+        490,
+        47
+      ],
+      "simulation_rupees": 85,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    }
+  ]
+}

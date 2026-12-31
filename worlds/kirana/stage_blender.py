@@ -11,7 +11,7 @@ nbody = len(parts) - 1
 template = parts[:]
 with np.load(run / "trajectories.npz") as archive:
     pos, quat = archive["all_xyz"], archive["all_quat"]
-assert pos.shape[1] == 1 + 5 * nbody
+assert pos.shape[1] == (len(meta["names"]) if meta.get("service") else 1 + 5 * nbody)
 for i in range(1, 5):
     for parent in template[1:]:
         cp = obj(f"R{i + 1} " + parent.name, None)
@@ -82,7 +82,7 @@ def retail(n, col):
     return red
 
 
-for i, (spec, ticket) in enumerate(zip(meta["stations"], meta["tickets"])):
+for i, (spec, ticket) in enumerate(zip(meta.get("stations", []), meta["tickets"])):
     parts_local = [template[0]] + parts[1 + i * nbody : 1 + (i + 1) * nbody]
     meta["geom_size"][meta["geom_names"].index("cardboard")] = spec["half"]
 
@@ -293,3 +293,6 @@ if meta.get("walking"):
         if t < 5.04:
             return (1.73, -1.36, 1.39), (2.90, 0.02, 0.68), 21
         return (0.13 + 0.24 * (t - 5), -1.33, 2.78), (3.18, 1.84, 0.74), 21
+
+if meta.get("service"):
+    exec(compile(Path("worlds/kirana/stage_service.py").read_text(), "service", "exec"))

@@ -1,0 +1,764 @@
+{
+  "tickets": [
+    {
+      "items": [
+        {
+          "id": 102,
+          "name": "Assam tea",
+          "size": "Family",
+          "kg": 0.07
+        },
+        {
+          "id": 453,
+          "name": "Laundry bar",
+          "size": "Value",
+          "kg": 0.055
+        },
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.066
+        }
+      ],
+      "label": "Chai break",
+      "guest": "Meera",
+      "order": 12025,
+      "arrival": 1.73,
+      "slots": [
+        {
+          "id": 432,
+          "kg": 0.078,
+          "name": "Tissues",
+          "size": "Family"
+        },
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.066
+        },
+        {
+          "id": 102,
+          "name": "Assam tea",
+          "size": "Family",
+          "kg": 0.07
+        },
+        {
+          "id": 462,
+          "kg": 0.078,
+          "name": "Handwash",
+          "size": "Family"
+        },
+        {
+          "id": 453,
+          "name": "Laundry bar",
+          "size": "Value",
+          "kg": 0.055
+        }
+      ],
+      "speed": 0.65,
+      "lane": 1,
+      "dest": 2.85,
+      "total": 173,
+      "events": {
+        "packed": 2.64,
+        "lifted": 5.7,
+        "arrived": 11.16,
+        "collect": 13.96
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 389,
+          "name": "Raisins",
+          "size": "Bulk",
+          "kg": 0.059
+        },
+        {
+          "id": 80,
+          "name": "Jaggery",
+          "size": "Mini",
+          "kg": 0.069
+        },
+        {
+          "id": 81,
+          "name": "Jaggery",
+          "size": "Regular",
+          "kg": 0.067
+        },
+        {
+          "id": 96,
+          "name": "Maida",
+          "size": "Regular",
+          "kg": 0.055
+        },
+        {
+          "id": 36,
+          "name": "Salt",
+          "size": "Regular",
+          "kg": 0.054
+        }
+      ],
+      "label": "Lunch",
+      "guest": "Asha",
+      "order": 12022,
+      "arrival": 0.67,
+      "slots": [
+        {
+          "id": 80,
+          "name": "Jaggery",
+          "size": "Mini",
+          "kg": 0.069
+        },
+        {
+          "id": 96,
+          "name": "Maida",
+          "size": "Regular",
+          "kg": 0.055
+        },
+        {
+          "id": 389,
+          "name": "Raisins",
+          "size": "Bulk",
+          "kg": 0.059
+        },
+        {
+          "id": 36,
+          "name": "Salt",
+          "size": "Regular",
+          "kg": 0.054
+        },
+        {
+          "id": 81,
+          "name": "Jaggery",
+          "size": "Regular",
+          "kg": 0.067
+        }
+      ],
+      "speed": 0.67,
+      "lane": 2,
+      "dest": 2.78,
+      "total": 219,
+      "events": {
+        "packed": 1.58,
+        "lifted": 4.66,
+        "arrived": 9.82,
+        "collect": 12.62
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.083
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.096
+        },
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.083
+        },
+        {
+          "id": 295,
+          "name": "Cashews",
+          "size": "Mini",
+          "kg": 0.097
+        },
+        {
+          "id": 457,
+          "name": "Cotton",
+          "size": "Family",
+          "kg": 0.055
+        }
+      ],
+      "label": "Chai break",
+      "guest": "Ravi",
+      "order": 12024,
+      "arrival": 1.33,
+      "slots": [
+        {
+          "id": 101,
+          "name": "Assam tea",
+          "size": "Regular",
+          "kg": 0.083
+        },
+        {
+          "id": 457,
+          "name": "Cotton",
+          "size": "Family",
+          "kg": 0.055
+        },
+        {
+          "id": 295,
+          "name": "Cashews",
+          "size": "Mini",
+          "kg": 0.097
+        },
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.083
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.096
+        }
+      ],
+      "speed": 0.77,
+      "lane": 3,
+      "dest": 2.43,
+      "total": 161,
+      "events": {
+        "packed": 2.24,
+        "lifted": 5.32,
+        "arrived": 9.52,
+        "collect": 12.3
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 494,
+          "name": "Candles",
+          "size": "Bulk",
+          "kg": 0.062
+        },
+        {
+          "id": 339,
+          "name": "Idli mix",
+          "size": "Bulk",
+          "kg": 0.102
+        },
+        {
+          "id": 336,
+          "name": "Idli mix",
+          "size": "Regular",
+          "kg": 0.071
+        },
+        {
+          "id": 381,
+          "name": "Sambar mix",
+          "size": "Regular",
+          "kg": 0.087
+        }
+      ],
+      "label": "Dosa",
+      "guest": "Kabir",
+      "order": 12021,
+      "arrival": 0.27,
+      "slots": [
+        {
+          "id": 336,
+          "name": "Idli mix",
+          "size": "Regular",
+          "kg": 0.071
+        },
+        {
+          "id": 381,
+          "name": "Sambar mix",
+          "size": "Regular",
+          "kg": 0.087
+        },
+        {
+          "id": 339,
+          "name": "Idli mix",
+          "size": "Bulk",
+          "kg": 0.102
+        },
+        {
+          "id": 13,
+          "kg": 0.078,
+          "name": "Toor dal",
+          "size": "Value"
+        },
+        {
+          "id": 494,
+          "name": "Candles",
+          "size": "Bulk",
+          "kg": 0.062
+        }
+      ],
+      "speed": 0.66,
+      "lane": 4,
+      "dest": 2.49,
+      "total": 222,
+      "events": {
+        "packed": 1.18,
+        "lifted": 4.24,
+        "arrived": 9.04,
+        "collect": 11.82
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 85,
+          "name": "Chilli powder",
+          "size": "Mini",
+          "kg": 0.067
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.105
+        },
+        {
+          "id": 358,
+          "name": "Upma mix",
+          "size": "Value",
+          "kg": 0.09
+        },
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.062
+        }
+      ],
+      "label": "Mithai",
+      "guest": "Dev",
+      "order": 12023,
+      "arrival": 1.0,
+      "slots": [
+        {
+          "id": 85,
+          "name": "Chilli powder",
+          "size": "Mini",
+          "kg": 0.067
+        },
+        {
+          "id": 358,
+          "name": "Upma mix",
+          "size": "Value",
+          "kg": 0.09
+        },
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.062
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.105
+        },
+        {
+          "id": 370,
+          "kg": 0.078,
+          "name": "Tomato ketchup",
+          "size": "Mini"
+        }
+      ],
+      "speed": 0.69,
+      "lane": 5,
+      "dest": 2.7,
+      "total": 140,
+      "events": {
+        "packed": 1.92,
+        "lifted": 4.98,
+        "arrived": 9.9,
+        "collect": 12.7
+      }
+    }
+  ],
+  "results": [
+    {
+      "order": 12025,
+      "guest": "Meera",
+      "lane": 1,
+      "requested": [
+        101,
+        102,
+        453
+      ],
+      "received": [
+        101,
+        102,
+        453
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 17,
+      "carry_m": 2.95,
+      "lift_cm": 12.0,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 7.06,
+      "release_at": 13.0075,
+      "retouch_at": null,
+      "min_pelvis_cm": 71.137,
+      "lowest_at": 7.17,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12022,
+      "guest": "Asha",
+      "lane": 2,
+      "requested": [
+        36,
+        80,
+        81,
+        96,
+        389
+      ],
+      "received": [
+        36,
+        80,
+        81,
+        96,
+        389
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 17,
+      "carry_m": 2.846,
+      "lift_cm": 11.17,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 6.92,
+      "release_at": 11.7625,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.437,
+      "lowest_at": 6.1525,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12024,
+      "guest": "Ravi",
+      "lane": 3,
+      "requested": [
+        101,
+        111,
+        116,
+        295,
+        457
+      ],
+      "received": [
+        101,
+        111,
+        116,
+        295,
+        457
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 13,
+      "carry_m": 2.507,
+      "lift_cm": 10.15,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 4.8,
+      "release_at": 11.5575,
+      "retouch_at": null,
+      "min_pelvis_cm": 68.912,
+      "lowest_at": 6.7825,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12021,
+      "guest": "Kabir",
+      "lane": 4,
+      "requested": [
+        336,
+        339,
+        381,
+        494
+      ],
+      "received": [
+        336,
+        339,
+        381,
+        494
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.539,
+      "lift_cm": 11.03,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 8.08,
+      "release_at": 11.0125,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.808,
+      "lowest_at": 5.7125,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12023,
+      "guest": "Dev",
+      "lane": 5,
+      "requested": [
+        85,
+        111,
+        116,
+        358
+      ],
+      "received": [
+        85,
+        111,
+        116,
+        358
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 16,
+      "carry_m": 2.781,
+      "lift_cm": 11.0,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 7.66,
+      "release_at": 11.8675,
+      "retouch_at": null,
+      "min_pelvis_cm": 70.271,
+      "lowest_at": 6.49,
+      "final_basket_deg": 0.0,
+      "passed": true
+    }
+  ],
+  "receipts": [
+    {
+      "guest": "Kabir",
+      "lane": 4,
+      "order": 12021,
+      "items": [
+        {
+          "sku": 494,
+          "name": "Candles",
+          "variant": "Bulk",
+          "rupees": 48
+        },
+        {
+          "sku": 339,
+          "name": "Idli mix",
+          "variant": "Bulk",
+          "rupees": 64
+        },
+        {
+          "sku": 336,
+          "name": "Idli mix",
+          "variant": "Regular",
+          "rupees": 61
+        },
+        {
+          "sku": 381,
+          "name": "Sambar mix",
+          "variant": "Regular",
+          "rupees": 49
+        }
+      ],
+      "remaining_slots": [
+        13
+      ],
+      "simulation_rupees": 222,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Asha",
+      "lane": 2,
+      "order": 12022,
+      "items": [
+        {
+          "sku": 389,
+          "name": "Raisins",
+          "variant": "Bulk",
+          "rupees": 57
+        },
+        {
+          "sku": 80,
+          "name": "Jaggery",
+          "variant": "Mini",
+          "rupees": 33
+        },
+        {
+          "sku": 81,
+          "name": "Jaggery",
+          "variant": "Regular",
+          "rupees": 34
+        },
+        {
+          "sku": 96,
+          "name": "Maida",
+          "variant": "Regular",
+          "rupees": 49
+        },
+        {
+          "sku": 36,
+          "name": "Salt",
+          "variant": "Regular",
+          "rupees": 46
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 219,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Dev",
+      "lane": 5,
+      "order": 12023,
+      "items": [
+        {
+          "sku": 85,
+          "name": "Chilli powder",
+          "variant": "Mini",
+          "rupees": 38
+        },
+        {
+          "sku": 116,
+          "name": "Sugar",
+          "variant": "Regular",
+          "rupees": 12
+        },
+        {
+          "sku": 358,
+          "name": "Upma mix",
+          "variant": "Value",
+          "rupees": 26
+        },
+        {
+          "sku": 111,
+          "name": "UHT milk",
+          "variant": "Regular",
+          "rupees": 64
+        }
+      ],
+      "remaining_slots": [
+        370
+      ],
+      "simulation_rupees": 140,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Ravi",
+      "lane": 3,
+      "order": 12024,
+      "items": [
+        {
+          "sku": 111,
+          "name": "UHT milk",
+          "variant": "Regular",
+          "rupees": 64
+        },
+        {
+          "sku": 116,
+          "name": "Sugar",
+          "variant": "Regular",
+          "rupees": 12
+        },
+        {
+          "sku": 101,
+          "name": "Assam tea",
+          "variant": "Regular",
+          "rupees": 54
+        },
+        {
+          "sku": 295,
+          "name": "Cashews",
+          "variant": "Mini",
+          "rupees": 20
+        },
+        {
+          "sku": 457,
+          "name": "Cotton",
+          "variant": "Family",
+          "rupees": 11
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 161,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Meera",
+      "lane": 1,
+      "order": 12025,
+      "items": [
+        {
+          "sku": 102,
+          "name": "Assam tea",
+          "variant": "Family",
+          "rupees": 55
+        },
+        {
+          "sku": 453,
+          "name": "Laundry bar",
+          "variant": "Value",
+          "rupees": 64
+        },
+        {
+          "sku": 101,
+          "name": "Assam tea",
+          "variant": "Regular",
+          "rupees": 54
+        }
+      ],
+      "remaining_slots": [
+        432,
+        462
+      ],
+      "simulation_rupees": 173,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    }
+  ]
+}

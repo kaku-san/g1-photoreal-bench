@@ -1,0 +1,738 @@
+{
+  "tickets": [
+    {
+      "items": [
+        {
+          "id": 242,
+          "name": "Masala chips",
+          "size": "Family",
+          "kg": 0.071
+        },
+        {
+          "id": 166,
+          "name": "Masala tea",
+          "size": "Regular",
+          "kg": 0.069
+        }
+      ],
+      "label": "Snacks",
+      "guest": "Dev",
+      "order": 12003,
+      "arrival": 0.98,
+      "slots": [
+        {
+          "id": 160,
+          "kg": 0.078,
+          "name": "Drinking water",
+          "size": "Mini"
+        },
+        {
+          "id": 428,
+          "kg": 0.078,
+          "name": "Scrub pad",
+          "size": "Value"
+        },
+        {
+          "id": 242,
+          "name": "Masala chips",
+          "size": "Family",
+          "kg": 0.071
+        },
+        {
+          "id": 166,
+          "name": "Masala tea",
+          "size": "Regular",
+          "kg": 0.069
+        },
+        {
+          "id": 53,
+          "kg": 0.078,
+          "name": "Turmeric",
+          "size": "Value"
+        }
+      ],
+      "speed": 0.77,
+      "lane": 1,
+      "dest": 2.83,
+      "total": 86,
+      "events": {
+        "packed": 1.9,
+        "lifted": 4.96,
+        "arrived": 9.68,
+        "collect": 12.46
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 295,
+          "name": "Cashews",
+          "size": "Mini",
+          "kg": 0.062
+        },
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.075
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.1
+        },
+        {
+          "id": 191,
+          "name": "Badam mix",
+          "size": "Regular",
+          "kg": 0.1
+        }
+      ],
+      "label": "Mithai",
+      "guest": "Ravi",
+      "order": 12005,
+      "arrival": 1.6,
+      "slots": [
+        {
+          "id": 111,
+          "name": "UHT milk",
+          "size": "Regular",
+          "kg": 0.075
+        },
+        {
+          "id": 191,
+          "name": "Badam mix",
+          "size": "Regular",
+          "kg": 0.1
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.1
+        },
+        {
+          "id": 86,
+          "kg": 0.078,
+          "name": "Chilli powder",
+          "size": "Regular"
+        },
+        {
+          "id": 295,
+          "name": "Cashews",
+          "size": "Mini",
+          "kg": 0.062
+        }
+      ],
+      "speed": 0.74,
+      "lane": 2,
+      "dest": 2.81,
+      "total": 126,
+      "events": {
+        "packed": 2.52,
+        "lifted": 5.58,
+        "arrived": 10.36,
+        "collect": 13.14
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 296,
+          "name": "Cashews",
+          "size": "Regular",
+          "kg": 0.063
+        },
+        {
+          "id": 365,
+          "name": "Honey",
+          "size": "Mini",
+          "kg": 0.094
+        },
+        {
+          "id": 287,
+          "name": "Papad",
+          "size": "Family",
+          "kg": 0.084
+        }
+      ],
+      "label": "Mithai",
+      "guest": "Asha",
+      "order": 12004,
+      "arrival": 1.24,
+      "slots": [
+        {
+          "id": 436,
+          "kg": 0.078,
+          "name": "Floor cleaner",
+          "size": "Regular"
+        },
+        {
+          "id": 287,
+          "name": "Papad",
+          "size": "Family",
+          "kg": 0.084
+        },
+        {
+          "id": 423,
+          "kg": 0.078,
+          "name": "Shampoo",
+          "size": "Value"
+        },
+        {
+          "id": 365,
+          "name": "Honey",
+          "size": "Mini",
+          "kg": 0.094
+        },
+        {
+          "id": 296,
+          "name": "Cashews",
+          "size": "Regular",
+          "kg": 0.063
+        }
+      ],
+      "speed": 0.65,
+      "lane": 3,
+      "dest": 2.43,
+      "total": 66,
+      "events": {
+        "packed": 2.16,
+        "lifted": 5.24,
+        "arrived": 10.02,
+        "collect": 12.8
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 314,
+          "name": "Cornflakes",
+          "size": "Bulk",
+          "kg": 0.067
+        },
+        {
+          "id": 46,
+          "name": "Mustard oil",
+          "size": "Regular",
+          "kg": 0.101
+        },
+        {
+          "id": 211,
+          "name": "Peanuts",
+          "size": "Regular",
+          "kg": 0.097
+        },
+        {
+          "id": 71,
+          "name": "Rajma",
+          "size": "Regular",
+          "kg": 0.094
+        },
+        {
+          "id": 106,
+          "name": "Filter coffee",
+          "size": "Regular",
+          "kg": 0.099
+        }
+      ],
+      "label": "Poha",
+      "guest": "Kabir",
+      "order": 12002,
+      "arrival": 0.66,
+      "slots": [
+        {
+          "id": 314,
+          "name": "Cornflakes",
+          "size": "Bulk",
+          "kg": 0.067
+        },
+        {
+          "id": 106,
+          "name": "Filter coffee",
+          "size": "Regular",
+          "kg": 0.099
+        },
+        {
+          "id": 46,
+          "name": "Mustard oil",
+          "size": "Regular",
+          "kg": 0.101
+        },
+        {
+          "id": 211,
+          "name": "Peanuts",
+          "size": "Regular",
+          "kg": 0.097
+        },
+        {
+          "id": 71,
+          "name": "Rajma",
+          "size": "Regular",
+          "kg": 0.094
+        }
+      ],
+      "speed": 0.77,
+      "lane": 4,
+      "dest": 2.68,
+      "total": 228,
+      "events": {
+        "packed": 1.58,
+        "lifted": 4.66,
+        "arrived": 9.12,
+        "collect": 11.9
+      }
+    },
+    {
+      "items": [
+        {
+          "id": 296,
+          "name": "Cashews",
+          "size": "Regular",
+          "kg": 0.095
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.088
+        },
+        {
+          "id": 224,
+          "name": "Banana chips",
+          "size": "Bulk",
+          "kg": 0.067
+        },
+        {
+          "id": 191,
+          "name": "Badam mix",
+          "size": "Regular",
+          "kg": 0.08
+        },
+        {
+          "id": 114,
+          "name": "UHT milk",
+          "size": "Bulk",
+          "kg": 0.092
+        }
+      ],
+      "label": "Mithai",
+      "guest": "Meera",
+      "order": 12001,
+      "arrival": 0.16,
+      "slots": [
+        {
+          "id": 224,
+          "name": "Banana chips",
+          "size": "Bulk",
+          "kg": 0.067
+        },
+        {
+          "id": 116,
+          "name": "Sugar",
+          "size": "Regular",
+          "kg": 0.088
+        },
+        {
+          "id": 114,
+          "name": "UHT milk",
+          "size": "Bulk",
+          "kg": 0.092
+        },
+        {
+          "id": 191,
+          "name": "Badam mix",
+          "size": "Regular",
+          "kg": 0.08
+        },
+        {
+          "id": 296,
+          "name": "Cashews",
+          "size": "Regular",
+          "kg": 0.095
+        }
+      ],
+      "speed": 0.75,
+      "lane": 5,
+      "dest": 2.61,
+      "total": 136,
+      "events": {
+        "packed": 1.08,
+        "lifted": 4.16,
+        "arrived": 8.64,
+        "collect": 11.44
+      }
+    }
+  ],
+  "results": [
+    {
+      "order": 12003,
+      "guest": "Dev",
+      "lane": 1,
+      "requested": [
+        166,
+        242
+      ],
+      "received": [
+        166,
+        242
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.895,
+      "lift_cm": 12.77,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 3.94,
+      "release_at": 11.54,
+      "retouch_at": null,
+      "min_pelvis_cm": 69.567,
+      "lowest_at": 6.415,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12005,
+      "guest": "Ravi",
+      "lane": 2,
+      "requested": [
+        111,
+        116,
+        191,
+        295
+      ],
+      "received": [
+        111,
+        116,
+        191,
+        295
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.877,
+      "lift_cm": 10.7,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 7.75,
+      "release_at": 12.355,
+      "retouch_at": null,
+      "min_pelvis_cm": 69.674,
+      "lowest_at": 7.0375,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12004,
+      "guest": "Asha",
+      "lane": 3,
+      "requested": [
+        287,
+        296,
+        365
+      ],
+      "received": [
+        287,
+        296,
+        365
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 15,
+      "carry_m": 2.473,
+      "lift_cm": 11.57,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 8.11,
+      "release_at": 11.96,
+      "retouch_at": null,
+      "min_pelvis_cm": 71.054,
+      "lowest_at": 6.7125,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12002,
+      "guest": "Kabir",
+      "lane": 4,
+      "requested": [
+        46,
+        71,
+        106,
+        211,
+        314
+      ],
+      "received": [
+        46,
+        71,
+        106,
+        211,
+        314
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 14,
+      "carry_m": 2.764,
+      "lift_cm": 9.75,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 5.32,
+      "release_at": 11.1225,
+      "retouch_at": null,
+      "min_pelvis_cm": 68.74,
+      "lowest_at": 6.1175,
+      "final_basket_deg": 0.0,
+      "passed": true
+    },
+    {
+      "order": 12001,
+      "guest": "Meera",
+      "lane": 5,
+      "requested": [
+        114,
+        116,
+        191,
+        224,
+        296
+      ],
+      "received": [
+        114,
+        116,
+        191,
+        224,
+        296
+      ],
+      "checks": {
+        "items": true,
+        "lifted": true,
+        "carried": true,
+        "upright": true,
+        "clear": true,
+        "released": true,
+        "collected": true
+      },
+      "steps": 14,
+      "carry_m": 2.701,
+      "lift_cm": 9.98,
+      "both_pads_pct": 100.0,
+      "tilt_deg": 4.93,
+      "release_at": 10.64,
+      "retouch_at": null,
+      "min_pelvis_cm": 69.101,
+      "lowest_at": 5.6225,
+      "final_basket_deg": 0.0,
+      "passed": true
+    }
+  ],
+  "receipts": [
+    {
+      "guest": "Meera",
+      "lane": 5,
+      "order": 12001,
+      "items": [
+        {
+          "sku": 296,
+          "name": "Cashews",
+          "variant": "Regular",
+          "rupees": 21
+        },
+        {
+          "sku": 116,
+          "name": "Sugar",
+          "variant": "Regular",
+          "rupees": 12
+        },
+        {
+          "sku": 224,
+          "name": "Banana chips",
+          "variant": "Bulk",
+          "rupees": 63
+        },
+        {
+          "sku": 191,
+          "name": "Badam mix",
+          "variant": "Regular",
+          "rupees": 30
+        },
+        {
+          "sku": 114,
+          "name": "UHT milk",
+          "variant": "Bulk",
+          "rupees": 10
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 136,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Kabir",
+      "lane": 4,
+      "order": 12002,
+      "items": [
+        {
+          "sku": 314,
+          "name": "Cornflakes",
+          "variant": "Bulk",
+          "rupees": 39
+        },
+        {
+          "sku": 46,
+          "name": "Mustard oil",
+          "variant": "Regular",
+          "rupees": 56
+        },
+        {
+          "sku": 211,
+          "name": "Peanuts",
+          "variant": "Regular",
+          "rupees": 50
+        },
+        {
+          "sku": 71,
+          "name": "Rajma",
+          "variant": "Regular",
+          "rupees": 24
+        },
+        {
+          "sku": 106,
+          "name": "Filter coffee",
+          "variant": "Regular",
+          "rupees": 59
+        }
+      ],
+      "remaining_slots": [],
+      "simulation_rupees": 228,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Dev",
+      "lane": 1,
+      "order": 12003,
+      "items": [
+        {
+          "sku": 242,
+          "name": "Masala chips",
+          "variant": "Family",
+          "rupees": 24
+        },
+        {
+          "sku": 166,
+          "name": "Masala tea",
+          "variant": "Regular",
+          "rupees": 62
+        }
+      ],
+      "remaining_slots": [
+        160,
+        428,
+        53
+      ],
+      "simulation_rupees": 86,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Asha",
+      "lane": 3,
+      "order": 12004,
+      "items": [
+        {
+          "sku": 296,
+          "name": "Cashews",
+          "variant": "Regular",
+          "rupees": 21
+        },
+        {
+          "sku": 365,
+          "name": "Honey",
+          "variant": "Mini",
+          "rupees": 33
+        },
+        {
+          "sku": 287,
+          "name": "Papad",
+          "variant": "Family",
+          "rupees": 12
+        }
+      ],
+      "remaining_slots": [
+        436,
+        423
+      ],
+      "simulation_rupees": 66,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    },
+    {
+      "guest": "Ravi",
+      "lane": 2,
+      "order": 12005,
+      "items": [
+        {
+          "sku": 295,
+          "name": "Cashews",
+          "variant": "Mini",
+          "rupees": 20
+        },
+        {
+          "sku": 111,
+          "name": "UHT milk",
+          "variant": "Regular",
+          "rupees": 64
+        },
+        {
+          "sku": 116,
+          "name": "Sugar",
+          "variant": "Regular",
+          "rupees": 12
+        },
+        {
+          "sku": 191,
+          "name": "Badam mix",
+          "variant": "Regular",
+          "rupees": 30
+        }
+      ],
+      "remaining_slots": [
+        86
+      ],
+      "simulation_rupees": 126,
+      "delivered": true,
+      "strict_pass": true,
+      "status": "received"
+    }
+  ]
+}
