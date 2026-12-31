@@ -58,3 +58,26 @@ For a private checkout with access to the original runs, these commands regenera
 .cache/launch/bin/python -m scripts.round_job cafe-r2 --download
 .venv/bin/python -m scripts.report_round cafe-r2
 ```
+
+## Matched café results
+
+Each row uses the same starts within its panel. A clean landing requires a stable cup, correct tray placement, no spills and no clutter contact. Strict scoring adds the original grip, support and release checks. Each camera-aligned controller uses a quadratic map from the measured rim position and task time to 31 joint commands. Only the rows marked **+ ACT** add neural corrections to that map.
+
+### cafe-r2 · Lower approach
+
+**10 matched starts**, seeds 100–109. The target is 100 pairs. 0 additional unmatched attempts are excluded. The first 30, when available, are a subset. Validation used seeds 80–89 and selected a correction multiplier of 0.5.
+
+[Rows](cafe-r2.csv) · [Training metadata, validation and counts](cafe-r2-summary.json)
+
+| Controller · 10 starts | Opposing lift | Clean | Strict |
+|---|---:|---:|---:|
+| Original ACT | 0 | 0 | 0 |
+| Vision heuristic | 10 | 10 | 10 |
+| Reactive with exact rim | 10 | 10 | 10 |
+| Plain oracle | 10 | 10 | 10 |
+| Fitted map | 10 | 10 | 10 |
+| Fitted map **+ ACT** | 10 | 10 | 10 |
+
+Relative to the map alone, ACT gained 0 strict passes and lost 0 on these same starts.
+
+The new systems use depth, calibration, a colored rim and a time-indexed movement fit. Comparing them with the original RGB policy measures all these changes together. The comparison with the map alone isolates the contribution of the ACT correction. The original baselines are archived. These results do not establish performance on hardware or on cups without a marked rim.
