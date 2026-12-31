@@ -47,7 +47,7 @@ def load(get, variant):
     import cv2
     import pyarrow.parquet as pq
 
-    if variant == "overhead":
+    if variant in ("overhead", "smooth"):
         from scripts.refine_overhead import load_high
 
         return fit_map(*load_high())
@@ -170,6 +170,11 @@ def train(ckpt, get, variant):
             pred = predict(net, im[ep, t], obs)
             err = (pred.float() - target).abs().mean(-1)
             loss = (err * (ix < 112)).sum() / (ix < 112).sum() + 0.8 * err[:, 0].mean()
+            if variant == "smooth":
+                # Match changes in the normalized expert correction. Exclude padded ticks.
+                diff = (pred.float() - target).diff(dim=1).abs().mean(-1)
+                valid = ix[:, 1:] < 112
+                loss = loss + 0.5 * (diff * valid).sum() / valid.sum().clamp_min(1)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1)
@@ -300,6 +305,15 @@ def rollout(seed, arm, act, gain):
     return verdict
 
 
+def aligned_mean(history, chunk, t):
+    """Use only predictions of the current tick from the last four observations."""
+    if t == 0:
+        history.clear()
+    history.insert(0, chunk)
+    del history[4:]
+    return np.mean([part[age] for age, part in enumerate(history)], axis=0)
+
+
 def worker():
     ckpt, get = acquire()
     import torch
@@ -312,6 +326,8 @@ def worker():
     with np.load("geometry.npz") as z:
         coeff, scale = z["coeff"], z["scale"]
 
+    history = []
+
     @torch.no_grad()
     def policy(images, state, t, xy, gain):
         output = basis(xy) @ coeff[t]
@@ -319,7 +335,11 @@ def worker():
             imgs = torch.from_numpy(images).cuda()[None]
             x = ((torch.from_numpy(state).cuda() - sm) / ss).clamp(-5, 5)
             obs = torch.cat((x, x.new_tensor([(t / 111 - 0.5) * 3])))[None]
-            delta = predict(net, imgs, obs)[0, 0].cpu().numpy()
+            chunk = predict(net, imgs, obs)[0]
+            if plan["variant"] == "smooth":
+                delta = aligned_mean(history, chunk[:4].cpu().numpy(), t)
+            else:
+                delta = chunk[0].cpu().numpy()
             output += gain * scale[t] * delta.clip(-2, 2)
         return output.reshape(3, 31)
 
@@ -361,8 +381,17 @@ def worker():
     dump(Path("selection.json"), dict(validation=ranks, arm=best, gain=gains[best]))
     upload({"selection.json": "selection.json"}, "Lock gain before test")
     for lo in range(100, 200, 10):
+        # Reserve time for both arms of each evaluation batch.
+        if (
+            plan["variant"] == "smooth"
+            and time.time() - start > plan["minutes"] * 60 - 260
+        ):
+            return
         for arm in (best, "map"):
-            if time.time() - start > plan["minutes"] * 60 - 220:
+            if (
+                plan["variant"] != "smooth"
+                and time.time() - start > plan["minutes"] * 60 - 220
+            ):
                 return
             batch(arm, gains[arm], range(lo, lo + 10))
 

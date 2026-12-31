@@ -27,9 +27,9 @@ The CPU-only v2 patch passed **24/80**, up from 19/80 for v1. Adding a small net
 
 [Methods and limitations](results/cross_load/v2) · [Original starts](results/cross_load/neural_paired.csv) · [Fresh starts](results/cross_load/v2/fresh.csv) · [Frozen network hashes](results/cross_load/net/freeze.json)
 
-[**Fine-tuning log**](results/refinement) · Better early warnings did not improve the carry. On all 100 paired café starts, the fitted movement map scored **75 clean landings and 75 strict passes**. Adding ACT scored **74 on both measures**. Both lifted and settled all 100 cups. Every failure involved clutter contact. The one extra miss with ACT came on start 128, where the audit recorded seven ticks of contact.
+[**Fine-tuning log**](results/refinement) · Better early warnings did not improve the carry. On the lower approach across 100 paired café starts, the fitted movement map scored **75 clean landings and 75 strict passes**. Adding ACT scored **74 on both measures**. Both lifted and settled all 100 cups. Every failure involved clutter contact. The one extra miss with ACT came on start 128, where the audit recorded seven ticks of contact.
 
-**Overhead approach, first 40 pairs.** On the same 40 starts, approaching from above reduced the number of runs with clutter contact from seven to two for the map alone. Clean landings rose from 33 to 38 and strict passes from 33 to 36. With ACT corrections the overhead approach scored 38 clean and 35 strict. The two approaches used different demonstration sets. [View the paired results](results/refinement#matched-café-results).
+**Overhead approach, all 100 pairs.** After refitting on demonstrations that approach the cup from above, the map alone reached **92 clean landings and 87 strict passes**. Clutter contact fell from 25 trials to 8, but 7 trials had a gap in support. Adding ACT gave **93 clean and 86 strict**. It rescued three strict failures and introduced four. Neither version spilled. The two approaches used different demonstration sets, so the gain cannot be attributed to height alone. [Compare the same starts across rounds](results/refinement#where-did-the-failures-move).
 
 ## Three photoreal Cycles worlds
 

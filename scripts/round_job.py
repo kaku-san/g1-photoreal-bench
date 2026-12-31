@@ -98,7 +98,7 @@ def run(args):
             if task == "shock" or n != "act.safetensors":
                 z.write(CACHE / task / n, "prior/" + n)
         if task == "cafe":
-            if args.variant == "overhead":
+            if args.variant in ("overhead", "smooth"):
                 z.write("scripts/refine_overhead.py")
                 manifests = []
                 for seed in range(80):

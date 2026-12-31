@@ -59,9 +59,26 @@ For a private checkout with access to the original runs, these commands regenera
 .venv/bin/python -m scripts.report_round cafe-r2
 ```
 
+## Round 4 protocol · Agree on the next movement
+
+ACT predicts 16 steps at once. Previously the controller kept just the first step and discarded the rest. Here we average up to four predictions **for the same instant**. For example, the command at tick 3 combines the first prediction made at tick 3 with the predictions for tick 3 made at ticks 2, 1 and 0. The history resets at each new start. No future image enters the decision.
+
+We start again from the original ACT checkpoint and the same 63 overhead demonstrations. The training loss now also rewards matching the change in the teacher's correction from one tick to the next, with weight 0.5 and no padding. This tests both changes together. It cannot tell us which change mattered individually. The map-only control stays unchanged. The selection rule and validation starts stay fixed. Evaluation runs in paired batches of ten starts within the prepaid time limit. Compare rounds only on their shared starts.
+
 ## Matched café results
 
 Each row uses the same starts within its panel. A clean landing requires a stable cup, correct tray placement, no spills and no clutter contact. Strict scoring adds the original grip, support and release checks. Each camera-aligned controller uses a quadratic map from the measured rim position and task time to 31 joint commands. Only the rows marked **+ ACT** add neural corrections to that map.
+
+### Where did the failures move?
+
+These counts use the same 100 starts in every round, seeds 100–199. Contact and support columns count trials with at least one such event. They can overlap. The last column compares each controller with its previous round. A gain means a failure became a strict pass. A loss means a pass became a failure.
+
+| Round | Controller | Clutter contact | Support gap | Clean | Strict | Strict gains / losses |
+|---|---|---:|---:|---:|---:|---:|
+| cafe-r2 | Map | 25 | 0 | 75 | 75 | — |
+| cafe-r2 | Map + ACT | 26 | 0 | 74 | 74 | — |
+| cafe-r3 | Map | 8 | 7 | 92 | 87 | 17 / 5 |
+| cafe-r3 | Map + ACT | 7 | 9 | 93 | 86 | 16 / 4 |
 
 ### cafe-r2 · Lower approach
 
@@ -78,7 +95,7 @@ Each row uses the same starts within its panel. A clean landing requires a stabl
 | Fitted map | 100 | 75 | 75 |
 | Fitted map **+ ACT** | 100 | 74 | 74 |
 
-Relative to the map alone, the ACT results included 0 additional wins and 1 additional losses under the strict rule.
+Under the strict rule, ACT rescued 0 starts that the map failed and lost 1 that the map passed.
 
 | Controller · 30 starts | Opposing lift | Clean | Strict |
 |---|---:|---:|---:|
@@ -89,24 +106,24 @@ Relative to the map alone, the ACT results included 0 additional wins and 1 addi
 | Fitted map | 30 | 25 | 25 |
 | Fitted map **+ ACT** | 30 | 24 | 24 |
 
-Relative to the map alone, the ACT results included 0 additional wins and 1 additional losses under the strict rule.
+Under the strict rule, ACT rescued 0 starts that the map failed and lost 1 that the map passed.
 
 ### cafe-r3 · Overhead approach
 
-**40 matched starts**, seeds 100–139. The target is 100 pairs. 10 additional unmatched attempts are excluded. The first 30, when available, are a subset. Validation used seeds 80–89 and selected a correction multiplier of 1.0.
+**100 matched starts**, seeds 100–199. The target is 100 pairs. 0 additional unmatched attempts are excluded. The first 30, when available, are a subset. Validation used seeds 80–89 and selected a correction multiplier of 1.0.
 
 [Rows](cafe-r3.csv) · [Training metadata, validation and counts](cafe-r3-summary.json)
 
-| Controller · 40 starts | Opposing lift | Clean | Strict |
+| Controller · 100 starts | Opposing lift | Clean | Strict |
 |---|---:|---:|---:|
-| Original ACT | 3 | 0 | 0 |
-| Vision heuristic | 40 | 33 | 33 |
-| Reactive with exact rim | 40 | 38 | 37 |
-| Plain oracle | 40 | 31 | 31 |
-| Fitted map | 40 | 38 | 36 |
-| Fitted map **+ ACT** | 40 | 38 | 35 |
+| Original ACT | 7 | 0 | 0 |
+| Vision heuristic | 100 | 75 | 75 |
+| Reactive with exact rim | 100 | 91 | 84 |
+| Plain oracle | 100 | 73 | 73 |
+| Fitted map | 100 | 92 | 87 |
+| Fitted map **+ ACT** | 100 | 93 | 86 |
 
-Relative to the map alone, the ACT results included 1 additional wins and 2 additional losses under the strict rule.
+Under the strict rule, ACT rescued 3 starts that the map failed and lost 4 that the map passed.
 
 | Controller · 30 starts | Opposing lift | Clean | Strict |
 |---|---:|---:|---:|
@@ -117,6 +134,6 @@ Relative to the map alone, the ACT results included 1 additional wins and 2 addi
 | Fitted map | 30 | 28 | 27 |
 | Fitted map **+ ACT** | 30 | 28 | 26 |
 
-Relative to the map alone, the ACT results included 1 additional wins and 2 additional losses under the strict rule.
+Under the strict rule, ACT rescued 1 starts that the map failed and lost 2 that the map passed.
 
 The new systems use depth, calibration, a colored rim and a time-indexed movement fit. Comparing them with the original RGB policy measures all these changes together. The comparison with the map alone isolates the contribution of the ACT correction. The original baselines are archived. These results do not establish performance on hardware or on cups without a marked rim.

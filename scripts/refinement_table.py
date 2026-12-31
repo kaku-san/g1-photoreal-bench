@@ -26,6 +26,7 @@ def update():
         "Each row uses the same starts within its panel. A clean landing requires a stable cup, correct tray placement, no spills and no clutter contact. Strict scoring adds the original grip, support and release checks. Each camera-aligned controller uses a quadratic map from the measured rim position and task time to 31 joint commands. Only the rows marked **+ ACT** add neural corrections to that map.",
         "",
     ]
+    panels = []
     for f in sorted(BASE.glob("cafe-r*-summary.json")):
         o = read(f)
         name = f.name.split("-summary")[0]
@@ -34,11 +35,12 @@ def update():
         rows = list(csv.DictReader(path.open()))
         n = max(map(int, o["matched"]))
         a = o["selection"]["arm"]
-        title = (
-            "Lower approach"
-            if o["fit"]["variant"] == "default"
-            else "Overhead approach"
-        )
+        title = {
+            "default": "Lower approach",
+            "overhead": "Overhead approach",
+            "smooth": "Overhead with temporal averaging",
+        }[o["fit"]["variant"]]
+        panels.append((name, n, a, rows))
         text.extend(
             [
                 f"### {name} · {title}",
@@ -82,10 +84,42 @@ def update():
             text.extend(
                 [
                     "",
-                    f"Relative to the map alone, the ACT results included {len(combined[a] - combined['map'])} additional wins and {len(combined['map'] - combined[a])} additional losses under the strict rule.",
+                    f"Under the strict rule, ACT rescued {len(combined[a] - combined['map'])} starts that the map failed and lost {len(combined['map'] - combined[a])} that the map passed.",
                     "",
                 ]
             )
+    if len(panels) > 1:
+        common = min(n for _, n, _, _ in panels)
+        comparison = [
+            "### Where did the failures move?",
+            "",
+            f"These counts use the same {common} starts in every round, seeds 100–{99 + common}. Contact and support columns count trials with at least one such event. They can overlap. The last column compares each controller with its previous round. A gain means a failure became a strict pass. A loss means a pass became a failure.",
+            "",
+            "| Round | Controller | Clutter contact | Support gap | Clean | Strict | Strict gains / losses |",
+            "|---|---|---:|---:|---:|---:|---:|",
+        ]
+        previous = {}
+        for name, _, arm, data in panels:
+            for mode, label in (("map", "Map"), (arm, "Map + ACT")):
+                subset = {
+                    int(r["seed"]): r
+                    for r in data
+                    if r["mode"] == mode and 100 <= int(r["seed"]) < 100 + common
+                }
+                assert len(subset) == common
+                passed = {i for i, r in subset.items() if r["strict"] == "True"}
+                change = "—"
+                if label in previous:
+                    old = previous[label]
+                    change = f"{len(passed - old)} / {len(old - passed)}"
+                previous[label] = passed
+                contact = sum(int(r["collision_steps"]) > 0 for r in subset.values())
+                gap = sum(int(r["unsupported_steps"]) > 0 for r in subset.values())
+                clean = sum(r["clean_landing"] == "True" for r in subset.values())
+                comparison.append(
+                    f"| {name} | {label} | {contact} | {gap} | {clean} | {len(passed)} | {change} |"
+                )
+        text[4:4] = comparison + [""]
     text.extend(
         [
             "The new systems use depth, calibration, a colored rim and a time-indexed movement fit. Comparing them with the original RGB policy measures all these changes together. The comparison with the map alone isolates the contribution of the ACT correction. The original baselines are archived. These results do not establish performance on hardware or on cups without a marked rim.",
