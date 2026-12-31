@@ -2,11 +2,13 @@
 
 ## [Cross-Embodiment Loaded · Can four humanoids keep hold of a shifting load?](results/cross_load)
 
-[![Booster K1, Unitree G1, Booster T1 and Unitree H1-2 carrying free cartons in four recorded simulations](gallery/cross-load-lineup.png)](results/cross_load)
+[![Booster K1, Unitree G1, Booster T1 and Unitree H1-2 carrying free cartons in four recorded simulations](gallery/cross-load-lineup.png)](gallery/cross-load-lineup.mp4)
+
+[**Watch the four-robot lineup**](gallery/cross-load-lineup.mp4) · [Inspect the 5 ms gap](gallery/cross-load-gap.png) · [Read the follow-up](results/cross_load/v2)
 
 **All four kept their cartons. All four failed this trial.** On seed 300, each lost opposing palm force for at least one 5 ms physics step. A 30 fps film can hide that gap.
 
-A 5,600-byte feedback patch took a CPU-only controller from **0 to 19 strict passes in 80 matched loaded starts** with a bounded rail. The robots avoided a drop in **58 of 80** trials. The held-out Booster T1 dropped none and passed just **4 of 20**. Nine K1 runs failed the upright check. The original controller tracked the motion empty-handed and had no dedicated grip feedback.
+In the original experiment, a 5,600-byte feedback patch took a CPU-only controller from **0 to 19 strict passes in 80 matched loaded starts** with a bounded rail. The robots avoided a drop in **58 of 80** trials. The held-out Booster T1 dropped none and passed just **4 of 20**. Nine K1 runs failed the upright check. The original controller tracked the motion empty-handed and had no dedicated grip feedback.
 
 [![Same H1-2, seed 306 and sliding payload. The stock tracker dropped it and the patched controller completed the turn.](gallery/cross-load-compare.png)](gallery/cross-load-wire.png)
 
@@ -14,6 +16,14 @@ This is the **only** strict sliding pass with the bounded rail. The H1-2 carried
 
 [**Results and limitations**](results/cross_load) · [Matched chart](gallery/cross-load-bounded.svg) · [Physics overlay](gallery/cross-load-wire.png) · [Frozen patch](worlds/cross_load/residual.py) · [380 recordings and scores](results/cross_load#data) · [Render the film](batch_cross_load.sh)
 
+
+### Does a learned warning improve the carry?
+
+[![Strict passes on 80 new loaded starts](gallery/cross-load-four-way.png)](results/cross_load/v2)
+
+The CPU-only v2 patch passed **24/80**, up from 19/80 for v1. Adding a small network trained to predict grip loss brought the score to 21/80. All 24 v2 passes were rigid cartons. On the 40 sliding starts, v2 avoided 30 drops but passed none. All controllers passed the 40 empty checks. The films above show the original v1 trials.
+
+[Methods and limitations](results/cross_load/v2) · [Original starts](results/cross_load/neural_paired.csv) · [Fresh starts](results/cross_load/v2/fresh.csv) · [Frozen network hashes](results/cross_load/net/freeze.json)
 
 ## Three photoreal Cycles worlds
 

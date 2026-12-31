@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img"><title>Which controller kept its grip?</title>
+<rect x="0" y="0" width="1600" height="900" fill="#091822"/>
+<text x="70" y="68" font-family="Menlo,monospace" fill="#77f7cf" font-size="22" font-weight="600" text-anchor="start">G1-WORLDBENCH   /   CROSS-EMBODIMENT LOADED     /     SIMULATION</text>
+<text x="70" y="157" font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9fa" font-size="65" font-weight="650" text-anchor="start">Which controller kept its grip?</text>
+<text x="72" y="218" font-family="Helvetica Neue,Arial,sans-serif" fill="#b8cbd3" font-size="30" font-weight="400" text-anchor="start">Strict passes on the same 80 new starts. Every successful carry had a rigid load.</text>
+<text x="72" y="308" font-family="Menlo,monospace" fill="#b8cbd3" font-size="21" font-weight="500" text-anchor="start">CONTROLLER</text>
+<text x="498" y="308" font-family="Menlo,monospace" fill="#b8cbd3" font-size="21" font-weight="500" text-anchor="start">STRICT PASSES   /   80</text>
+<text x="1180" y="308" font-family="Menlo,monospace" fill="#b8cbd3" font-size="21" font-weight="500" text-anchor="start">RIGID  /40</text>
+<text x="1370" y="308" font-family="Menlo,monospace" fill="#b8cbd3" font-size="21" font-weight="500" text-anchor="start">SLIDING  /40</text>
+<rect x="72" y="332" width="1456" height="1" fill="#28404e"/>
+<text x="72" y="393" font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9fa" font-size="32" font-weight="550" text-anchor="start">Original CBWBT</text>
+<rect x="500" y="369" width="516" height="22" fill="#28404e"/>
+<rect x="500" y="369" width="0.0" height="22" fill="#f5f9fa"/>
+<text x="1052" y="393" font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9fa" font-size="36" font-weight="700" text-anchor="start">0</text>
+<text x="1232" y="393" font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9fa" font-size="31" font-weight="500" text-anchor="middle">0</text>
+<text x="1442" y="393" font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9fa" font-size="31" font-weight="500" text-anchor="middle">0</text>
+<rect x="72" y="430" width="1456" height="1" fill="#28404e"/>
+<text x="72" y="491" font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9fa" font-size="32" font-weight="550" text-anchor="start">Grip feedback · v1</text>
+<rect x="500" y="467" width="516" height="22" fill="#28404e"/>
+<rect x="500" y="467" width="122.55" height="22" fill="#f5f9fa"/>
+<text x="1052" y="491" font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9fa" font-size="36" font-weight="700" text-anchor="start">19</text>
+<text x="1232" y="491" font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9fa" font-size="31" font-weight="500" text-anchor="middle">19</text>
+<text x="1442" y="491" font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9fa" font-size="31" font-weight="500" text-anchor="middle">0</text>
+<rect x="72" y="528" width="1456" height="1" fill="#28404e"/>
+<text x="72" y="589" font-family="Helvetica Neue,Arial,sans-serif" fill="#77f7cf" font-size="32" font-weight="550" text-anchor="start">Shock response · v2</text>
+<rect x="500" y="565" width="516" height="22" fill="#28404e"/>
+<rect x="500" y="565" width="154.8" height="22" fill="#77f7cf"/>
+<text x="1052" y="589" font-family="Helvetica Neue,Arial,sans-serif" fill="#77f7cf" font-size="36" font-weight="700" text-anchor="start">24</text>
+<text x="1232" y="589" font-family="Helvetica Neue,Arial,sans-serif" fill="#77f7cf" font-size="31" font-weight="500" text-anchor="middle">24</text>
+<text x="1442" y="589" font-family="Helvetica Neue,Arial,sans-serif" fill="#77f7cf" font-size="31" font-weight="500" text-anchor="middle">0</text>
+<rect x="72" y="626" width="1456" height="1" fill="#28404e"/>
+<text x="72" y="687" font-family="Helvetica Neue,Arial,sans-serif" fill="#ffbf55" font-size="32" font-weight="550" text-anchor="start">v2 + learned warning</text>
+<rect x="500" y="663" width="516" height="22" fill="#28404e"/>
+<rect x="500" y="663" width="135.45" height="22" fill="#ffbf55"/>
+<text x="1052" y="687" font-family="Helvetica Neue,Arial,sans-serif" fill="#ffbf55" font-size="36" font-weight="700" text-anchor="start">21</text>
+<text x="1232" y="687" font-family="Helvetica Neue,Arial,sans-serif" fill="#ffbf55" font-size="31" font-weight="500" text-anchor="middle">21</text>
+<text x="1442" y="687" font-family="Helvetica Neue,Arial,sans-serif" fill="#ffbf55" font-size="31" font-weight="500" text-anchor="middle">0</text>
+<rect x="72" y="716" width="1456" height="1" fill="#28404e"/>
+<text x="72" y="776" font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9fa" font-size="28" font-weight="400" text-anchor="start">Four robots × ten starts × two load types. T1 excluded from training and tuning.</text>
+<text x="72" y="836" font-family="Menlo,monospace" fill="#b8cbd3" font-size="23" font-weight="400" text-anchor="start">Seeds 600–609   /   ±70 mm rail   /   Continuous grip checked every 5 ms   /   b57d88e</text>
+</svg>

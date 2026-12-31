@@ -206,8 +206,11 @@ def main():
     ap.add_argument("--frames", type=Path, default=Path("frames/cross-bounded"))
     ap.add_argument("--film", action="store_true")
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--shot", choices=list(SHOTS))
     a = ap.parse_args()
     for idx, shot in enumerate(SHOTS):
+        if a.shot and a.shot != shot:
+            continue
         out = a.frames / "composed"
         out.mkdir(exist_ok=True)
         frames = range(192) if a.film else (STILLS[shot],)
