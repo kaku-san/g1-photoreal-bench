@@ -1,0 +1,32 @@
+{
+  "gains": 39,
+  "losses": 0,
+  "difference_pp": 43.333,
+  "ci95_pp": [
+    36.667,
+    50.0
+  ],
+  "p": 3.637978807091713e-12,
+  "original": {
+    "clean": 19,
+    "median_range_mm": 156.62373737690527,
+    "max_range_mm": 157.85709347193017,
+    "gaps": 71,
+    "by_kind": {
+      "sliding": 0,
+      "soft_fill": 19,
+      "combination": 0
+    }
+  },
+  "damped": {
+    "clean": 58,
+    "median_range_mm": 0.0798628475484444,
+    "max_range_mm": 0.4982982313189347,
+    "gaps": 32,
+    "by_kind": {
+      "sliding": 28,
+      "soft_fill": 30,
+      "combination": 0
+    }
+  }
+}

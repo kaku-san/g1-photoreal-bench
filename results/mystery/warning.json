@@ -1,0 +1,42 @@
+{
+  "cutoff_tick": 1590,
+  "excluded_early": 60,
+  "training": 80,
+  "evaluation": 40,
+  "train_events": 27,
+  "test_events": 16,
+  "models": {
+    "constant": {
+      "rate": 0.3375,
+      "brier": 0.24391,
+      "auc": 0.5,
+      "alerts": 0,
+      "true_alerts": 0
+    },
+    "load": {
+      "intercept": -2.64550718,
+      "coef": {
+        "total_load": 0.08828871
+      },
+      "brier": 0.23727,
+      "auc": 0.60156,
+      "alerts": 14,
+      "true_alerts": 7
+    },
+    "wrists": {
+      "intercept": 0.43943941,
+      "coef": {
+        "total_load": -0.05317781,
+        "load_variation": 0.14098863,
+        "imbalance": -2.94717623,
+        "imbalance_variation": -329.90138868,
+        "min_pressure": 0.21623448,
+        "pressure_variation": -2.13085631
+      },
+      "brier": 0.2499,
+      "auc": 0.6276,
+      "alerts": 16,
+      "true_alerts": 7
+    }
+  }
+}

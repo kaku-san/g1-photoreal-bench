@@ -1,4 +1,5 @@
 """Verify paired inputs, pre-intervention states, and current source provenance."""
+import hashlib
 import json
 from pathlib import Path
 
@@ -28,6 +29,12 @@ def compare(seed):
             new = sha(src)
             assert m['sources'][src] == (old if seed <= 208 else new)
             assert n['sources'][src] == (old if seed < 208 else new)
+        elif src == 'core/audit.py':
+            # The historical runner predates the one-word mystery registration.
+            # Require byte-for-byte equality after reversing only that addition.
+            legacy = Path(src).read_bytes().replace(b"'server_rack','mystery')",b"'server_rack')")
+            assert m['sources'][src] == n['sources'][src]
+            assert m['sources'][src] in (sha(src),hashlib.sha256(legacy).hexdigest())
         else:
             assert m['sources'][src] == n['sources'][src] == sha(src), src
     assert n['driver_sha256'] == sha('scripts/discovery.py')
