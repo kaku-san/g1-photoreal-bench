@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 615" role="img" aria-labelledby="t d"><title id="t">What each change added</title><desc id="d">Paired percentage point changes in clean transfers. Lines show within-family bootstrap intervals. Positive values favor the new method.</desc>
+<rect x="0" y="0" width="1280" height="615" fill="#091522" rx="0"/>
+<text x="44" y="47" fill="#85f3ce" font-family="monospace" font-size="18" font-weight="700" text-anchor="start">G1-WORLDBENCH   /   02     PAIRED DIFFERENCES</text>
+<text x="44" y="103" fill="#f4f5ed" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start">Which changes actually helped?</text>
+<text x="44" y="147" fill="#adbed1" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start">Each pair faced identical cartons. A gain turns a failure into a clean transfer. A loss does the reverse.</text>
+<text x="44" y="203" fill="#adbed1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="start">Change</text>
+<text x="361" y="203" fill="#adbed1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle">Gains</text>
+<text x="456" y="203" fill="#adbed1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle">Losses</text>
+<text x="583" y="203" fill="#adbed1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle">Net</text>
+<text x="710" y="203" fill="#adbed1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle">−11 pp</text>
+<text x="881" y="203" fill="#adbed1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle">0</text>
+<text x="1052" y="203" fill="#adbed1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle">+11 pp</text>
+<text x="1169" y="203" fill="#adbed1" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle">Adj. p</text>
+<rect x="881" y="218" width="2" height="268" fill="#adbed1" rx="0"/>
+<text x="44" y="256" fill="#f4f5ed" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" text-anchor="start">Live load vs standard</text>
+<text x="361" y="256" fill="#85f3ce" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">78</text>
+<text x="456" y="256" fill="#ff8d77" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">94</text>
+<text x="583" y="256" fill="#f4f5ed" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">-1.6 pp</text>
+<text x="1169" y="256" fill="#f4f5ed" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">0.438</text>
+<rect x="825.04" y="247" width="63.73000000000002" height="4" fill="#ff8d77" rx="0"/>
+<rect x="824.04" y="241" width="2" height="16" fill="#ff8d77" rx="0"/>
+<rect x="887.77" y="241" width="2" height="16" fill="#ff8d77" rx="0"/>
+<rect x="848.13" y="241" width="16" height="16" fill="#ff8d77" rx="8"/>
+<text x="44" y="310" fill="#f4f5ed" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" text-anchor="start">Live load vs stronger</text>
+<text x="361" y="310" fill="#85f3ce" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">21</text>
+<text x="456" y="310" fill="#ff8d77" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">60</text>
+<text x="583" y="310" fill="#f4f5ed" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">-3.9 pp</text>
+<text x="1169" y="310" fill="#f4f5ed" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">&lt;0.001</text>
+<rect x="795.5" y="301" width="49.75" height="4" fill="#ff8d77" rx="0"/>
+<rect x="794.5" y="295" width="2" height="16" fill="#ff8d77" rx="0"/>
+<rect x="844.25" y="295" width="2" height="16" fill="#ff8d77" rx="0"/>
+<rect x="812.37" y="295" width="16" height="16" fill="#ff8d77" rx="8"/>
+<text x="44" y="364" fill="#f4f5ed" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" text-anchor="start">Short lift vs live load</text>
+<text x="361" y="364" fill="#85f3ce" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">91</text>
+<text x="456" y="364" fill="#ff8d77" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">8</text>
+<text x="583" y="364" fill="#f4f5ed" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">+8.3 pp</text>
+<text x="1169" y="364" fill="#f4f5ed" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">&lt;0.001</text>
+<rect x="983.6" y="355" width="52.85000000000002" height="4" fill="#85f3ce" rx="0"/>
+<rect x="982.6" y="349" width="2" height="16" fill="#85f3ce" rx="0"/>
+<rect x="1035.45" y="349" width="2" height="16" fill="#85f3ce" rx="0"/>
+<rect x="1002.03" y="349" width="16" height="16" fill="#85f3ce" rx="8"/>
+<text x="44" y="418" fill="#f4f5ed" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" text-anchor="start">Estimate vs short lift</text>
+<text x="361" y="418" fill="#85f3ce" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">1</text>
+<text x="456" y="418" fill="#ff8d77" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">5</text>
+<text x="583" y="418" fill="#f4f5ed" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">-0.4 pp</text>
+<text x="1169" y="418" fill="#f4f5ed" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">0.438</text>
+<rect x="867.01" y="409" width="13.990000000000009" height="4" fill="#ff8d77" rx="0"/>
+<rect x="866.01" y="403" width="2" height="16" fill="#ff8d77" rx="0"/>
+<rect x="880.0" y="403" width="2" height="16" fill="#ff8d77" rx="0"/>
+<rect x="866.78" y="403" width="16" height="16" fill="#ff8d77" rx="8"/>
+<text x="44" y="472" fill="#f4f5ed" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" text-anchor="start">Reflex vs estimate</text>
+<text x="361" y="472" fill="#85f3ce" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">0</text>
+<text x="456" y="472" fill="#ff8d77" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">10</text>
+<text x="583" y="472" fill="#f4f5ed" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">-1.0 pp</text>
+<text x="1169" y="472" fill="#f4f5ed" font-family="monospace" font-size="20" font-weight="600" text-anchor="middle">0.006</text>
+<rect x="856.13" y="463" width="18.649999999999977" height="4" fill="#ff8d77" rx="0"/>
+<rect x="855.13" y="457" width="2" height="16" fill="#ff8d77" rx="0"/>
+<rect x="873.78" y="457" width="2" height="16" fill="#ff8d77" rx="0"/>
+<rect x="857.45" y="457" width="16" height="16" fill="#ff8d77" rx="8"/>
+<rect x="44" y="506" width="1192" height="1" fill="#345062" rx="0"/>
+<text x="44" y="547" fill="#f4f5ed" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Dots show the difference in percentage points (pp). Lines show 95% paired bootstrap intervals.</text>
+<text x="44" y="582" fill="#adbed1" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Right of zero favors the first strategy. Exact two-sided tests use the Holm correction for five comparisons.</text>
+</svg>

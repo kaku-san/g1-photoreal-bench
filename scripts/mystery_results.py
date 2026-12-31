@@ -51,6 +51,14 @@ def validate(rows, seeds=SEEDS):
         for field in ["sha256", "meta_sha256", "pre_estimate_sha256", "state0"]:
             assert re.fullmatch("[0-9a-f]{64}", r[field])
         assert (r["mass_estimate_kg"] is not None) == (r["mode"] in MODES[3:])
+        if r["mass_estimate_kg"] is not None:
+            assert (
+                abs(abs(r["mass_estimate_kg"] - r["mass_kg"]) - r["mass_error_kg"])
+                < 1e-10
+            )
+        if r["mode"] in ("probe", "recover"):
+            val = 5 * (r["mass_estimate_kg"] - 2.2) + 4 * abs(r["estimated_imbalance"])
+            assert abs(max(-3, min(6, val)) - r["probe_request_N"]) < 1e-10
         if r["first_response_s"] is not None:
             assert r["mode"] == "recover"
         assert all(np.isfinite(v) for v in r.values() if isinstance(v, float))
@@ -75,8 +83,10 @@ def ingest(folder):
     archives = {}
     for first in (10000, 10500):
         stem = f"mystery-{REV[:8]}-{first}"
+        readings = json.loads((folder / (stem + ".wrist.json")).read_text())
         blocks = json.loads((folder / (stem + ".json")).read_text())
         assert set(map(int, blocks)) == set(range(first, first + 500))
+        assert set(blocks) == set(readings)
         for seed, b in sorted(blocks.items()):
             assert b["commit"] == REV and b["source"] == SOURCE
             assert all(r["seed"] == int(seed) for r in b["runs"])
@@ -85,7 +95,23 @@ def ingest(folder):
             )
             assert b["sha256"] == a["sha256"]
             a["seeds"].append(int(seed))
-            rows.extend(b["runs"])
+            # Recover the filter state used by command(), one tick earlier
+            # than the original post-update logging window. The digest links
+            # the challenge to the independently checked raw trace.
+            obs = readings[seed]
+            assert obs["sha256"] == next(
+                r["sha256"] for r in b["runs"] if r["mode"] == "probe"
+            )
+            for r in b["runs"]:
+                r["post_filter_mass_kg"] = r["mass_estimate_kg"]
+                r["estimated_imbalance"] = r["probe_request_N"] = None
+                if r["mode"] in MODES[3:]:
+                    r["mass_estimate_kg"] = obs["estimate"]
+                    r["mass_error_kg"] = abs(obs["estimate"] - r["mass_kg"])
+                    r["estimated_imbalance"] = obs["imbalance"]
+                    if r["mode"] != "dwell":
+                        r["probe_request_N"] = obs["request"]
+                rows.append(r)
     index = validate(rows)
     with (OUT / "trials.csv").open("w", newline="") as f:
         w = csv.DictWriter(
@@ -154,7 +180,7 @@ def summarize(index):
     for m in MODES:
         group = [index[s, m] for s in SEEDS]
 
-        def col(k):
+        def col(k, group=group):
             return np.asarray([r[k] for r in group])
 
         flags[m] = col("clean").astype(np.int8)

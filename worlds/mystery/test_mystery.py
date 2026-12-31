@@ -98,6 +98,17 @@ class Recordings(unittest.TestCase):
         self.assertTrue(score(FIX / "2003" / "damped")["clean"])
         self.assertEqual(score(FIX / "2003" / "original")["unsupported_steps"], 6)
 
+    def test_pre_update_window(self):
+        p = FIX / "10521" / "dwell"
+        r = score(p)
+        with np.load(p / "trajectories.npz") as data:
+            signals = data["telemetry"]
+            before = np.median(signals[1529:1667, :2], axis=0).sum() / 9.81
+            after = np.median(signals[1530:1668, :2], axis=0).sum() / 9.81
+        self.assertNotAlmostEqual(before, after)
+        self.assertAlmostEqual(r["mass_estimate_kg"], before)
+        self.assertAlmostEqual(r["post_filter_mass_kg"], after)
+
     def test_wrong_seed_and_truncated_trace(self):
         meta = copy.deepcopy(self.meta)
         meta["spec"]["mass"] += 0.01

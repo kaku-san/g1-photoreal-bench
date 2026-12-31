@@ -68,9 +68,17 @@ def audit_trial(a, meta):
     trace = a["telemetry"]
     assert trace.shape == (5022, 6) and np.isfinite(trace).all()
     applies = meta["mode"] in ("dwell", "probe", "recover")
-    estimated = (
-        float(np.median(trace[1530:1668, :2], axis=0).sum() / 9.81) if applies else None
-    )
+    # The policy reads the previous tick before updating the filter. Retain
+    # the old post-update diagnostic separately for the archived scorecards.
+    estimated = imbalance = request = post = None
+    if applies:
+        post = float(np.median(trace[1530:1668, :2], axis=0).sum() / 9.81)
+        v = np.median(trace[1529:1667, :2], axis=0)
+        estimated = float(v.sum() / 9.81)
+        imbalance = float((v[0] - v[1]) / max(1.0, v.sum()))
+        if meta["mode"] != "dwell":
+            request = float(np.clip(5 * (estimated - 2.2) + 4 * abs(imbalance), -3, 6))
+            assert abs(request - trace[1668, 4]) < 1e-12
     alarm = np.flatnonzero(trace[:, 5] > 0)
     excess = peak > spec["force_limit"]
     # Distinguish transient tilt recovery from a strict, continuous-support pass.
@@ -86,6 +94,9 @@ def audit_trial(a, meta):
         over_force=bool(excess),
         load_travel_mm=float(np.ptp(slide) * 1000),
         mass_estimate_kg=estimated,
+        post_filter_mass_kg=post,
+        estimated_imbalance=imbalance,
+        probe_request_N=request,
         mass_error_kg=abs(estimated - spec["mass"]) if applies else None,
         probe_height_mm=float((cart[1668, 2] - cart[0, 2]) * 1000) if applies else None,
         first_response_s=float(alarm[0] / 600) if len(alarm) else None,

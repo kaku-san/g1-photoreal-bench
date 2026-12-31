@@ -1,5 +1,19 @@
 # G1-WorldBench
 
+## Can a humanoid feel what is inside a box?
+
+**6,300 new simulations.** The G1 lifted identical-looking cartons with different weights, surfaces and moving contents. A short first lift improved clean transfers from **449 to 532 out of 1,000**. Using the estimated weight to adjust grip yielded 528. The extra motion helped more than the estimate.
+
+The hardest cases needed two changes. Grippier hands alone put 30 of 30 heavy, slippery boxes on the shelf, yet every run briefly lost support. Restraining the contents as well produced **28 clean transfers** on those same 30 starts.
+
+[**Read the study and charts**](results/mystery) · [Paired replay](gallery/mystery.mp4) · [Public recordings](showcase/mystery) · [All six controllers](results/mystery/trials.csv) · [Check the results](results/mystery#reproduce)
+
+[![Four combinations of palm friction and cargo restraint on 30 fresh cartons](gallery/mystery-packing.svg)](results/mystery)
+
+These are simulated, standing transfers using wrist feedback. The earlier Astra study below uses a different task mix and evaluation protocol.
+
+## Original benchmark · three tasks
+
 **The box landed on the shelf in all ten supervised trials. Only three passed.** In the other seven, the robot briefly lost the required two-sided grip. The shortest gap lasted one physics step, about 1.7 milliseconds. You can miss it even in slow motion.
 
 [**Watch the 30-second film**](gallery/worldbench-flagship.mp4) · [Run it yourself](REPRODUCE.md) · [All scores](results/worldbench_leaderboard.csv) · [Five downloadable recordings](showcase) · [Original café study](V1.md)
