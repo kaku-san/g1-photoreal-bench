@@ -11,3 +11,4 @@ frames/
 !gallery/*.mp4
 gallery/*1080*.mp4
 .DS_Store
+.ruff_cache/

@@ -1,0 +1,143 @@
+[
+  {
+    "seed": 2,
+    "obs": {
+      "t": 3.2,
+      "wait": 9.0,
+      "phase": "Observe",
+      "base_mm": [
+        405.64,
+        -257.02,
+        799.68
+      ],
+      "wrist_mm": [
+        297.59,
+        -423.97,
+        927.7
+      ],
+      "velocity_mm_s": [
+        -24.67,
+        -2.44,
+        -1.56
+      ]
+    },
+    "action": {
+      "seat": 0.011,
+      "pace": 1.1
+    },
+    "decision": {
+      "tick": 335,
+      "wall_s": 5.667966165987309,
+      "applied": {
+        "seat": 0.011,
+        "pace": 1.1
+      }
+    },
+    "sim_s": 5.583333333333333,
+    "summary": "Comparable lateral speed near 25 mm/s in either direction warrants a 1.10 s carry. The 11 mm lowering allows 2 mm beyond the estimated upper release gap.",
+    "results": {
+      "verified": true,
+      "clock_time": 14.6,
+      "wall_time": 30.15817704098299,
+      "max_lateness_ms": 15558.18,
+      "beads_spilled": 0,
+      "release": true,
+      "peak_mm": 91.89,
+      "peak_tilt_deg": 1.76
+    }
+  },
+  {
+    "seed": 4,
+    "obs": {
+      "t": 1.4,
+      "wait": 9.0,
+      "phase": "Observe",
+      "base_mm": [
+        440.66,
+        -247.54,
+        799.67
+      ],
+      "wrist_mm": [
+        330.66,
+        -414.62,
+        927.56
+      ],
+      "velocity_mm_s": [
+        24.76,
+        2.03,
+        -1.91
+      ]
+    },
+    "action": {
+      "seat": 0.011,
+      "pace": 1.1
+    },
+    "decision": {
+      "tick": 167,
+      "wall_s": 4.713544459023979,
+      "applied": {
+        "seat": 0.011,
+        "pace": 1.1
+      }
+    },
+    "sim_s": 2.783333333333333,
+    "summary": "Comparable lateral speed near 25 mm/s in either direction warrants a 1.10 s carry. The 11 mm lowering allows 2 mm beyond the estimated upper release gap.",
+    "results": {
+      "verified": true,
+      "clock_time": 14.6,
+      "wall_time": 40.983787334000226,
+      "max_lateness_ms": 26383.79,
+      "beads_spilled": 0,
+      "release": true,
+      "peak_mm": 91.49,
+      "peak_tilt_deg": 1.95
+    }
+  },
+  {
+    "seed": 6,
+    "obs": {
+      "t": 1.3,
+      "wait": 9.0,
+      "phase": "Observe",
+      "base_mm": [
+        421.85,
+        -254.86,
+        799.68
+      ],
+      "wrist_mm": [
+        311.78,
+        -421.94,
+        927.57
+      ],
+      "velocity_mm_s": [
+        21.76,
+        -1.69,
+        1.47
+      ]
+    },
+    "action": {
+      "seat": 0.01,
+      "pace": 1.06
+    },
+    "decision": {
+      "tick": 175,
+      "wall_s": 4.654774833004922,
+      "applied": {
+        "seat": 0.01,
+        "pace": 1.06
+      }
+    },
+    "sim_s": 2.9166666666666665,
+    "summary": "With lateral speed near 22 mm/s and the same base height, use a slightly shorter 1.06 s carry and 10 mm lowering, 1 mm beyond the estimated upper release gap.",
+    "results": {
+      "verified": true,
+      "clock_time": 14.6,
+      "wall_time": 52.69739879100234,
+      "max_lateness_ms": 38097.4,
+      "beads_spilled": 0,
+      "release": true,
+      "peak_mm": 91.68,
+      "peak_tilt_deg": 1.91
+    }
+  }
+]

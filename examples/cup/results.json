@@ -1,0 +1,41 @@
+{
+  "kind": "coffee",
+  "seed": 0,
+  "moving": true,
+  "offset_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "controller": {
+    "x": 0.109,
+    "y": 0.052,
+    "rim": 0.023,
+    "thumb": -0.12,
+    "bend": -0.96,
+    "curl": 1.04,
+    "tip": 0.87,
+    "pace": 1.0,
+    "lift": 0.087,
+    "seat": 0.011
+  },
+  "grasped": true,
+  "lifted": true,
+  "peak_mm": 91.39,
+  "peak_tilt_deg": 1.77,
+  "cup_upright": true,
+  "beads_spilled": 0,
+  "beads": 28,
+  "clock_time": 5.6,
+  "wall_time": 5.299347249994753,
+  "stable_checks": 29,
+  "clean_transfer": true,
+  "early_loss": false,
+  "release": true,
+  "retouch": false,
+  "verified": true,
+  "realtime": false,
+  "max_lateness_ms": null,
+  "live": false,
+  "decisions": []
+}

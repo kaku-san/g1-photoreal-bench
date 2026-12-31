@@ -1,0 +1,134 @@
+[
+  {
+    "seed": 2,
+    "obs": {
+      "t": 14.6,
+      "wait": 9,
+      "phase": "Clear",
+      "base_mm": [
+        367.35,
+        -26.34,
+        799.69
+      ],
+      "wrist_mm": [
+        263,
+        -193,
+        849
+      ],
+      "velocity_mm_s": [
+        -6.34,
+        4.44,
+        -2.82
+      ]
+    },
+    "action": null,
+    "decisions": [],
+    "summary": "First read returned Clear. No action submitted. Default controller only.",
+    "results": {
+      "verified": true,
+      "clock_time": 14.6,
+      "wall_time": 65.95445620900136,
+      "max_lateness_ms": 51609.32,
+      "beads_spilled": 0,
+      "release": true,
+      "peak_mm": 94.29,
+      "peak_tilt_deg": 3.15
+    }
+  },
+  {
+    "seed": 4,
+    "obs": {
+      "t": 2.1,
+      "wait": 9,
+      "phase": "Observe",
+      "base_mm": [
+        448.12,
+        -247.6,
+        799.68
+      ],
+      "wrist_mm": [
+        339.09,
+        -414.64,
+        927.63
+      ],
+      "velocity_mm_s": [
+        0.36,
+        7.37,
+        -2.93
+      ]
+    },
+    "action": {
+      "seat": 0.011,
+      "pace": 1.02
+    },
+    "decisions": [
+      {
+        "tick": 256,
+        "wall_s": 4.473287792003248,
+        "applied": {
+          "seat": 0.011,
+          "pace": 1.02
+        }
+      }
+    ],
+    "summary": "Low horizontal speed near 7 mm/s supports a near-default carry time. Use 11 mm lowering for release clearance.",
+    "results": {
+      "verified": true,
+      "clock_time": 14.6,
+      "wall_time": 17.88767608301714,
+      "max_lateness_ms": 3287.68,
+      "beads_spilled": 0,
+      "release": true,
+      "peak_mm": 93.58,
+      "peak_tilt_deg": 2.64
+    }
+  },
+  {
+    "seed": 6,
+    "obs": {
+      "t": 0.2,
+      "wait": 9,
+      "phase": "Observe",
+      "base_mm": [
+        378.69,
+        -254.89,
+        799.68
+      ],
+      "wrist_mm": [
+        268.01,
+        -422.02,
+        927.59
+      ],
+      "velocity_mm_s": [
+        35.42,
+        -6.42,
+        7.44
+      ]
+    },
+    "action": {
+      "seat": 0.011,
+      "pace": 1.14
+    },
+    "decisions": [
+      {
+        "tick": 112,
+        "wall_s": 3.1385202500096057,
+        "applied": {
+          "seat": 0.011,
+          "pace": 1.14
+        }
+      }
+    ],
+    "summary": "Horizontal speed near 36 mm/s suggests a longer carry for smooth handling. Retain 11 mm lowering for release clearance.",
+    "results": {
+      "verified": true,
+      "clock_time": 14.6,
+      "wall_time": 23.84079141699476,
+      "max_lateness_ms": 9326.66,
+      "beads_spilled": 0,
+      "release": true,
+      "peak_mm": 93.55,
+      "peak_tilt_deg": 2.04
+    }
+  }
+]

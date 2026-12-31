@@ -1,0 +1,41 @@
+{
+  "kind": "bottle",
+  "seed": 0,
+  "moving": true,
+  "offset_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "controller": {
+    "x": 0.11,
+    "y": 0.047,
+    "rim": 0.078,
+    "thumb": -0.17,
+    "bend": -0.96,
+    "curl": 1.16,
+    "tip": 0.87,
+    "pace": 1.0,
+    "lift": 0.087,
+    "seat": 0.002
+  },
+  "grasped": true,
+  "lifted": true,
+  "peak_mm": 85.27,
+  "peak_tilt_deg": 2.41,
+  "cup_upright": null,
+  "beads_spilled": 0,
+  "beads": 0,
+  "clock_time": 5.6,
+  "wall_time": 0.4424769170000218,
+  "stable_checks": 29,
+  "clean_transfer": true,
+  "early_loss": false,
+  "release": true,
+  "retouch": false,
+  "verified": true,
+  "realtime": false,
+  "max_lateness_ms": null,
+  "live": false,
+  "decisions": []
+}

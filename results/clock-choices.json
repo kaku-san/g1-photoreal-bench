@@ -1,0 +1,140 @@
+[
+  {
+    "seed": 2,
+    "obs": {
+      "t": 1.3,
+      "wait": 9,
+      "phase": "Observe",
+      "base_mm": [
+        402.9,
+        -256.86,
+        799.68
+      ],
+      "wrist_mm": [
+        292.78,
+        -423.95,
+        927.56
+      ],
+      "velocity_mm_s": [
+        18.74,
+        4.85,
+        6.32
+      ]
+    },
+    "action": {
+      "seat": 0.011,
+      "pace": 1.06
+    },
+    "decision": {
+      "tick": 202,
+      "wall_s": 3.3693780419998802,
+      "applied": {
+        "seat": 0.011,
+        "pace": 1.06
+      }
+    },
+    "summary": "Horizontal speed was 19.4 mm/s. Faster motion prompted a longer carry. The similar base heights supported the same 11 mm lowering.",
+    "results": {
+      "verified": true,
+      "clock_time": 14.6,
+      "wall_time": 14.6032672500005,
+      "max_lateness_ms": 75.44,
+      "beads_spilled": 0,
+      "release": true,
+      "peak_mm": 94.45,
+      "peak_tilt_deg": 3.04
+    }
+  },
+  {
+    "seed": 4,
+    "obs": {
+      "t": 1.3,
+      "wait": 9,
+      "phase": "Observe",
+      "base_mm": [
+        438.23,
+        -247.6,
+        799.65
+      ],
+      "wrist_mm": [
+        328.11,
+        -414.67,
+        927.54
+      ],
+      "velocity_mm_s": [
+        28.75,
+        -4.24,
+        -7.56
+      ]
+    },
+    "action": {
+      "seat": 0.011,
+      "pace": 1.11
+    },
+    "decision": {
+      "tick": 206,
+      "wall_s": 3.435799750004662,
+      "applied": {
+        "seat": 0.011,
+        "pace": 1.11
+      }
+    },
+    "summary": "Horizontal speed was 29.1 mm/s. Faster motion prompted a longer carry. The similar base heights supported the same 11 mm lowering.",
+    "results": {
+      "verified": true,
+      "clock_time": 14.6,
+      "wall_time": 14.603166583023267,
+      "max_lateness_ms": 18.71,
+      "beads_spilled": 0,
+      "release": true,
+      "peak_mm": 93.99,
+      "peak_tilt_deg": 2.38
+    }
+  },
+  {
+    "seed": 6,
+    "obs": {
+      "t": 1.3,
+      "wait": 9,
+      "phase": "Observe",
+      "base_mm": [
+        421.91,
+        -254.84,
+        799.66
+      ],
+      "wrist_mm": [
+        311.87,
+        -421.93,
+        927.56
+      ],
+      "velocity_mm_s": [
+        15.22,
+        3.63,
+        9.12
+      ]
+    },
+    "action": {
+      "seat": 0.011,
+      "pace": 1.05
+    },
+    "decision": {
+      "tick": 201,
+      "wall_s": 3.352602792001562,
+      "applied": {
+        "seat": 0.011,
+        "pace": 1.05
+      }
+    },
+    "summary": "Horizontal speed was 15.6 mm/s. Faster motion prompted a longer carry. The similar base heights supported the same 11 mm lowering.",
+    "results": {
+      "verified": true,
+      "clock_time": 14.6,
+      "wall_time": 14.603023083996959,
+      "max_lateness_ms": 67.16,
+      "beads_spilled": 0,
+      "release": true,
+      "peak_mm": 92.82,
+      "peak_tilt_deg": 2.07
+    }
+  }
+]
