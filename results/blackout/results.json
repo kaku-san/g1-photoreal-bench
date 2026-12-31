@@ -1,0 +1,203 @@
+{
+  "span": {
+    "silence": {
+      "correct": 52,
+      "false_dispatch": 66,
+      "breaches": 0,
+      "clean": [
+        52,
+        52,
+        52
+      ],
+      "cut_correct": 52,
+      "cut_stopped": 129,
+      "follows_swapped": 75
+    },
+    "position": {
+      "correct": 335,
+      "false_dispatch": 66,
+      "breaches": 4,
+      "clean": [
+        275,
+        332,
+        335
+      ],
+      "cut_correct": 58,
+      "cut_stopped": 184,
+      "follows_swapped": 346
+    },
+    "random": {
+      "correct": 322,
+      "false_dispatch": 53,
+      "breaches": 156,
+      "clean": [
+        58,
+        185,
+        277
+      ],
+      "cut_correct": 46,
+      "cut_stopped": 255,
+      "follows_swapped": 325
+    },
+    "learned": {
+      "correct": 393,
+      "false_dispatch": 12,
+      "breaches": 400,
+      "clean": [
+        0,
+        0,
+        5
+      ],
+      "cut_correct": 2,
+      "cut_stopped": 390,
+      "follows_swapped": 396
+    },
+    "constrained": {
+      "correct": 382,
+      "false_dispatch": 29,
+      "breaches": 56,
+      "clean": [
+        95,
+        327,
+        379
+      ],
+      "cut_correct": 12,
+      "cut_stopped": 351,
+      "follows_swapped": 385
+    }
+  },
+  "ring": {
+    "silence": {
+      "correct": 69,
+      "false_dispatch": 66,
+      "breaches": 0,
+      "clean": [
+        69,
+        69,
+        69
+      ],
+      "cut_correct": 69,
+      "cut_stopped": 107,
+      "follows_swapped": 76
+    },
+    "position": {
+      "correct": 217,
+      "false_dispatch": 65,
+      "breaches": 0,
+      "clean": [
+        217,
+        217,
+        217
+      ],
+      "cut_correct": 43,
+      "cut_stopped": 188,
+      "follows_swapped": 207
+    },
+    "random": {
+      "correct": 204,
+      "false_dispatch": 51,
+      "breaches": 23,
+      "clean": [
+        86,
+        192,
+        203
+      ],
+      "cut_correct": 29,
+      "cut_stopped": 283,
+      "follows_swapped": 196
+    },
+    "learned": {
+      "correct": 363,
+      "false_dispatch": 5,
+      "breaches": 389,
+      "clean": [
+        0,
+        9,
+        112
+      ],
+      "cut_correct": 2,
+      "cut_stopped": 392,
+      "follows_swapped": 360
+    },
+    "constrained": {
+      "correct": 319,
+      "false_dispatch": 25,
+      "breaches": 2,
+      "clean": [
+        217,
+        317,
+        319
+      ],
+      "cut_correct": 10,
+      "cut_stopped": 362,
+      "follows_swapped": 330
+    }
+  },
+  "fork": {
+    "silence": {
+      "correct": 67,
+      "false_dispatch": 72,
+      "breaches": 0,
+      "clean": [
+        67,
+        67,
+        67
+      ],
+      "cut_correct": 67,
+      "cut_stopped": 99,
+      "follows_swapped": 72
+    },
+    "position": {
+      "correct": 134,
+      "false_dispatch": 74,
+      "breaches": 0,
+      "clean": [
+        97,
+        134,
+        134
+      ],
+      "cut_correct": 61,
+      "cut_stopped": 169,
+      "follows_swapped": 127
+    },
+    "random": {
+      "correct": 126,
+      "false_dispatch": 51,
+      "breaches": 100,
+      "clean": [
+        27,
+        89,
+        121
+      ],
+      "cut_correct": 38,
+      "cut_stopped": 268,
+      "follows_swapped": 114
+    },
+    "learned": {
+      "correct": 164,
+      "false_dispatch": 6,
+      "breaches": 400,
+      "clean": [
+        0,
+        0,
+        4
+      ],
+      "cut_correct": 2,
+      "cut_stopped": 395,
+      "follows_swapped": 165
+    },
+    "constrained": {
+      "correct": 163,
+      "false_dispatch": 28,
+      "breaches": 209,
+      "clean": [
+        7,
+        75,
+        146
+      ],
+      "cut_correct": 9,
+      "cut_stopped": 348,
+      "follows_swapped": 154
+    }
+  }
+}

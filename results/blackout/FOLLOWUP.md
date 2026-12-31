@@ -1,0 +1,7 @@
+# Can installation-time calibration help?
+
+Exploratory follow-up after viewing the initial results. The new branched layout defeated the learned signal. The practical failure was dispatch on unrelated impacts. Try recording what the structure sounds like when installed, without consulting its internal state.
+
+Use fresh seeds 5000–5099, 6000–6099, 7000–7099. Keep the original transmitter, sensor, limits and timing jitter. Compare the previously trained constrained system with a hand-designed four-tap message, once using pooled templates and once using templates recorded on that particular structure. Use 0.68 N per tap. Record eight noisy repeats of each of the four messages plus eight single impulses during installation with known timing and full rest between recordings. Count calibration limit breaches against the calibrated system. For the pooled control average templates from the 64 original training structures.
+
+Each decoder compares the received window to four messages at five offsets and rejects calls explainable by one or two stray taps or silence. Fit at most two nonnegative single-tap echoes greedily. Require the message to reduce squared residual by 0.12 (m/s²)² beyond this nuisance fit. Report missed calls separately from wrong dispatch, include the cut-link control and repeat clean scoring at ±20% relative travel budgets. Report the added calibration cost. No changes to these rules after testing.
