@@ -1,0 +1,220 @@
+[
+  {
+    "mode": "load_grip",
+    "seed": 220,
+    "verified": true,
+    "gaps": [],
+    "first_bay": 3420,
+    "peak_bay": 158.68104461665203,
+    "samples": []
+  },
+  {
+    "mode": "load_grip",
+    "seed": 221,
+    "verified": true,
+    "gaps": [],
+    "first_bay": 3434,
+    "peak_bay": 51.89343449222414,
+    "samples": []
+  },
+  {
+    "mode": "load_grip",
+    "seed": 222,
+    "verified": true,
+    "gaps": [],
+    "first_bay": 3429,
+    "peak_bay": 57.24585409506017,
+    "samples": []
+  },
+  {
+    "mode": "load_grip",
+    "seed": 223,
+    "verified": false,
+    "gaps": [
+      2356
+    ],
+    "first_bay": 3390,
+    "peak_bay": 108.52880524042149,
+    "samples": [
+      {
+        "step": 2356,
+        "palm_N": [
+          35.401365218370756,
+          0.0
+        ],
+        "shelf_N": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "load_grip",
+    "seed": 224,
+    "verified": true,
+    "gaps": [],
+    "first_bay": 3434,
+    "peak_bay": 52.0342990006097,
+    "samples": []
+  },
+  {
+    "mode": "load_grip",
+    "seed": 225,
+    "verified": true,
+    "gaps": [],
+    "first_bay": 3434,
+    "peak_bay": 56.40278237491983,
+    "samples": []
+  },
+  {
+    "mode": "tactile",
+    "seed": 220,
+    "verified": false,
+    "gaps": [
+      2322,
+      2434
+    ],
+    "first_bay": 3420,
+    "peak_bay": 144.26038639903695,
+    "samples": [
+      {
+        "step": 2322,
+        "palm_N": [
+          23.555106186501774,
+          0.0
+        ],
+        "shelf_N": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "step": 2434,
+        "palm_N": [
+          24.319655554392913,
+          0.0
+        ],
+        "shelf_N": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "tactile",
+    "seed": 221,
+    "verified": true,
+    "gaps": [],
+    "first_bay": 3433,
+    "peak_bay": 51.30957838285374,
+    "samples": []
+  },
+  {
+    "mode": "tactile",
+    "seed": 222,
+    "verified": true,
+    "gaps": [],
+    "first_bay": 3428,
+    "peak_bay": 60.479884045846326,
+    "samples": []
+  },
+  {
+    "mode": "tactile",
+    "seed": 223,
+    "verified": false,
+    "gaps": [
+      2231,
+      2233,
+      2335,
+      2457,
+      2458
+    ],
+    "first_bay": 3383,
+    "peak_bay": 129.80602332906165,
+    "samples": [
+      {
+        "step": 2231,
+        "palm_N": [
+          20.496735965252434,
+          0.0
+        ],
+        "shelf_N": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "step": 2233,
+        "palm_N": [
+          0.0,
+          30.991753543459374
+        ],
+        "shelf_N": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "step": 2335,
+        "palm_N": [
+          28.650357400285884,
+          0.0
+        ],
+        "shelf_N": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "step": 2457,
+        "palm_N": [
+          19.145401180093206,
+          0.0
+        ],
+        "shelf_N": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "step": 2458,
+        "palm_N": [
+          0.0,
+          36.60446277252362
+        ],
+        "shelf_N": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "tactile",
+    "seed": 224,
+    "verified": true,
+    "gaps": [],
+    "first_bay": 3432,
+    "peak_bay": 52.20370196824756,
+    "samples": []
+  },
+  {
+    "mode": "tactile",
+    "seed": 225,
+    "verified": true,
+    "gaps": [],
+    "first_bay": 3433,
+    "peak_bay": 56.271242059800954,
+    "samples": []
+  }
+]
