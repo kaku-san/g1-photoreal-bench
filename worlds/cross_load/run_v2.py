@@ -1,8 +1,9 @@
 """One worker process per robot. The reference and plant assembly are shared between arms."""
 
-import argparse
+import argparse  # noqa: I001
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import mujoco as mj
 import numpy as np
