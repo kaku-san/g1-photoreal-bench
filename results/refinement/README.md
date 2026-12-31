@@ -65,18 +65,18 @@ Each row uses the same starts within its panel. A clean landing requires a stabl
 
 ### cafe-r2 · Lower approach
 
-**80 matched starts**, seeds 100–179. The target is 100 pairs. 0 additional unmatched attempts are excluded. The first 30, when available, are a subset. Validation used seeds 80–89 and selected a correction multiplier of 0.5.
+**100 matched starts**, seeds 100–199. The target is 100 pairs. 0 additional unmatched attempts are excluded. The first 30, when available, are a subset. Validation used seeds 80–89 and selected a correction multiplier of 0.5.
 
 [Rows](cafe-r2.csv) · [Training metadata, validation and counts](cafe-r2-summary.json)
 
-| Controller · 80 starts | Opposing lift | Clean | Strict |
+| Controller · 100 starts | Opposing lift | Clean | Strict |
 |---|---:|---:|---:|
-| Original ACT | 5 | 0 | 0 |
-| Vision heuristic | 80 | 61 | 61 |
-| Reactive with exact rim | 80 | 73 | 68 |
-| Plain oracle | 80 | 59 | 59 |
-| Fitted map | 80 | 61 | 61 |
-| Fitted map **+ ACT** | 80 | 60 | 60 |
+| Original ACT | 7 | 0 | 0 |
+| Vision heuristic | 100 | 75 | 75 |
+| Reactive with exact rim | 100 | 91 | 84 |
+| Plain oracle | 100 | 73 | 73 |
+| Fitted map | 100 | 75 | 75 |
+| Fitted map **+ ACT** | 100 | 74 | 74 |
 
 Relative to the map alone, ACT gained 0 strict passes and lost 1 on these same starts.
 
