@@ -37,7 +37,7 @@ The CPU-only v2 patch passed **24/80**, up from 19/80 for v1. Adding a small net
 
 **The box landed on the shelf in all ten supervised trials. Only three passed.** In the other seven, the robot briefly lost the required two-sided grip. The shortest gap lasted one physics step, about 1.7 milliseconds. You can miss it even in slow motion.
 
-[**Watch the 30-second film**](gallery/worldbench-flagship.mp4) · [Run it yourself](REPRODUCE.md) · [All scores](results/worldbench_leaderboard.csv) · [Five downloadable recordings](showcase) · [Original café study](V1.md)
+[**Watch the 30-second film · 1080p at 30 fps**](gallery/worldbench-flagship-1080p.mp4) · [Run it yourself](REPRODUCE.md) · [All scores](results/worldbench_leaderboard.csv) · [Five downloadable recordings](showcase) · [Original café study](V1.md)
 
 **Original café replays · 1080p at 30 fps**
 
@@ -45,21 +45,23 @@ Cup [multi-camera](gallery/cup2-1080p.mp4) · [external](gallery/cup2-external-1
 
 Bottle [multi-camera](gallery/bottle2-1080p.mp4) · [external](gallery/bottle2-external-1080p.mp4)
 
-[![Two Dex3 fingers pressing a power connector into a simulated rack. Open the 30-second film.](gallery/server-rack.png)](gallery/worldbench-flagship.mp4)
+[![Two Dex3 fingers pressing a power connector into a simulated rack. Open the 30-second film.](gallery/server-rack.png)](gallery/worldbench-flagship-1080p.mp4)
 
 We built three simulated tasks for the Unitree G1 and Dex3 hands. Each asks a question a final image can't answer. Did the fingers keep supporting the glass? Did the latch hold after the hand withdrew? Did the robot keep both feet planted while lifting a heavy carton?
 
-| Replay | What the hands did | What the audit found in this example |
+| Full replay · 1080p at 30 fps | What the hands did | What the audit found in this example |
 |---|---|---|
-| [Server rack](gallery/server-rack.mp4) | Push a loose connector along a shelf. Guide slack in an 18-link cable with the other hand. | [15.55 mm minimum engagement](showcase/server_rack/results.json) under a 2 N pull for half a second. Peak contact force was 10.85 N. |
-| [Café](gallery/cafe-v2.mp4) | Track a moving glass, slide the tray into place with the other hand and release. | [94 mm lift](showcase/cafe/results.json) with all 28 beans retained and no unsupported interval. |
-| [Warehouse](gallery/warehouse.mp4) | Squeeze a carton between palms, pivot and unload a wheeled trolley without stepping. | [3.89 kg lifted 170 mm](showcase/warehouse/results.json). The smallest center-of-mass margin was 22 mm. |
+| [Server rack · 4 s](gallery/server-rack-1080p.mp4) | Push a loose connector along a shelf. Guide slack in an 18-link cable with the other hand. | [15.55 mm minimum engagement](showcase/server_rack/results.json) under a 2 N pull for half a second. Peak contact force was 10.85 N. |
+| [Café · 5.6 s](gallery/cafe-v2-1080p.mp4) | Track a moving glass, slide the tray into place with the other hand and release. | [94 mm lift](showcase/cafe/results.json) with all 28 beans retained and no unsupported interval. |
+| [Warehouse · 7.3 s](gallery/warehouse-1080p.mp4) | Squeeze a carton between palms, pivot and unload a wheeled trolley without stepping. | [3.89 kg lifted 170 mm](showcase/warehouse/results.json). The smallest center-of-mass margin was 22 mm. |
 
-These are selected replays of local controllers. The film identifies each one and ends with two failed development trials. The 12 fps preview uses short extracts, retimed in the film. The robot sees simpler MuJoCo camera images during simulation. Cycles draws the replays afterward.
+These are selected replays of local controllers. The film identifies each one and ends with two failed development trials. The individual clips play at simulation speed. The film retimes each task to fit its chapter. The robot sees simpler MuJoCo camera images during simulation. Cycles draws the replays afterward.
+
+Smaller 12 fps previews · [Film](gallery/worldbench-flagship.mp4) · [Server rack](gallery/server-rack.mp4) · [Café](gallery/cafe-v2.mp4) · [Warehouse](gallery/warehouse.mp4)
 
 | [Café](worlds/cafe) | [Warehouse](worlds/warehouse) |
 |---|---|
-| [![Glass and tray](gallery/cafe-v2.png)](gallery/cafe-v2.mp4) | [![G1 standing on both feet beside a trolley](gallery/warehouse.png)](gallery/warehouse.mp4) |
+| [![Glass and tray](gallery/cafe-v2.png)](gallery/cafe-v2-1080p.mp4) | [![G1 standing on both feet beside a trolley](gallery/warehouse.png)](gallery/warehouse-1080p.mp4) |
 
 ## Mystery Sliding-Load Box · 6,300 trials
 
