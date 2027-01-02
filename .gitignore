@@ -23,3 +23,4 @@ results/cross_load/stops/*/*.json
 results/cross_load/v2/[36]00/*.json
 results/cross_load/net/[36]00/*.json
 results/cross_load/net/[36]00/*.npz
+results/cross_load/causal/worker_*.json

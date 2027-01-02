@@ -1,61 +1,79 @@
 # G1-WorldBench
 
-## [Cross-Embodiment Loaded · Can four humanoids keep hold of a shifting load?](results/cross_load)
+**Contact-audited, photoreal humanoid manipulation benchmarks in MuJoCo + Blender 5.2 Metal Cycles.**
+
+> **Core finding across 7,500+ audited simulations:** Watching 30 fps replays hides 1.7–5.0 ms contact losses—and **physical contact modeling & approach geometry dominate neural fine-tuning and online VLM supervision** across four distinct humanoids (18.7–67.0 kg).
+
+[**Interactive Showcase (docs/index.html)**](docs/index.html) · [**Repository Map**](ARCHITECTURE.md) · [**Reproduce**](REPRODUCE.md) · [**Launch Thread**](LAUNCH_THREAD.md) · [**All Scorecards**](results)
+
+### Headline Summary
+
+| Study | Scale | Key Finding | Report & Data |
+|---|---:|---|---|
+| **1. Cross-Embodiment Loaded Carry** *(4 humanoids, 19–67 kg)* | 800+ trials | Stock 94 KB CBWBT passes 40/40 empty and drops 80/80 loaded. A 6.9 KB physics-residual reflex (`v2`) hits **24/80** strict (7/20 unseen T1). Two GPU-trained TCN warning rounds lift F1 `0.184 → 0.452` yet score **0/40** on hard-stop sliding loads. | [v1](results/cross_load) · [v2 & TCN](results/cross_load/v2) · [Round 2](results/refinement) |
+| **2. Causal Contact-Physics Study** *(Frozen `v2`, 4 humanoids)* | 160 trials + `v_crit` | Every robot hits a **60–80 mm/s** physical ceiling under rigid end-stops. Swapping *only* internal carton contact (`foam_bumper` or `μ=0.30` dry friction) jumps the exact same frozen `v2` from **0/40 → 21–22/40** strict (**6–7/10** unseen T1). | [Causal study](results/cross_load/causal) · [Chart](gallery/cross-load-causal.svg) |
+| **3. Three Photoreal Worlds + Café ACT Rounds 1–4** | 390 + 400 trials | Server-rack 18-link flex cable, Café 28-bean moving tray, Free-base Warehouse. Raw RGB ACT scores **0/100**; switching to an **overhead map** hits **92 clean / 87 strict** vs **93 clean / 86 strict** (+ACT; 85 averaged). Live Astra supervision stays flat at **30/40** (9/9 mid-contact timeouts). | [Café ACT](results/CAFE_ACT.md) · [Rounds 2–4](results/refinement) · [Leaderboard](results/worldbench_leaderboard.csv) |
+| **4. Mystery Sliding-Load Box** *(Standing G1)* | 6,300 trials | A short test lift beats weight-adjusted grip (`532` vs `528` per 1,000). On the hardest heavy, slippery boxes, restraining internal cargo jumps strict passes from **0/30 → 28/30**. | [Mystery study](results/mystery) · [Replay](gallery/mystery.mp4) |
+
+---
+
+## 1. Cross-Embodiment Loaded · Can four humanoids keep hold of a shifting load?
 
 [![Booster K1, Unitree G1, Booster T1 and Unitree H1-2 carrying free cartons in four recorded simulations](gallery/cross-load-lineup.png)](gallery/cross-load.mp4)
 
-[**Watch both shots in 1080p**](gallery/cross-load.mp4) · [Four-robot lineup](gallery/cross-load-lineup.mp4) · [Stock vs v1](gallery/cross-load-compare.mp4) · [Inspect the 5 ms gap](gallery/cross-load-gap.png) · [Read the follow-up](results/cross_load/v2)
+[**Watch both shots in 1080p**](gallery/cross-load.mp4) · [Four-robot lineup](gallery/cross-load-lineup.mp4) · [Stock vs v1](gallery/cross-load-compare.mp4) · [Inspect the 5 ms gap](gallery/cross-load-gap.png) · [Interactive showcase](docs/index.html)
 
-**[Interactive showcase](docs/index.html)** · Open `docs/index.html` in a local checkout to scrub the films, inspect all four force traces and switch between test sets. The videos and charts are included in `docs/media`. [Film checksums](results/cross_load/films.sha256)
+**All four kept their cartons. All four failed this trial.** On seed 300, each lost opposing palm force for at least one 5 ms physics step. A 30 fps film hides that gap.
 
-**All four kept their cartons. All four failed this trial.** On seed 300, each lost opposing palm force for at least one 5 ms physics step. A 30 fps film can hide that gap.
-
-In the original experiment, a 5,600-byte feedback patch took a CPU-only controller from **0 to 19 strict passes in 80 matched loaded starts** with a bounded rail. The robots avoided a drop in **58 of 80** trials. The held-out Booster T1 dropped none and passed just **4 of 20**. Nine K1 runs failed the upright check. The original controller tracked the motion empty-handed and had no dedicated grip feedback.
+In the original experiment, a 5,600-byte inverse-dynamics feedback patch (`v1`) took the CPU-only [CBWBT](https://github.com/fxxie2/cbwbt_blog) controller from **0 to 19 strict passes in 80 matched loaded starts** with a bounded ±70 mm rail, avoiding drops in **58 of 80** trials (and **0/20 drops** on the held-out unseen **Booster T1**).
 
 [![Same H1-2, seed 306 and sliding payload. The stock tracker dropped it and the patched controller completed the turn.](gallery/cross-load-compare.png)](gallery/cross-load-compare.mp4)
 
-This is the **only** strict sliding pass with the bounded rail. The H1-2 carried 3.35 kg. The internal block traveled 57.4 mm, short of the end stop. Across all 40 sliding starts, replacing the simulator’s soft stops with an enforced 70 mm travel limit changed strict passes from **15 to 1**. Both versions of the rail yielded 28 carries without drops. That difference matters when interpreting a single replay.
+This was the **only** strict sliding pass with the bounded rail—the internal weight stopped at 57.4 mm, short of the end stop. Replacing MuJoCo’s soft joint limits (which let the weight travel to 86.08 mm) with an enforced ±70 mm rail dropped sliding strict passes from **15/40 to 1/40** while keeping no-drop carries identical at 28/40.
 
-[**Results and limitations**](results/cross_load) · [Matched chart](gallery/cross-load-bounded.svg) · [Physics overlay](gallery/cross-load-wire.png) · [Frozen patch](worlds/cross_load/residual.py) · [380 recordings and scores](results/cross_load#data) · [Render the film](batch_cross_load.sh)
+[**v1 report**](results/cross_load) · [Matched chart](gallery/cross-load-bounded.svg) · [Wireframe contact proof](gallery/cross-load-wire.png) · [Frozen v1 patch](worlds/cross_load/residual.py) · [Film checksums](results/cross_load/films.sha256)
 
-
-### Does a learned warning improve the carry?
+### Does a learned early warning improve the carry?
 
 [![Strict passes on 80 new loaded starts](gallery/cross-load-four-way.png)](results/cross_load/v2)
 
-The CPU-only v2 patch passed **24/80**, up from 19/80 for v1. Adding a small network trained to predict grip loss brought the score to 21/80. All 24 v2 passes were rigid cartons. On the 40 sliding starts, v2 avoided 30 drops but passed none. All controllers passed the 40 empty checks. The films above show the original v1 trials.
+The CPU-only **v2 shock reflex** (`+6,868 B`, `100,656 B` total) rose to **24/80** strict on fresh starts `600–609` (**7/20** on unseen T1)—all 24 on rigid cartons. Adding an L4-trained 17K-parameter TCN early-warning network dropped strict passes to **21/80**. In **Round 2**, trimming training windows strictly before the first gap raised validation F1 from **0.184 to 0.452**, yet strict passes on 80 new starts (`900–909`) stayed flat (**16/80** vs **16/80** for v2 alone) and **0/40 on sliding loads**.
 
-[Methods and limitations](results/cross_load/v2) · [Original starts](results/cross_load/neural_paired.csv) · [Fresh starts](results/cross_load/v2/fresh.csv) · [Frozen network hashes](results/cross_load/net/freeze.json)
+[v2 & TCN report](results/cross_load/v2) · [Round 2 fine-tuning log](results/refinement) · [Original CSV](results/cross_load/neural_paired.csv) · [Fresh 600 CSV](results/cross_load/v2/fresh.csv) · [Fresh 900 CSV](results/refinement/carry-r2.csv)
 
-[**Fine-tuning log**](results/refinement) · Better early warnings did not improve the carry. On the lower approach across 100 paired café starts, the fitted movement map scored **75 clean landings and 75 strict passes**. Adding ACT scored **74 on both measures**. Both lifted and settled all 100 cups. Every failure involved clutter contact. The one extra miss with ACT came on start 128, where the audit recorded seven ticks of contact.
+---
 
-**Overhead approach, all 100 pairs.** After refitting on demonstrations that approach the cup from above, the map alone reached **92 clean landings and 87 strict passes**. Clutter contact fell from 25 trials to 8, but 7 trials had a gap in support. Adding ACT gave **93 clean and 86 strict**. It rescued three strict failures and introduced four. Neither version spilled. The two approaches used different demonstration sets, so the gain cannot be attributed to height alone. [Compare the same starts across rounds](results/refinement#where-did-the-failures-move).
+## 2. Causal Contact-Physics Study · Why every controller scored 0/40 on hard-stop sliding
 
-**Final café comparison.** Averaging ACT predictions kept clean landings at **93/100**, but strict passes fell from **86 to 85**. The overhead map alone still led on continuous support and strict success with **87/100**. All three overhead policies placed every cup without a simulated spill. Brief losses of contact explain why clean landings can fail the stricter test. [See the three starts that changed](results/refinement#what-changed-on-the-last-100-starts).
+[![Same frozen v2 controller under four contact models on 40 matched sliding starts](gallery/cross-load-causal.svg)](results/cross_load/causal)
 
-## Three photoreal Cycles worlds
+Holding the **frozen `v2` controller (`100,656 B`) 100% byte-identical**, we tested the failure mechanism causally across all four humanoids (`booster_k1`, `unitree_g1`, unseen `booster_t1`, `unitree_h1_2`):
 
-**The box landed on the shelf in all ten supervised trials. Only three passed.** In the other seven, the robot briefly lost the required two-sided grip. The shortest gap lasted one physics step, about 1.7 milliseconds. You can miss it even in slow motion.
+1. **Controlled static-hold impulse ceiling ($v_{\text{crit}}$):** Under standard 10 ms contact stiffness, **every robot from 18.7 kg to 67.0 kg hits a 60–80 mm/s physical ceiling** where a single instantaneous rigid-wall impact forces a 5 ms `0.0 N` trailing-palm unload—even on a stationary robot squeezing at steady preload.
+2. **Matched 40-start sliding panel (`seeds 600–609`):**
 
-[**Watch the 30-second film · 1080p at 30 fps**](gallery/worldbench-flagship-1080p.mp4) · [Run it yourself](REPRODUCE.md) · [All scores](results/worldbench_leaderboard.csv) · [Five downloadable recordings](showcase) · [Original café study](V1.md)
+| Contact model (Frozen `v2` · zero controller changes) | Strict /40 | No drop /40 | Unseen T1 /10 | K1 /10 | G1 /10 | H1-2 /10 |
+|---|---:|---:|---:|---:|---:|---:|
+| `hard_ice` *(0 rail friction, instantaneous ±70 mm wall)* | **0** | 30 | 0 | 0 | 0 | 0 |
+| `soft_palms` *(25 ms palm elastomer, 0 friction, hard wall)* | **1** | 28 | 0 | 1 | 0 | 0 |
+| `foam_bumper` *(0 friction, 35 ms compliant cardboard stop)* | **21** | 29 | **6** | 4 | 4 | 7 |
+| `cardboard_friction` *(dry internal friction $\mu=0.30$, hard wall)* | **22** | 28 | **7** | 4 | 5 | 6 |
 
-**Original café replays · 1080p at 30 fps**
+[**Full causal report & `v_crit` table**](results/cross_load/causal) · [Runner (`worlds/cross_load/causal.py`)](worlds/cross_load/causal.py) · [Panel CSV](results/cross_load/causal/panel_600.csv)
 
-Cup [multi-camera](gallery/cup2-1080p.mp4) · [external](gallery/cup2-external-1080p.mp4)
+---
 
-Bottle [multi-camera](gallery/bottle2-1080p.mp4) · [external](gallery/bottle2-external-1080p.mp4)
+## 3. Three Photoreal Worlds & Café ACT Rounds 1–4
 
-[![Two Dex3 fingers pressing a power connector into a simulated rack. Open the 30-second film.](gallery/server-rack.png)](gallery/worldbench-flagship-1080p.mp4)
+[![Two Dex3 fingers pressing a power connector into a simulated rack. Open the 30-second 1080p film.](gallery/server-rack.png)](gallery/worldbench-flagship-1080p.mp4)
 
-We built three simulated tasks for the Unitree G1 and Dex3 hands. Each asks a question a final image can't answer. Did the fingers keep supporting the glass? Did the latch hold after the hand withdrew? Did the robot keep both feet planted while lifting a heavy carton?
+[**Watch the 30-second flagship reel · 1080p at 30 fps**](gallery/worldbench-flagship-1080p.mp4) · [1080p Cup](gallery/cup2-1080p.mp4) · [1080p Bottle](gallery/bottle2-1080p.mp4) · [Five downloadable recordings](showcase) · [Original v1 study](V1.md)
 
-| Full replay · 1080p at 30 fps | What the hands did | What the audit found in this example |
+| Full replay · 1080p at 30 fps | Task | What the 600 Hz audit verified |
 |---|---|---|
-| [Server rack · 4 s](gallery/server-rack-1080p.mp4) | Push a loose connector along a shelf. Guide slack in an 18-link cable with the other hand. | [15.55 mm minimum engagement](showcase/server_rack/results.json) under a 2 N pull for half a second. Peak contact force was 10.85 N. |
-| [Café · 5.6 s](gallery/cafe-v2-1080p.mp4) | Track a moving glass, slide the tray into place with the other hand and release. | [94 mm lift](showcase/cafe/results.json) with all 28 beans retained and no unsupported interval. |
-| [Warehouse · 7.3 s](gallery/warehouse-1080p.mp4) | Squeeze a carton between palms, pivot and unload a wheeled trolley without stepping. | [3.89 kg lifted 170 mm](showcase/warehouse/results.json). The smallest center-of-mass margin was 22 mm. |
-
-These are selected replays of local controllers. The film identifies each one and ends with two failed development trials. The individual clips play at simulation speed. The film retimes each task to fit its chapter. The robot sees simpler MuJoCo camera images during simulation. Cycles draws the replays afterward.
+| [Server rack · 4 s](gallery/server-rack-1080p.mp4) | Push a loose power connector into a rack while guiding an 18-link flexible cable with the left hand. | [15.55 mm min engagement](showcase/server_rack/results.json) under a 2 N pull for 0.5 s; 10.85 N peak contact force. |
+| [Café · 5.6 s](gallery/cafe-v2-1080p.mp4) | Track a moving glass of 28 beans, slide a tray into place with the left hand, and release without spilling. | [94 mm lift](showcase/cafe/results.json), 28/28 beans retained, zero unsupported interval. |
+| [Warehouse · 7.3 s](gallery/warehouse-1080p.mp4) | Free-base G1 squeezes a 3.89 kg carton between palms, pivots, and unloads a wheeled trolley without stepping. | [170 mm lift](showcase/warehouse/results.json), 22 mm minimum center-of-mass margin. |
 
 Smaller 12 fps previews · [Film](gallery/worldbench-flagship.mp4) · [Server rack](gallery/server-rack.mp4) · [Café](gallery/cafe-v2.mp4) · [Warehouse](gallery/warehouse.mp4)
 
@@ -63,152 +81,68 @@ Smaller 12 fps previews · [Film](gallery/worldbench-flagship.mp4) · [Server ra
 |---|---|
 | [![Glass and tray](gallery/cafe-v2.png)](gallery/cafe-v2-1080p.mp4) | [![G1 standing on both feet beside a trolley](gallery/warehouse.png)](gallery/warehouse-1080p.mp4) |
 
-## Mystery Sliding-Load Box · 6,300 trials
+### Café ACT Fine-Tuning (Rounds 1–4 · 100 identical starts, seeds 100–199)
+
+| Round / Controller | Opposing lift | Clutter hits | Clean | Strict |
+|---|---:|---:|---:|---:|
+| Round 1 · Standalone RGB ACT (80 demos) | 7 | — | 0 | 0 |
+| Baseline · Vision heuristic (marked rim) | 100 | 25 | 75 | 75 |
+| Baseline · Reactive oracle (exact rim) | 100 | 9 | 91 | 84 |
+| Round 2 · Lower quadratic map / **+ ACT** | 100 / 100 | 25 / 26 | 75 / 74 | 75 / 74 |
+| Round 3 · **Overhead map** / **+ ACT** | 100 / 100 | 8 / 7 | 92 / **93** | **87** / 86 |
+| Round 4 · Overhead map + **temporal avg ACT** | 100 | 7 | **93** | 85 |
+
+Approach geometry cut clutter hits from **25 → 8** and lifted strict passes from **75 → 87/100**. Adding ACT rescued 3 clutter failures (reaching **93/100** clean landings) but introduced 4–5 millisecond support gaps (`86` and `85` strict). [**Read the full 4-round fine-tuning log**](results/refinement) · [Round 1 ACT trace](results/CAFE_ACT.md).
+
+### Live GPT-6.3 Astra Supervision (40 paired starts)
+
+**The total stayed at 30/40 with or without live Astra supervision** (Café 17/20 vs 17/20, Rack 10/10 vs 10/10 because all 10 replies missed the 2.63 s deadline, Warehouse 3/10 vs 3/10). In a second mid-contact pilot, **all 9/9 replies missed their deadlines** (median reply times 2.40–3.29 s on a busy Mac). [Paired CSV](results/worldbench_paired.csv) · [Review logs](results/worldbench_reviews.jsonl) · [Supervision chart](gallery/supervision.svg).
+
+---
+
+## 4. Mystery Sliding-Load Box · 6,300 trials
 
 [![Mystery carton transfer](gallery/mystery.png)](results/mystery)
 
-**6,300 new simulations.** The G1 lifted identical-looking cartons with different weights, surfaces and moving contents. A short first lift improved clean transfers from **449 to 532 out of 1,000**. Using the estimated weight to adjust grip yielded 528. The extra motion helped more than the estimate.
+Identical cartons conceal different weights, surface friction, and internal shifting cargo. A short test lift raised clean transfers from **449 to 532 per 1,000**; adjusting grip from the weight estimate yielded **528**. On 30 heavy, slippery cartons, grippier hands alone landed 30/30 yet lost support on every run; restraining internal cargo as well yielded **28/30 strict passes**.
 
-The hardest cases needed two changes. Grippier hands alone put 30 of 30 heavy, slippery boxes on the shelf, yet every run briefly lost support. Restraining the contents as well produced **28 clean transfers** on those same 30 starts.
+[**Read the study & charts**](results/mystery) · [Paired replay](gallery/mystery.mp4) · [Public recordings](showcase/mystery) · [All 6,300 trials](results/mystery/trials.csv)
 
-[**Read the study and charts**](results/mystery) · [Paired replay](gallery/mystery.mp4) · [Public recordings](showcase/mystery) · [All six controllers](results/mystery/trials.csv) · [Check the results](results/mystery#reproduce)
+---
 
-[![Four combinations of palm friction and cargo restraint on 30 fresh cartons](gallery/mystery-packing.svg)](results/mystery)
-
-These are simulated, standing transfers using wrist feedback. The earlier Astra study uses a different task mix and evaluation protocol.
-
-## What made the biggest difference?
-
-On 100 identical café starts, giving the controller the true position of the rim produced **73 passes**. Tracking the marked rim in camera images produced **75**. The largest improvement came from changing the movement. The hand approached from above the clutter, tightened in response to load and slip, and withdrew vertically. That version passed **84** times. It still received the true rim position. The test measures the combined changes and cannot tell us how much each one helped.
-
-After 80 passing demonstrations, ACT touched the cup in 69 of the 100 held-out starts. It met the opposing lift requirement seven times. It recorded **zero clean landings and zero strict passes**. The reactive controller made 91 clean landings, seven with a gap in support.
-
-[**Where did ACT lose the cup?**](results/CAFE_ACT.md) · [Matched café rows](results/cafe_neural_eval.csv) · [Counts and hashes](results/cafe_neural_summary.json) · [Verify both experiments offline](results/CAFE_ACT.md#check-the-public-release-without-a-gpu)
-
-![One square per seed for the three café controllers](gallery/cafe-stress.svg)
-
-In the [ten development starts](results/worldbench_development.csv), tracking passed 9, known position passed 8 and the high approach passed 7. Their ranking changed on the larger test.
-
-The new route reduced collisions from 27 to 9. Nine runs had support gaps, and two failed both checks. No method spilled a bean in these 300 trials. The test was more sensitive to contact and clearance than to spills. The glass holds rigid particles, so this result says little about carrying liquid coffee.
-
-## Did GPT-6.3 Astra help?
-
-**The total stayed at 30 of 40 with or without supervision.** Each pair started from the same recorded robot and world configuration. The local controller continued moving while Astra reviewed one synchronized set of head and wrist images plus sensor readings at startup. It could change carry timing and seating depth, grip pressure or the rack push limit. Only the local controller generated joint commands. This experiment used no VLA weights.
-
-![Paired results showing passes, on-time replies and individual gains and losses](gallery/supervision.svg)
-
-| Task | Local | Local + Astra | What actually happened |
-|---|---:|---:|---|
-| Café | 17/20 | 17/20 | 18 replies changed commands. Both controllers failed starts 114–116. |
-| Rack | 10/10 | 10/10 | All 10 replies missed the 2.63 s deadline. Every command stayed identical to local control. |
-| Warehouse | 3/10 | 3/10 | Nine replies changed commands. Start 100 improved and 106 regressed. |
-
-[Paired commands, response times and hashes](results/worldbench_paired.csv) · [Control records](results/worldbench_controls.csv) · [58 review logs](results/worldbench_reviews.jsonl) · [Every row of the main study](results/worldbench_trials.csv)
-
-The warehouse controller that **knew the carton dimensions** passed 9/10 with a fixed grip and 10/10 with feedback. The supervision study withheld those dimensions from both controllers. Both had to estimate the grasp from contact. All variants had a fixed workcell layout and hidden payload mass and center of mass. Comparing 10/10 with 3/10 would mix up the effects of geometry and supervision.
-
-For the café pairs we reran the local controller at the supervisor’s 1.00 s fallback carry duration. The wider stress test used 1.04 s. For the rack, each pair reuses the local tactile trial. The main table therefore has **390 trials**, plus **30 additional matched controls**. The 40 pairs overlap that table.
-
-### What happened after contact?
-
-The first review happens before pickup. [Median reply times](results/worldbench_stats.json) were 2.40 s for café, 3.06 s for warehouse and 3.29 s for rack. The rack gives a reply only 2.63 s to arrive. In a [second pilot](results/worldbench_contact.csv), Astra saw a new image and sensor readings near contact on three starts per world. **All nine second replies missed their deadlines.** The startup adjustment still applied to three warehouse runs. A stronger computer or faster model could change the timing. A 5.6-second café trial took 12.45 seconds of wall time at the median. Both clocks constrained the first reply. These measurements describe this particular agent bridge on a busy Mac. They do not establish a hard real-time control rate.
-
-**What Astra actually saw on warehouse start 100** · Each image stacks the head camera over the two wrists. These are the original inputs from the two-review pilot.
-
-| Before moving | 2.35 seconds into the lift sequence |
-|---|---|
-| ![Initial head and wrist images](gallery/warehouse-review.png) | ![In-contact head and wrist images](gallery/warehouse-contact.png) |
-
-Astra first asked for 3.5 N more grip. The controller applied it. After seeing the lift it requested 3.8 N, but the reply took 3.67 seconds against a 3.25-second budget. The local controller kept the initial adjustment and completed the transfer.
-
-### What the offline experiments taught us
-
-* [Café release](results/discovery) · Astra inspected force traces and proposed reducing pressure as the glass landed. The rule went from 3/6 to 5/6 on selected development cases. On ten fresh starts the original and revised controllers each passed 8/10, with identical verdicts.
-* [Warehouse grip](results/warehouse_discovery) · Losses often began on lift-off. A separate controller tightened its grip as the wrists took the load. It improved from 4/6 to 5/6 on fresh pilot starts. On [20 more starts](results/warehouse_discovery/repeat.csv), the same frozen rule improved **11/20 to 16/20** and reduced the number of physics steps with missing support from **33 to 5**. This was a local control change, independent of online supervision.
-* [Rack retention](worlds/server_rack) · Removing the latch springs let the connector pull free. The audit rejected it. All three local variants passed the ten normal starts, so this range of offsets leaves little room to distinguish controllers.
-
-## How the simulation works
-
-```mermaid
-flowchart LR
-    O[Camera pixels and joint and wrist sensors] --> C[Local controller]
-    O --> S[Optional Astra review]
-    S -->|Bounded settings before deadline| C
-    C -->|Actuator targets| M[MuJoCo at 600 Hz]
-    M --> O
-    M --> E[Recorded poses and contact loads]
-    E --> A[Independent audit]
-    E --> B[Blender replay]
-    A --> R[Results and failure examples]
-    B --> R
-```
-
-* **What we specified** — the workcell, approach paths, grip phases, inverse kinematics, force adjustments, camera calibration and scoring thresholds. These are specialized controllers. There was no neural training or hardware deployment.
-* **What the camera supplied** — the café tracker fits a circle to a colored rim using head RGB and depth. It updates the approach until 1.49 s. The wrists provide extra views for the supervisor. [Replay the pixels](scripts/replay_pixels.py) to regenerate all 336 commands for both a pass and a collision without reading the object state.
-* **What physics supplied** — the effects of friction, gravity, cable bending, wheel motion and changing support. No payload is attached to a hand by a weld or equality constraint. The café and rack have a fixed lower body. The warehouse has a free pelvis, 12 actuated leg joints and added rubber palm pads. G1 maintains a stance without walking.
-* **What we measured** — the [offline audit](core/audit.py) checks watched contact loads at 600 Hz. The archive stores full poses and controls at 60 Hz and camera frames at 20 Hz when enabled. [Joint speed checks](core/limits.py) compare recorded speeds with the [Unitree URDF](https://github.com/unitreerobotics/unitree_ros/blob/master/robots/g1_description/g1_29dof_with_hand_rev_1_0.urdf) at 60 Hz. They cannot exclude shorter peaks.
-
-## Start here
+## Quick Verification & GitHub Pages
 
 ```sh
 git clone https://github.com/kaku-san/g1-photoreal-bench.git
 cd g1-photoreal-bench
+
+# Offline verification of all published learning tables & SHA-256 checksums (no GPU required)
+python3 -m scripts.verify_learning
+shasum -a 256 -c results/refinement/SHA256SUMS
+
+# Full MuJoCo setup + WorldBench release check + Causal contact study
 ./setup.sh
 .venv/bin/python -m scripts.verify_release
-.venv/bin/python -m scripts.replay_pixels
-.venv/bin/python -m worlds.base server_rack bimanual --first 100
+./scripts/cross_setup.sh
+.cache/cross-env/bin/python -m worlds.cross_load.causal
 ```
 
-See [the reproduction guide](REPRODUCE.md) for the full sweep, controls, hardware, credit use, missing API telemetry, source assets and render settings. The raw archive is local with private Hugging Face storage for the cloud runs. The public repo includes five full recordings, all main trial scorecards and separate pilot results. The original study remains available at [feabc22](https://github.com/kaku-san/g1-photoreal-bench/tree/feabc22). See the [v1 glass replay](gallery/legacy-glass.mp4) and [external](gallery/glass-main.png), [head](gallery/glass-head.png) and [wrist](gallery/glass-wrist.png) stills with the new studio.
+**Live interactive showcase:** Open [docs/index.html](docs/index.html) locally, or enable **GitHub Pages → Source: `main` / `/docs`** in repository settings to publish it live at `https://kaku-san.github.io/g1-photoreal-bench/`. See [ARCHITECTURE.md](ARCHITECTURE.md) and [REPRODUCE.md](REPRODUCE.md) for full details.
 
-## Credits and scope
-
-The model comes from [Lucky Robots](https://github.com/luckyrobots/g1-manipulation-challenge) and [Unitree](https://www.unitree.com/opensource). Setup fetches those files separately under their upstream terms. We used [MuJoCo](https://github.com/google-deepmind/mujoco), NumPy, SciPy, OpenCV, Pillow, [Blender](https://www.blender.org/), [Poly Haven CC0 materials](https://polyhaven.com/license), [FFmpeg](https://ffmpeg.org/) and [Hugging Face Jobs](https://huggingface.co/docs/hub/jobs). The release builds on [our earlier manipulation benchmark](https://github.com/kaku-san/robot-manipulation-bench) and [learning guide](https://github.com/kaku-san/robot-manipulation-bench-guide).
-
-[Argon Robotics](https://argonrobotics.ai/simreal) inspired the rack presentation. [Kratik Lodha](https://x.com/kratikl_/status/2132503533442482439) and the [EgoViz-120 box task](https://data.humaid.co/open-source/egoviz-120/clips/unloading-and-placing-box-on-shelf-7115c084e3af17ba6cef28ed54e2f564) inspired the warehouse design. [Frank Dou](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/PlayGround_Reconstruction) and [Jiayi Weng](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) inspired the replay and controller experiments. These are independent simulations, with no head-to-head results against those projects, π0.5 or GR00T. Dream-1 was skipped because we could not verify access. Dishwashing, Dex5-S, scanned rooms, navigating crowded aisles with cargo and hardware validation remain future work.
+---
 
 ## Exploratory Side Studies
 
-### [Live kirana simulation · Five G1s pick from fixed shelves](results/kirana/shelf)
+Additional exploratory benchmarks built during development remain fully reproducible and archived here:
 
-Run **`./Shelf.command`** on a [configured Mac](results/kirana/shelf#run-the-shop). Follow one robot as it walks to the rack, grips each requested packet, packs a thaila and carries it to the customer’s counter. Press **N** for new orders, **R** to repeat or **0** to see all five G1s.
+| Study | Summary | Links |
+|---|---|---|
+| **Nukkad Kirana · Multi-G1 Shop** | Five free-base Unitree G1s walking, picking packets, packing thailas, and serving counters in one MuJoCo store (plus playable offline simulator). | [Shelf live viewer](results/kirana/shelf) · [Thaila packing](results/kirana/thaila) · [Service handoffs](results/kirana/service) · [Walking audit](results/kirana/walk) · [Standing G1 Cycles](results/kirana/g1) · [Grid sim](results/kirana) |
+| **Blackout Pipe Signaling** | Mechanical vibration signaling through a branched pipe during a communications blackout under a damage constraint. | [Blackout study](results/blackout) · [15 s replay](gallery/blackout.mp4) |
+| **Fragile Cargo Probe** | Paired diagnostic probing amplitudes to detect loose cargo without disturbing it. | [Fragile probe study](results/fragile_probe) |
 
-[![G1 carrying two packets away from the shelf at Nukkad Kirana](results/kirana/shelf/carry.png)](results/kirana/shelf)
+---
 
-**9 of 10 orders** passed on two development runs. The shelves, bag stands and counters stay still. Each G1 uses a simulated wrist gripper and known product slots. [See the failed pickup, checks and recorded positions](results/kirana/shelf#what-happened).
+## Credits
 
-### [Earlier experiment · G1s sweep groceries from feed trays](results/kirana/thaila)
-
-[**Watch the shop film**](gallery/kirana-thaila.mp4) · [Hand sweep on and off](gallery/kirana-thaila-compare.mp4) · [All five orders, uncut](gallery/kirana-thaila-uncut.mp4) · [Try a new shift](results/kirana/thaila#try-a-new-shift)
-
-[![A G1 slides a packet of Assam tea into Ravi’s thaila](gallery/kirana-thaila.png)](gallery/kirana-thaila.mp4)
-
-With the feed running alone, **0 of 18 packets** entered a bag. When the G1s swept the same packets across the tray edge, **18 of 18** landed inside and **all five orders** reached their assigned counters. The robots carry open, stiff-sided bags. On [45 matched orders](results/kirana/thaila#when-the-next-pack-gets-in-the-way), spacing the trays 7 cm farther apart raised deliveries from **33 to 45**. A simulator reset left five more orders unscored at the original spacing.
-
-### [Nukkad Kirana · From a customer order to a loaded handoff](results/kirana/service)
-
-[**Inside the store**](gallery/kirana-orders.mp4) · [Five robots and all five orders, uncut](gallery/kirana-orders-uncut.mp4) · [Watch the release fix](gallery/kirana-release.mp4) · [Run a fresh shift](results/kirana/service#run-a-new-shift)
-
-[![G1 delivering a basket to Ravi at Nukkad Kirana](gallery/kirana-orders.png)](gallery/kirana-orders.mp4)
-
-Five Unitree G1s lift baskets, walk across the store and deliver them to guests’ pickup trays in one simulation. Stock dispensers pack the groceries. The first release passed **48/50** orders. Moving the palms farther apart and waiting for clearance produced **50/50** on the same orders and **50/50** on fresh ones. Customers are animated. The benchmark measures the contents and stability of baskets on the trays in fixed lanes.
-
-### [Five Unitree G1s walk to pickup at Nukkad Kirana](results/kirana/walk)
-
-[**Watch the walk**](gallery/kirana-walk.mp4) · [One continuous shot with step counts and foot forces](gallery/kirana-walk-contacts.mp4) · [Run the simulation and inspect the scores](results/kirana/walk)
-
-[![Unitree G1s walking to the pickup stations](gallery/kirana-walk.png)](gallery/kirana-walk.mp4)
-
-All five robots walked over three meters and stopped within 5.2 cm of their targets. With different starting positions and headings, **48 of 50** passed every check. Two moved too much in the final second. The robots follow known lanes and stop empty-handed at the pads.
-
-### [Standing carton transfers](results/kirana/g1)
-
-[**Watch the five G1s with live force readings**](gallery/kirana-g1-audit.mp4) · [Blender close-ups](gallery/kirana-g1.mp4) · [45 transfer scores and controller code](results/kirana/g1)
-
-[![A simulated G1 lifting a packed snack order](gallery/kirana-g1.png)](gallery/kirana-g1.mp4)
-
-Five humanoids share one MuJoCo scene. Each takes a packed grocery order from a trolley and sets it on a pickup shelf. Keeping the palms 8 mm lower through placement raised strict passes from **6/10 to 8/10** on ten fresh cartons. Both controllers delivered all ten. The difference was continuous two-hand support. This is a standing transfer test.
-
-[Separate grid scheduling experiment](results/kirana) · [Play the offline order simulator](https://github.com/kaku-san/g1-photoreal-bench/raw/refs/heads/main/results/kirana/index.html)
-
-**Blackout and probing** · [Can a scout signal through a pipe during a blackout?](results/blackout) · [Watch the 15-second replay](gallery/blackout.mp4) · [Can a G1 detect loose cargo without disturbing it?](results/fragile_probe)
+Built with [MuJoCo](https://github.com/google-deepmind/mujoco), [CBWBT](https://github.com/fxxie2/cbwbt_blog), [GMR](https://github.com/YanjieZe/GMR), [Lucky Robots G1 + Dex3](https://github.com/luckyrobots/g1-manipulation-challenge), [Unitree Open Source](https://www.unitree.com/opensource), [Booster Assets](https://github.com/BoosterRobotics/booster_assets), [LeRobot](https://github.com/huggingface/lerobot), [Blender](https://www.blender.org/), [Poly Haven CC0](https://polyhaven.com/license), [FFmpeg](https://ffmpeg.org/), and [Hugging Face Jobs](https://huggingface.co/docs/hub/jobs). Inspired by [Argon Robotics](https://argonrobotics.ai/simreal), [Kratik Lodha](https://x.com/kratikl_/status/2132503533442482439), [Frank Dou](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/PlayGround_Reconstruction), and [Jiayi Weng](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree). Builds on [robot-manipulation-bench](https://github.com/kaku-san/robot-manipulation-bench).

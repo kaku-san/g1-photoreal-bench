@@ -1,0 +1,151 @@
+{
+  "controller": "v2",
+  "source_bytes": 100656,
+  "source_sha256": "d8b57ac41f895931e04fc949840c1db61932d3540c9927309193d0bd2ec2f326",
+  "seeds": [
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609
+  ],
+  "robots": [
+    "booster_k1",
+    "unitree_g1",
+    "booster_t1",
+    "unitree_h1_2"
+  ],
+  "vcrit_solref_010": {
+    "booster_k1": 80,
+    "unitree_g1": 80,
+    "booster_t1": 60,
+    "unitree_h1_2": 80
+  },
+  "vcrit_solref_025": {
+    "booster_k1": 60,
+    "unitree_g1": 120,
+    "booster_t1": 60,
+    "unitree_h1_2": 140
+  },
+  "vcrit_solref_040": {
+    "booster_k1": 80,
+    "unitree_g1": 140,
+    "booster_t1": 80,
+    "unitree_h1_2": 180
+  },
+  "by_condition": {
+    "hard_ice": {
+      "trials": 40,
+      "strict": 0,
+      "no_drop": 30,
+      "standing": 36,
+      "booster_t1_strict": 0,
+      "booster_t1_no_drop": 10,
+      "by_robot": {
+        "booster_k1": {
+          "strict": 0,
+          "no_drop": 6
+        },
+        "unitree_g1": {
+          "strict": 0,
+          "no_drop": 7
+        },
+        "booster_t1": {
+          "strict": 0,
+          "no_drop": 10
+        },
+        "unitree_h1_2": {
+          "strict": 0,
+          "no_drop": 7
+        }
+      }
+    },
+    "soft_palms": {
+      "trials": 40,
+      "strict": 1,
+      "no_drop": 28,
+      "standing": 37,
+      "booster_t1_strict": 0,
+      "booster_t1_no_drop": 10,
+      "by_robot": {
+        "booster_k1": {
+          "strict": 1,
+          "no_drop": 4
+        },
+        "unitree_g1": {
+          "strict": 0,
+          "no_drop": 7
+        },
+        "booster_t1": {
+          "strict": 0,
+          "no_drop": 10
+        },
+        "unitree_h1_2": {
+          "strict": 0,
+          "no_drop": 7
+        }
+      }
+    },
+    "cardboard_friction": {
+      "trials": 40,
+      "strict": 22,
+      "no_drop": 28,
+      "standing": 36,
+      "booster_t1_strict": 7,
+      "booster_t1_no_drop": 10,
+      "by_robot": {
+        "booster_k1": {
+          "strict": 4,
+          "no_drop": 4
+        },
+        "unitree_g1": {
+          "strict": 5,
+          "no_drop": 7
+        },
+        "booster_t1": {
+          "strict": 7,
+          "no_drop": 10
+        },
+        "unitree_h1_2": {
+          "strict": 6,
+          "no_drop": 7
+        }
+      }
+    },
+    "foam_bumper": {
+      "trials": 40,
+      "strict": 21,
+      "no_drop": 29,
+      "standing": 37,
+      "booster_t1_strict": 6,
+      "booster_t1_no_drop": 10,
+      "by_robot": {
+        "booster_k1": {
+          "strict": 4,
+          "no_drop": 5
+        },
+        "unitree_g1": {
+          "strict": 4,
+          "no_drop": 7
+        },
+        "booster_t1": {
+          "strict": 6,
+          "no_drop": 10
+        },
+        "unitree_h1_2": {
+          "strict": 7,
+          "no_drop": 7
+        }
+      }
+    }
+  },
+  "sha256": {
+    "vcrit.csv": "a1a5c7979095b3c610e41d4799736f19c5327b0c2891fabe701bdbc1a8b51b58",
+    "panel_600.csv": "d1632944f851dc71b076688934957b3188f86957fa93b6861ce2c10a0dfffa43"
+  }
+}
